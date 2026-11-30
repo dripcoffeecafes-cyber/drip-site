@@ -610,6 +610,15 @@
   .cab-origem{display:block;height:38px;width:auto;margin-top:20px}
   @media (min-width:1024px){.cab-origem{height:46px;margin-top:24px}}
   @media (max-width:374px){.cab-origem{height:34px}}
+  .cab-selos{display:flex;align-items:center;gap:18px;margin-top:22px}
+  .cab-selos .cab-origem{margin-top:0}
+  .cab-div{width:1px;align-self:stretch;background:var(--fio)}
+  @media (min-width:1024px){.cab-selos{gap:24px;margin-top:26px}}
+  .selo-laudo{display:flex;align-items:center;gap:12px;color:var(--cafe)}
+  .selo-laudo b{font:400 46px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:var(--cafe)}
+  .selo-laudo span{display:flex;flex-direction:column;gap:3px;font:400 13px/1.3 'Outfit',sans-serif;color:var(--apoio)}
+  .selo-laudo em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cafe)}
+  @media (min-width:1024px){.selo-laudo b{font-size:56px}.selo-laudo span{font-size:14px}}
   .cafe-grid .cab{text-align:center}.cafe-grid .cab h2{margin:0 auto;font-size:30px}
   @media (min-width:1024px){.cafe-grid .cab h2{font-size:38px}}
 
@@ -909,7 +918,7 @@ fbq('track','PageView');
 <!-- Produtos -->
 <section class="sec cinza" id="modelos">
   <div class="wrap">
-    <div class="cab"><span class="olho">Nossos produtos</span><h2>Café de verdade tem laudo</h2><p>Especial de origem única, avaliado por Q-Grader acima de 80 pontos, do Sul de Minas.</p><img class="cab-origem" src="assets/img/regiao-vulcanica-cores.svg" alt="Cafés da Região Vulcânica" width="832" height="464" loading="lazy"></div>
+    <div class="cab"><span class="olho">Nossos produtos</span><h2>Café de verdade tem laudo</h2><p>Especial de origem única, avaliado por Q-Grader acima de 80 pontos, do Sul de Minas.</p><div class="cab-selos"><div class="selo-laudo" role="img" aria-label="Avaliado por Q-Grader, 80+ pontos"><b>80+</b><span><em>pontos</em>Avaliado por Q-Grader</span></div><span class="cab-div" aria-hidden="true"></span><img class="cab-origem" src="assets/img/regiao-vulcanica-cores.svg" alt="Cafés da Região Vulcânica" width="832" height="464" loading="lazy"></div></div>
     <!-- CATALOGO:INICIO (gerado por artes/gerar_catalogo.py a partir de catalogo/modelos.json; não edite à mão) -->
     <div class="cab cab-ap cab-cat"><span class="olho">Coleção personalizada</span><h3>Com a sua marca</h3><p>Sua identidade impressa no sachê, com arte criada pela nossa equipe.</p></div>
     <div class="carr carr-ini"><button type="button" class="carr-bt carr-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="grade-ap">
