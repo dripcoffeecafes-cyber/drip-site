@@ -27,7 +27,7 @@ CAB = re.sub(r'<meta property="product:price:[^>]*>\n', '', CAB)
 
 def svg_modelo(tema, m):
     s = (R / f'assets/img/adaptaveis/{tema}/{m}.svg').read_text().strip()
-    return re.sub(r'id="t-([a-z0-9]+)"', r'data-t="\1"', s)
+    return s.replace('{IMG}', f'../../assets/img/adaptaveis/{tema}/')
 
 
 CSS = """<style>
@@ -37,8 +37,8 @@ CSS = """<style>
 @media(max-width:900px){.ad .previa{top:58px;z-index:30;padding:10px;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}.ad .previa svg{width:auto;max-height:32svh;max-height:32vh}}
 .ad .previa svg{width:min(100%,360px);height:auto;filter:drop-shadow(0 14px 22px rgba(40,25,15,.22))}
 .ad .previa .selo-p{position:absolute;z-index:2;left:12px;top:12px;font:500 11px 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#fff;padding:5px 9px;color:var(--cafe)}
-.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
-.mods button{border:1px solid var(--borda);background:#fff;padding:8px 8px 6px;cursor:pointer;font:400 13px 'Outfit',sans-serif;color:var(--texto)}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 20px}.mods small{display:block;font-size:11px;color:var(--apoio);line-height:1.3;margin-top:2px}.mods .mini{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;margin-bottom:6px}.mods .mini svg{width:auto;max-width:100%;max-height:100%;margin:0}
+.mods button{border:1px solid var(--borda);background:#fff;padding:8px 8px 6px;cursor:pointer;font:400 13px/1.3 'Outfit',sans-serif;color:var(--texto)}
 .mods button svg{width:100%;height:auto;display:block;margin-bottom:6px}
 .mods button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--ink)}
 .rot{display:block;font:500 12px 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
@@ -52,6 +52,7 @@ CSS = """<style>
 .conf.erro{border-color:#b3261e;background:#fdf3f2}
 .msg-erro{color:#b3261e;font-size:13.5px;min-height:20px;margin:2px 0 4px}
 .preco-nota{font-size:14px;color:var(--apoio);margin:6px 0 0}
+.ad .previa .selo-p{}@media(max-width:900px){.ad .previa .selo-p{display:none}}
 .teste{background:#fff4d6;border:1px dashed #c99a1e;padding:10px 12px;font-size:13px;margin-bottom:14px}
 </style>
 """
@@ -72,7 +73,7 @@ def pagina(t):
     cab = cab.replace('/modelos/pitagoras/', f'/modelos/{tema}/')
     if t.get('teste'):
         cab = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex, nofollow">', cab)
-    cab = cab.replace('</head>', CSS + '</head>', 1)
+    cab = cab.replace('</head>', '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Cormorant+SC:wght@500&family=Great+Vibes&family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">\n' + CSS + '</head>', 1)
 
     campos = ''.join(
         f'<div class="cp"><label for="c-{c["id"]}"><span>{e(c["rotulo"])}</span>'
@@ -81,14 +82,12 @@ def pagina(t):
         + (f'<input id="c-{c["id"]}" type="date" required>' if c.get('tipo') == 'data'
            else f'<input id="c-{c["id"]}" type="text" maxlength="{c["max"]}" autocomplete="off" placeholder="Ex.: {e(c["exemplo"])}" required>')
         + '</div>' for c in t['campos'])
-    botoes = ''.join(
-        f'<button type="button" data-m="{m["slug"]}" aria-pressed="{str(i == 0).lower()}">{svgs[m["slug"]].replace("url(#kr)", f"url(#kr{i})").replace("id=\"kr\"", f"id=\"kr{i}\"")}{e(m["nome"])}</button>'
-        for i, m in enumerate(mods))
+    botoes = ''.join(f'<button type="button" data-m="{m["slug"]}" aria-pressed="{str(i == 0).lower()}"><span class="mini"></span>{e(m["nome"])}<small>{e(CFG["saches"][m["sache"]])}</small></button>' for i, m in enumerate(mods))
 
-    tem_preco = bool(t.get('faixas'))
+    tem_preco = any((t.get('faixas') or {}).values())
     preco_html = ('<div class="tot"><span class="js-un"></span><b class="js-tot tnum"></b></div>' if tem_preco
                   else '<div class="tot"><span>Preço por sachê</span><b class="tnum">no carrinho</b></div>')
-    teste_html = ('<p class="teste"><b>Protótipo (ramo de teste).</b> Artes provisórias, preço ainda sem tabela; o carrinho usa o produto da arte pronta Kraft Premium e o pedido vai marcado TESTE.</p>'
+    teste_html = ('<p class="teste"><b>Protótipo (ramo de teste).</b> Preço ainda sem tabela; o carrinho usa os produtos da arte pronta do mesmo sachê e o pedido vai marcado TESTE.</p>'
                   if t.get('teste') else '')
 
     main = f'''<main class="wrap">
@@ -98,7 +97,7 @@ def pagina(t):
     <div class="info">
       {teste_html}<span class="olho">{e(t["olho"])}</span>
       <h1>{e(t["nome"])}</h1>
-      <p class="med">{e(t["sache_med"])} · a partir de {CFG["min"]} sachês</p>
+      <p class="med"><span class="js-sache">{e(CFG["saches"][mods[0]["sache"]])} cm</span> · a partir de {CFG["min"]} sachês</p>
       <p class="res">{e(t["resumo"])}</p>
       <span class="rot">1. Escolha a arte</span>
       <div class="mods" role="group" aria-label="Modelos">{botoes}</div>
@@ -131,9 +130,9 @@ def pagina(t):
 '''
 
     js_cfg = {
-        'n': t['nome'], 'tema': tema, 's': t['sache'], 'p': t.get('produto') or '', 'teste': bool(t.get('teste')),
-        'f': t.get('faixas') or [], 'min': CFG['min'], 'passo': CFG['passo'],
-        'svg': svgs, 'nomes': {m['slug']: m['nome'] for m in mods},
+        'n': t['nome'], 'tema': tema, 'teste': bool(t.get('teste')),
+        'prod': CFG['produtos'], 'sn': CFG['saches'], 'fx': t.get('faixas') or {}, 'min': CFG['min'], 'passo': CFG['passo'],
+        'svg': svgs, 'nomes': {m['slug']: m['nome'] for m in mods}, 'sache': {m['slug']: m['sache'] for m in mods},
         'campos': t['campos'],
     }
     script = '<script>\n(function(){\nvar A=' + json.dumps(js_cfg, ensure_ascii=False) + ''';
@@ -145,33 +144,36 @@ var c=document.querySelector('.pp'),pv=c.querySelector('.js-previa'),mod=Object.
 function val(id){var i=document.getElementById('c-'+id);return i?i.value.trim():''}
 function ex(id){for(var k=0;k<A.campos.length;k++)if(A.campos[k].id===id)return A.campos[k].exemplo;return ''}
 function vd(){var v=val('data')||ex('data');var p=v.split('-');return p.length===3?{d:+p[2],m:+p[1],a:p[0]}:null}
+function z(n){return (n<10?'0':'')+n}
 function up(s){return s.toLocaleUpperCase('pt-BR')}
+function svgDe(m,k){return A.svg[m].replace(/id="pp"/g,'id="pp'+k+'"').replace(/url\\(#pp\\)/g,'url(#pp'+k+')')}
 function cabe(el){var w=+el.getAttribute('data-w');if(!w)return;var f=+el.getAttribute('data-f0')||+el.getAttribute('font-size');el.setAttribute('data-f0',f);el.setAttribute('font-size',f);
-  try{var l=el.getComputedTextLength();if(l>w)el.setAttribute('font-size',(f*w/l).toFixed(1))}catch(e){}}
+  try{var l=el.getComputedTextLength();if(l>w)el.setAttribute('font-size',(f*w/l).toFixed(2))}catch(e){}}
 function preenche(raiz){var n1=val('n1')||ex('n1'),n2=val('n2')||ex('n2'),d=vd();
-  raiz.querySelectorAll('[data-t]').forEach(function(el){var t=el.getAttribute('data-t'),cx=el.hasAttribute('letter-spacing'),s='';
-    if(t==='n1')s=cx?up(n1):n1;else if(t==='n2')s=cx?up(n2):n2;
+  raiz.querySelectorAll('[data-t]').forEach(function(el){var t=el.getAttribute('data-t');if(t==='par')return;var ls=el.getAttribute('letter-spacing'),cx=ls&&ls!=='0',s='';
+    if(t==='n1')s=cx?up(n1):n1;else if(t==='n2')s=cx?up(n2):n2;else if(t==='e_n2')s='e '+n2;
     else if(t==='i1')s=up(n1.charAt(0));else if(t==='i2')s=up(n2.charAt(0));
-    else if(t==='nn')s=up(n1+' & '+n2);
-    else if(t==='data'&&d){s=el.getAttribute('data-fmt')==='extenso'?d.d+' de '+MES[d.m-1]+' de '+d.a:(d.d<10?'0':'')+d.d+' . '+(d.m<10?'0':'')+d.m+' . '+d.a}
-    else if(t==='dd'&&d)s=String(d.d);else if(t==='mm'&&d)s=up(MES[d.m-1])+' · '+d.a;
-    el.textContent=s;cabe(el)})}
-function desenha(){pv.innerHTML=A.svg[mod];preenche(pv);c.querySelectorAll('.mods button').forEach(function(b){preenche(b)})}
-function preco(n){var p=A.f.length?A.f[0][1]:0;A.f.forEach(function(x){if(n>=x[0])p=x[1]});return p}
-function texto(){var d=vd();return A.n+' · '+A.nomes[mod]+' | '+val('n1')+' e '+val('n2')+' | '+(d?(d.d<10?'0':'')+d.d+'/'+(d.m<10?'0':'')+d.m+'/'+d.a:'')}
+    else if(t==='data'&&d)s=z(d.d)+' · '+z(d.m)+' · '+d.a;
+    el.textContent=s});
+  raiz.querySelectorAll('[data-w]').forEach(cabe)}
+function desenha(){pv.innerHTML=svgDe(mod,'v');preenche(pv);c.querySelectorAll('.mods button').forEach(function(b){preenche(b)})}
+c.querySelectorAll('.mods button').forEach(function(b,k){b.querySelector('.mini').innerHTML=svgDe(b.dataset.m,k)});
+function fx(){return A.fx[A.sache[mod]]||[]}
+function preco(n){var f=fx(),p=f.length?f[0][1]:0;f.forEach(function(x){if(n>=x[0])p=x[1]});return p}
+function texto(){var d=vd();return A.n+' · '+A.nomes[mod]+' | '+val('n1')+' e '+val('n2')+' | '+(d?z(d.d)+'/'+z(d.m)+'/'+d.a:'')}
 function falta(){if(!val('n1')||!val('n2'))return 'Escreva os dois nomes.';if(!val('data'))return 'Escolha a data do casamento.';if(!c.querySelector('.js-ok').checked)return 'Marque a confirmação de que os textos estão corretos.';return ''}
-function mostra(){c.querySelector('.js-n').textContent=q+' sachês';menos.disabled=q<=A.min;
-  if(A.f.length){var u=preco(q);c.querySelector('.js-un').textContent=brl(u)+' por sachê';c.querySelector('.js-tot').textContent=brl(u*q)}
+function mostra(){c.querySelector('.js-n').textContent=q+' sachês';menos.disabled=q<=A.min;c.querySelector('.js-sache').textContent=A.sn[A.sache[mod]]+' cm';
+  var un=c.querySelector('.js-un');if(un&&fx().length){var u=preco(q);un.textContent=brl(u)+' por sachê';c.querySelector('.js-tot').textContent=brl(u*q)}
   c.querySelectorAll('.js-conta').forEach(function(s){var i=document.getElementById('c-'+s.dataset.c);s.textContent=i.value.length+'/'+i.maxLength})}
 c.addEventListener('input',function(e){if(e.target.matches('.cp input')){desenha();mostra()}if(e.target.matches('.js-ok,.cp input')){c.querySelector('.js-erro').textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('change',function(e){if(e.target.matches('.js-ok')){c.querySelector('.js-erro').textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('click',function(e){
-  var m=e.target.closest('.mods button');if(m){mod=m.dataset.m;c.querySelectorAll('.mods button').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});desenha();if(innerWidth<900)pv.scrollIntoView({behavior:'smooth',block:'center'});return}
+  var m=e.target.closest('.mods button');if(m){mod=m.dataset.m;c.querySelectorAll('.mods button').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});desenha();mostra();if(innerWidth<900)pv.scrollIntoView({behavior:'smooth',block:'center'});return}
   var b=e.target.closest('[data-passo]');if(b){q=Math.max(A.min,Math.min(5000,q+(+b.dataset.passo)*A.passo));mostra();return}
   var bt=e.target.closest('.js-comprar');if(bt){var f=falta();if(f){e.preventDefault();e.stopImmediatePropagation();var er=c.querySelector('.js-erro');er.textContent=f;if(/confirma/.test(f))c.querySelector('.conf').classList.add('erro');er.scrollIntoView({behavior:'smooth',block:'center'});return}
-    var arte=(A.teste?'TESTE ADAPTÁVEL · ':'')+texto();
-    if(A.p){bt.href='https://www.bloomingclub.com.br/checkout/cart?drip_artes='+encodeURIComponent(JSON.stringify([{p:A.p,s:A.s,q:q,a:[[arte,q]]}]))+'&'+UTM;bt.removeAttribute('target')}
-    else{bt.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Quero o '+arte+', '+q+' sachês.');bt.target='_blank'}}
+    var arte=(A.teste?'TESTE ADAPTÁVEL · ':'')+texto(),sa=A.sache[mod],p=A.prod[sa];
+    if(p){bt.href='https://www.bloomingclub.com.br/checkout/cart?drip_artes='+encodeURIComponent(JSON.stringify([{p:p,s:A.sn[sa],q:q,a:[[arte,q]]}]))+'&'+UTM;bt.removeAttribute('target')}
+    else{bt.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Quero o '+arte+' ('+A.sn[sa]+'), '+q+' sachês.');bt.target='_blank'}}
 },true);
 desenha();mostra();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(desenha);
