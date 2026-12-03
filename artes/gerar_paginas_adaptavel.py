@@ -30,14 +30,23 @@ def svg_modelo(tema, m):
     return s.replace('{IMG}', f'../../assets/img/adaptaveis/{tema}/')
 
 
+from PIL import Image as _I
+BASES = {k: ['../../assets/img/adaptaveis/bases/' + k + '.webp', round(_I.open(R / f'assets/img/adaptaveis/bases/{k}.webp').width / 1000, 4)]
+         for k in ('kraft-classico', 'kraft-premium', 'branco-premium')}
 CSS = """<style>
+.saq{position:relative;width:min(100%,340px);margin:0 auto;isolation:isolate;filter:drop-shadow(0 12px 18px rgba(40,25,15,.25))}
+.saq .base{display:block;width:100%;height:100%;object-fit:fill}
+.saq .arte{position:absolute;inset:4%;mix-blend-mode:multiply;opacity:.93}
+.saq .arte svg{display:block;width:100%;height:100%;filter:none}
+.mods .saq{width:100%;filter:drop-shadow(0 3px 4px rgba(40,25,15,.2))}
+@media(max-width:900px){.ad .previa .saq{width:auto;height:34vh;height:34svh}}
 .ad{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding:8px 0 56px}
 @media(max-width:900px){.ad{grid-template-columns:1fr;gap:22px}}
-.ad .previa{position:sticky;top:90px;background:var(--fundo);padding:28px;display:flex;justify-content:center}
-@media(max-width:900px){.ad .previa{top:58px;z-index:30;padding:10px;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}.ad .previa svg{width:auto;max-height:32svh;max-height:32vh}}
-.ad .previa svg{width:min(100%,360px);height:auto;filter:drop-shadow(0 14px 22px rgba(40,25,15,.22))}
+.ad .previa{position:sticky;top:90px;background:linear-gradient(#f3eee7,#e9e2d8);padding:28px;display:flex;justify-content:center}
+@media(max-width:900px){.ad .previa{top:58px;z-index:30;padding:10px;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}}
+
 .ad .previa .selo-p{position:absolute;z-index:2;left:12px;top:12px;font:500 11px 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#fff;padding:5px 9px;color:var(--cafe)}
-.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 20px}.mods small{display:block;font-size:11px;color:var(--apoio);line-height:1.3;margin-top:2px}.mods .mini{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;margin-bottom:6px}.mods .mini svg{width:auto;max-width:100%;max-height:100%;margin:0}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 20px}.mods small{display:block;font-size:11px;color:var(--apoio);line-height:1.3;margin-top:2px}.mods .mini{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;margin-bottom:6px;background:#f3eee7;padding:6px}.mods .mini .saq{width:auto;height:100%}
 .mods button{border:1px solid var(--borda);background:#fff;padding:8px 8px 6px;cursor:pointer;font:400 13px/1.3 'Outfit',sans-serif;color:var(--texto)}
 .mods button svg{width:100%;height:auto;display:block;margin-bottom:6px}
 .mods button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--ink)}
@@ -132,7 +141,7 @@ def pagina(t):
     js_cfg = {
         'n': t['nome'], 'tema': tema, 'teste': bool(t.get('teste')),
         'prod': CFG['produtos'], 'sn': CFG['saches'], 'fx': t.get('faixas') or {}, 'min': CFG['min'], 'passo': CFG['passo'],
-        'svg': svgs, 'nomes': {m['slug']: m['nome'] for m in mods}, 'sache': {m['slug']: m['sache'] for m in mods},
+        'svg': svgs, 'bases': BASES, 'nomes': {m['slug']: m['nome'] for m in mods}, 'sache': {m['slug']: m['sache'] for m in mods},
         'campos': t['campos'],
     }
     script = '<script>\n(function(){\nvar A=' + json.dumps(js_cfg, ensure_ascii=False) + ''';
@@ -146,7 +155,7 @@ function ex(id){for(var k=0;k<A.campos.length;k++)if(A.campos[k].id===id)return 
 function vd(){var v=val('data')||ex('data');var p=v.split('-');return p.length===3?{d:+p[2],m:+p[1],a:p[0]}:null}
 function z(n){return (n<10?'0':'')+n}
 function up(s){return s.toLocaleUpperCase('pt-BR')}
-function svgDe(m,k){return A.svg[m].replace(/id="pp"/g,'id="pp'+k+'"').replace(/url\\(#pp\\)/g,'url(#pp'+k+')')}
+function svgDe(m){var b=A.bases[A.sache[m]];return '<div class="saq" style="aspect-ratio:'+b[1]+'"><img class="base" src="'+b[0]+'" alt=""><div class="arte">'+A.svg[m]+'</div></div>'}
 function cabe(el){var w=+el.getAttribute('data-w');if(!w)return;var f=+el.getAttribute('data-f0')||+el.getAttribute('font-size');el.setAttribute('data-f0',f);el.setAttribute('font-size',f);
   try{var l=el.getComputedTextLength();if(l>w)el.setAttribute('font-size',(f*w/l).toFixed(2))}catch(e){}}
 function preenche(raiz){var n1=val('n1')||ex('n1'),n2=val('n2')||ex('n2'),d=vd();

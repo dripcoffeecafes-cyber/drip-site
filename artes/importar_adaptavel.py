@@ -27,7 +27,7 @@ FONTES = {  # nome PostScript do acervo -> família, peso e estilo do Google Fon
     'Lora-Italic': ("Lora,serif", 400, 'italic'),
     'Lora-Regular': ("Lora,serif", 400, 'normal'),
 }
-PAPEL = {  # cor do papel na prévia
+PAPEL_ANTIGO = {  # não usado desde 03/12 (prévia sobre foto real)
     'kraft-classico': '<linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cba57c"/><stop offset="1" stop-color="#b98f63"/></linearGradient>',
     'kraft-premium': '<linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39a6e"/><stop offset="1" stop-color="#ad8357"/></linearGradient>',
     'branco-premium': '<linearGradient id="pp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1efea"/></linearGradient>',
@@ -85,8 +85,9 @@ def importa(pasta, tema):
                 el = el.replace('<text ', '<text data-fmt="pontos" ', 1)
             novos.append(el)
         assert i == len(textos), (m['slug'], i, len(textos))
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:g} {H:g}"><defs>{PAPEL[m["sache"]]}</defs>'
-               f'<rect width="{W:g}" height="{H:g}" rx="3" fill="url(#pp)"/>{ilu}{"".join(novos)}</svg>')
+        # sem papel: a prévia põe a arte em multiplicação sobre a foto real do sachê liso (assets/img/adaptaveis/bases/)
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:g} {H:g}" preserveAspectRatio="none">'
+               f'{ilu}{"".join(novos)}</svg>')
         (out / f"{m['slug']}.svg").write_text(svg)
         print('ok', m['slug'], len(svg) // 1024, 'KB', '+webp' if b64 else '')
 
