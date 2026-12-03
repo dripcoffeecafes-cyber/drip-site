@@ -1,0 +1,31 @@
+{
+  "_como_usar": "Linha arte pronta adaptável: o cliente escolhe o modelo do tema, digita os textos e vê a arte mudar na tela. Um tema = uma página em /modelos/<slug>/, gerada por artes/gerar_paginas_adaptavel.py. Cada modelo é um SVG em assets/img/adaptaveis/<tema>/<modelo>.svg com textos marcados por id=\"t-<campo>\". produto = ID do link do produto adaptável na Betalabs (vazio = Comprar vai ao WhatsApp). faixas = tabela do Adriano (vazio = preço só no carrinho). teste = true marca o pedido como TESTE no campo arte (usar só no ramo).",
+  "min": 20,
+  "passo": 10,
+  "prazo_dias": 2,
+  "temas": [
+    {
+      "slug": "casamento",
+      "nome": "Drip de casamento",
+      "titulo_seo": "Lembrancinha de casamento drip coffee com o nome dos noivos | Drip Coffee Label",
+      "descricao_seo": "Escolha a arte, escreva os nomes e a data e veja o sachê pronto na tela. Drip coffee de café especial 80+ SCA, a partir de 20 sachês, enviado em 2 dias úteis.",
+      "olho": "Arte pronta com o seu nome",
+      "resumo": "Escolha a arte, escreva os nomes e a data e veja o sachê pronto antes de comprar. Café especial de origem única para os convidados levarem o seu dia para casa.",
+      "sache": "Kraft Premium 10 × 15",
+      "sache_med": "Kraft Premium 10 × 15 cm",
+      "produto": "286",
+      "teste": true,
+      "faixas": [],
+      "campos": [
+        {"id": "n1", "rotulo": "Primeiro nome", "max": 14, "exemplo": "Ana"},
+        {"id": "n2", "rotulo": "Segundo nome", "max": 14, "exemplo": "José"},
+        {"id": "data", "rotulo": "Data do casamento", "tipo": "data", "exemplo": "2027-05-20"}
+      ],
+      "modelos": [
+        {"slug": "classico", "nome": "Clássico"},
+        {"slug": "iniciais", "nome": "Iniciais"},
+        {"slug": "nosso-dia", "nome": "Nosso dia"}
+      ]
+    }
+  ]
+}
