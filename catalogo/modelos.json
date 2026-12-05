@@ -1,5 +1,5 @@
 {
-  "_como_usar": "Fonte única dos modelos do site. Modelo novo = 1 item aqui + a imagem em assets/img/catalogo/<slug>.webp (fundo transparente, sachê em pé). Depois rode: python3 artes/gerar_catalogo.py (e os outros três geradores se mexeu no index). publicado=false deixa o item fora do site.",
+  "_como_usar": "Fonte única dos modelos do site. Modelo novo = 1 item aqui + a imagem em assets/img/catalogo/<slug>.webp (fundo transparente, sachê em pé). Depois rode: python3 artes/gerar_catalogo.py (e os outros três geradores se mexeu no index). publicado=false deixa o item fora do site. Item de página de tema (Café&Café, Casamento, Formatura): sem \"pagina\", com \"chamada\" (llms.txt); a página sai do artes/gerar_paginas_adaptavel.py (catalogo/adaptaveis.json). Casamento e Formatura ficam publicado=false até a tabela de preço e os produtos da adaptável.",
   "linhas": {
     "sua-marca": {
       "nome": "Com a sua marca",
@@ -26,6 +26,10 @@
     {
       "id": "casamento",
       "nome": "Casamento"
+    },
+    {
+      "id": "formatura",
+      "nome": "Formatura"
     },
     {
       "id": "aniversario",
@@ -332,6 +336,88 @@
           ]
         ]
       }
+    },
+    {
+      "linha": "pronta",
+      "w": 1100,
+      "h": 1100,
+      "selo": "",
+      "tarja": "",
+      "destaque": false,
+      "novo": true,
+      "cheia": true,
+      "slug": "cafe-e-cafe",
+      "nome": "Café&Café",
+      "sache": "branco-premium",
+      "temas": [
+        "engracadas",
+        "empresa"
+      ],
+      "med": "12 artes · Kraft e Branco, 10 × 12 e 10 × 15 cm",
+      "preco_de": 5.3,
+      "preco_cheio": 5.9,
+      "img": "temas/cafe-e-cafe/01.webp",
+      "alt": "Drip Café&Café: sachê branco com a arte Café é Vida ao lado do drip na caneca",
+      "url": "modelos/cafe-e-cafe/",
+      "ordem": 12,
+      "publicado": true,
+      "codigo": "DCL-PD-CAF",
+      "chamada": "Doze artes sobre café, do mineirês à tabela periódica, exatamente como nas fotos"
+    },
+    {
+      "linha": "pronta",
+      "w": 1100,
+      "h": 1100,
+      "selo": "",
+      "tarja": "",
+      "destaque": false,
+      "novo": true,
+      "cheia": true,
+      "slug": "casamento",
+      "nome": "Drip de casamento",
+      "sache": "branco-premium",
+      "temas": [
+        "casamento",
+        "eventos"
+      ],
+      "med": "5 artes com os nomes do casal · Kraft e Branco",
+      "preco_de": 6.3,
+      "preco_cheio": 6.9,
+      "img": "temas/casamento/01.webp",
+      "alt": "Drip de casamento Pombinhos, sachê branco com os nomes do casal, ao lado do drip na caneca",
+      "url": "modelos/casamento/",
+      "ordem": 11,
+      "publicado": false,
+      "codigo": "DCL-PD-CAS",
+      "chamada": "Cinco artes com os nomes do casal e a data, vistas prontas na tela antes de comprar"
+    },
+    {
+      "linha": "pronta",
+      "w": 1100,
+      "h": 1100,
+      "selo": "",
+      "tarja": "",
+      "destaque": false,
+      "novo": true,
+      "cheia": true,
+      "slug": "formatura",
+      "nome": "Drip de formatura",
+      "sache": "branco-premium",
+      "temas": [
+        "formatura",
+        "profissoes",
+        "eventos"
+      ],
+      "med": "9 cursos com o nome do formando · Kraft e Branco",
+      "preco_de": 6.3,
+      "preco_cheio": 6.9,
+      "img": "temas/formatura/01.webp",
+      "alt": "Drip de formatura de Medicina, sachê branco com receituário e nome da formanda",
+      "url": "modelos/formatura/",
+      "ordem": 13,
+      "publicado": false,
+      "codigo": "DCL-PD-FOR",
+      "chamada": "Uma arte para cada curso, com o nome do formando e a data, vista pronta na tela antes de comprar"
     }
   ],
   "artes_prontas": {

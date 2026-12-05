@@ -232,7 +232,7 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
 # Sitemap: uma entrada por arte pronta (depois de /modelos/)
 sp = os.path.join(RAIZ, 'sitemap.xml')
 S = open(sp, encoding='utf-8').read()
-for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publicado', True) and x.get('pagina')]:
+for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publicado', True) and (x.get('pagina') or x.get('chamada'))]:
     loc = '<loc>%smodelos/%s/</loc>' % (SITE, i['slug'])
     if loc not in S:
         S = S.replace('</urlset>', '  <url>\n    %s\n    <lastmod>2026-11-24</lastmod>\n  </url>\n</urlset>' % loc, 1)
@@ -247,8 +247,9 @@ if '## Artes prontas' in L and '## Para quem' in L:
     linhas = ['## Artes prontas',
               '- [Todas as artes prontas](%smodelos/?tema=arte-pronta): drips com arte da Drip, iguais às fotos, sem arquivo para enviar. A partir de %d sachês, de %d em %d; %s a %s nos premium e %s a %s no Kraft Clássico, conforme a quantidade.' % (
                   SITE, AP['min_sache'], AP['passo'], AP['passo'], brl(fxs['branco-premium'][0][1]), brl(fxs['branco-premium'][-1][1]), brl(fxs['kraft-classico'][0][1]), brl(fxs['kraft-classico'][-1][1]))]
-    for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publicado', True) and x.get('pagina')]:
-        linhas.append('- [%s](%smodelos/%s/): %s. %s' % (i['nome'], SITE, i['slug'], i['med'], i['pagina']['chamada']))
+    # itens com "pagina" têm página gerada aqui; itens com "chamada" são páginas de tema (artes/gerar_paginas_adaptavel.py)
+    for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publicado', True) and (x.get('pagina') or x.get('chamada'))]:
+        linhas.append('- [%s](%smodelos/%s/): %s. %s' % (i['nome'], SITE, i['slug'], i['med'], (i.get('pagina') or {}).get('chamada') or i['chamada']))
     a = L.index('## Artes prontas'); b = L.index('## Para quem')
     L = L[:a] + '\n'.join(linhas) + '\n\n' + L[b:]
     with open(lp, 'w', encoding='utf-8') as fh:

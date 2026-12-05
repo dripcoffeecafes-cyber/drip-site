@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 120" preserveAspectRatio="none"><image href="{IMG}direito.webp" x="0" y="0" width="100" height="120"/><!-- AP-FOR Direito: Sentença · Kraft Clássico 10x12 · criação Claude (Visual London) · frente do sachê 100 x 120 mm · fundo transparente -->
+<g id="Cabecalho"><text x="8.00" y="20.50" font-family="'Courier Prime'" font-size="2.30" fill="#000000" text-anchor="start" data-tpl="{PROC}" font-weight="400" font-style="normal">Proc. nº 1212202-60.2026.8.21.0001</text></g>
+<g id="Texto"><text id="nome" x="8.00" y="86.00" font-family="'Libre Caslon Text'" font-size="7.40" fill="#000000" text-anchor="start" data-tpl="{N}" font-weight="400" font-style="italic" data-w="84">Rafael Moreira</text></g>
+<g id="Carimbo" transform="rotate(-7 74 107.2)"><text id="data" x="74.00" y="110.30" font-family="'Courier Prime'" font-size="2.35" fill="#000000" text-anchor="middle" letter-spacing="0.141" data-tpl="{D}" font-weight="700" font-style="normal">12.12.2026</text></g>
+<g id="Curso"><text id="curso" x="8.00" y="110.50" font-family="'Courier Prime'" font-size="2.40" fill="#000000" text-anchor="start" data-tpl="Direito · Turma {A}" font-weight="400" font-style="normal">Direito · Turma 2026</text></g>
+</svg>
