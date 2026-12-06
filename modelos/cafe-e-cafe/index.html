@@ -629,19 +629,42 @@
 </style>
 <style>
 .migalha{font-size:13px;color:var(--apoio);padding:22px 0 8px}.migalha a:hover{color:var(--cafe)}
-.pp{display:grid;gap:28px;padding-bottom:64px}
+.pp{display:grid;gap:28px;padding-bottom:64px}.pp>*{min-width:0}
 @media(min-width:900px){.pp{grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}.pp .gal{position:sticky;top:96px}}
 .gal .pr{position:relative;background:#EDE6DC;border-radius:0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gal .pr img{max-height:84%;max-width:84%;width:auto;height:auto;object-fit:contain}
 .gal .pr img.cena{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
-.gal .pr .tarja{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font:700 11px/1 'Open Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:4px;white-space:nowrap}
-.gal .mi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.gal .mi{display:grid;grid-auto-flow:column;grid-auto-columns:62px;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.gal .mi::-webkit-scrollbar{display:none}
+@media(min-width:900px){.gal .mi{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);grid-auto-columns:auto;gap:8px;overflow:visible}}
 .gal .mi button{background:#EDE6DC;border-radius:0;aspect-ratio:1/1;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .gal .mi button[aria-current="true"]{border-color:var(--ink)}
 .gal .mi img{max-height:80%;width:auto}.gal .mi img.cena{max-height:none;width:100%;height:100%;object-fit:cover}
+.gal .pr .arte-viva{position:absolute;z-index:1;pointer-events:none}
 .info h1{font-size:clamp(40px,4.6vw,58px);line-height:1.08;margin:10px 0 6px}
 .info .med{color:var(--apoio);font-size:15px}
 .info .res{font-size:16.5px;margin:18px 0 22px}
+.rot{display:block;font:500 12px 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.rot b{font-weight:500;color:var(--cafe);letter-spacing:.06em;text-transform:none;font-size:13px;margin-left:6px}
+.mods{display:grid;grid-auto-flow:column;grid-auto-columns:84px;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px 22px;padding:0 20px 6px;scrollbar-width:none}
+.mods::-webkit-scrollbar{display:none}
+@media(min-width:900px){.mods{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-columns:auto;margin:0 0 22px;padding:0;overflow:visible}}
+.mods button{scroll-snap-align:start;border:1px solid var(--borda);background:#fff;padding:6px 6px 5px;cursor:pointer;font:500 11px 'Outfit',sans-serif;letter-spacing:.06em;color:var(--apoio);text-align:center}
+.mods .mini{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;margin-bottom:4px;background:#f3eee7;padding:5px}.mods .mini img{max-width:100%;max-height:100%;width:auto;height:auto}
+.mods button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--cafe)}
+.sas,.gen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-8px 0 20px}.sas[hidden],.gen[hidden]{display:none}
+.sas button,.gen button{border:1px solid var(--borda);background:#fff;padding:10px 14px;cursor:pointer;font:400 14px 'Outfit',sans-serif;color:var(--texto)}
+.sas button[aria-pressed="true"],.gen button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--ink)}
+.gen span{font:400 14px 'Outfit',sans-serif;color:var(--texto);margin-right:4px}
+.cps{display:grid;gap:12px;margin-bottom:18px}
+.cp label{display:flex;justify-content:space-between;font:400 14px 'Outfit',sans-serif;color:var(--texto);margin-bottom:5px}
+.cp label small{color:var(--apoio)}
+.cp input{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:0;font:400 16px 'Open Sans',sans-serif;color:var(--ink);background:#fff}
+.cp input:focus{outline:2px solid var(--cafe);outline-offset:-1px;border-color:var(--cafe)}
+.conf{display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--papel);border:1px solid var(--borda);font-size:14px;line-height:1.5;cursor:pointer;margin:4px 0 6px}
+.conf input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--cafe);flex:none}
+.conf.erro{border-color:#b3261e;background:#fdf3f2}
+.msg-erro{color:#b3261e;font-size:13.5px;min-height:20px;margin:2px 0 4px}
+.teste{background:#fff4d6;border:1px dashed #c99a1e;padding:10px 12px;font-size:13px;margin-bottom:14px}
 .fx{border:1px solid var(--borda);border-radius:0;overflow:hidden;margin-bottom:16px}
 .fx button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:14px 18px;background:#fff;border:0;border-bottom:1px solid var(--fundo);font:300 15px 'Outfit',sans-serif;color:var(--texto);cursor:pointer;text-align:left}
 .fx button:last-child{border-bottom:0}
@@ -654,14 +677,16 @@
 .gar{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
 .gar li{display:flex;gap:10px;font-size:14.5px}
 .gar svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:var(--cafe);stroke-width:2;margin-top:1px}
+.aviso-humor{font-size:14px;color:var(--apoio);border-left:2px solid var(--cafe);padding:2px 0 2px 12px;margin:16px 0 0}
 .ficha{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--borda)}
 @media(min-width:900px){.ficha{grid-template-columns:repeat(3,1fr)}}
 .ficha div{padding:20px 16px 20px 0;border-bottom:1px solid var(--borda)}
 .ficha span{display:block;font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--apoio);margin-bottom:4px}
 .ficha b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:23px;color:var(--ink)}
-.passos4{display:grid;gap:20px;counter-reset:p}
+.passos4{display:grid;gap:20px}
 @media(min-width:900px){.passos4{grid-template-columns:repeat(4,1fr)}}
 .passos4 div{background:#fff;border-radius:0;padding:22px}
+@media(max-width:899px){.passos4{gap:10px}.passos4 div{display:grid;grid-template-columns:52px 1fr;column-gap:12px;padding:16px 18px}.passos4 b{grid-row:span 2;font-size:38px}.passos4 h3{margin:4px 0 4px}}
 .passos4 b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:44px;color:var(--cafe);line-height:1}
 .passos4 h3{font-family:'Outfit',sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:10px 0 6px}.passos4 p{font-size:14.5px;color:var(--apoio)}
 .sobre2{display:grid;gap:34px}
@@ -673,7 +698,6 @@
 .lst li:before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--cafe)}
 .outros{display:grid;gap:16px;max-width:760px;margin:0 auto}
 @media(min-width:700px){.outros{grid-template-columns:1fr 1fr}}
-.aviso-humor{font-size:14px;color:var(--apoio);border-left:2px solid var(--cafe);padding:2px 0 2px 12px;margin:16px 0 0}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -684,42 +708,11 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1636404041306148&ev=PageView&noscript=1"><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=29552796950978987&ev=PageView&noscript=1"></noscript>
 <style>
-.saq{position:relative;width:min(100%,340px);margin:0 auto;isolation:isolate;filter:drop-shadow(0 12px 18px rgba(40,25,15,.25))}
-.saq .base{display:block;width:100%;height:100%;object-fit:fill}
-.saq .arte{position:absolute;inset:4%;mix-blend-mode:multiply;opacity:.93}
-.saq .arte svg{display:block;width:100%;height:100%;filter:none}
-.saq.foto{filter:none}.saq.foto img{display:block;width:100%;height:auto}
-@media(max-width:900px){.ad .previa .saq{width:auto;height:34vh;height:34svh}.ad .previa .saq.foto img{height:100%;width:auto}}
-.ad{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding:8px 0 56px}
-@media(max-width:900px){.ad{grid-template-columns:1fr;gap:22px}}
-.ad .previa{position:sticky;top:90px;background:linear-gradient(#f3eee7,#e9e2d8);padding:28px;display:flex;justify-content:center}
-@media(max-width:900px){.ad .previa{top:58px;z-index:30;padding:10px;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}}
-.ad .previa .selo-p{position:absolute;z-index:2;left:12px;top:12px;font:500 11px 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#fff;padding:5px 9px;color:var(--cafe)}
-@media(max-width:900px){.ad .previa .selo-p{display:none}}
-.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 20px}.mods.m4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:520px){.mods.m4{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mods small{display:block;font-size:11px;color:var(--apoio);line-height:1.3;margin-top:2px}
-.mods .mini{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;margin-bottom:6px;background:#f3eee7;padding:6px}.mods .mini img{max-width:100%;max-height:100%;width:auto;height:auto}
-.mods button{border:1px solid var(--borda);background:#fff;padding:8px 8px 6px;cursor:pointer;font:400 13px/1.3 'Outfit',sans-serif;color:var(--texto);text-align:left}
-.mods button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--ink)}
-.mods .num{font:600 11px 'Outfit',sans-serif;letter-spacing:.08em;color:var(--apoio);display:block}
-.sas{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 20px}.sas[hidden]{display:none}
-.sas button,.gen button{border:1px solid var(--borda);background:#fff;padding:10px 14px;cursor:pointer;font:400 14px 'Outfit',sans-serif;color:var(--texto)}
-.sas button[aria-pressed="true"],.gen button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--ink)}
-.gen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 18px}.gen[hidden]{display:none}.gen span{font:400 14px 'Outfit',sans-serif;color:var(--texto);margin-right:4px}
-.rot{display:block;font:500 12px 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
-.cps{display:grid;gap:12px;margin-bottom:18px}
-.cp label{display:flex;justify-content:space-between;font:400 14px 'Outfit',sans-serif;color:var(--texto);margin-bottom:5px}
-.cp label small{color:var(--apoio)}
-.cp input{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:0;font:400 16px 'Open Sans',sans-serif;color:var(--ink);background:#fff}
-.cp input:focus{outline:2px solid var(--cafe);outline-offset:-1px;border-color:var(--cafe)}
-.conf{display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--papel);border:1px solid var(--borda);font-size:14px;line-height:1.5;cursor:pointer;margin:4px 0 6px}
-.conf input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--cafe);flex:none}
-.conf.erro{border-color:#b3261e;background:#fdf3f2}
-.msg-erro{color:#b3261e;font-size:13.5px;min-height:20px;margin:2px 0 4px}
-.teste{background:#fff4d6;border:1px dashed #c99a1e;padding:10px 12px;font-size:13px;margin-bottom:14px}
-.tira{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,340px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.tira img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;scroll-snap-align:start;background:#efe9e1}
+.gal .pr .arte-viva .arte{position:absolute;inset:4%;mix-blend-mode:multiply;opacity:.93}
+.gal .pr .arte-viva svg{display:block;width:100%;height:100%}
+.gal .pr .arte-viva[hidden]{display:none}
+@media(max-width:899px){.pp.viva .gal{position:sticky;top:58px;z-index:30;background:#EDE6DC;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}
+ .pp.viva .gal .pr{aspect-ratio:auto;height:36vh;height:36svh}.pp.viva .gal .mi{display:none}}
 </style>
 </head>
 <body>
@@ -769,41 +762,85 @@ fbq('track','PageView');
 </header>
 <main class="wrap">
   <nav class="migalha" aria-label="Você está em"><a href="../../">Início</a> / <a href="../">Modelos</a> / Drip Café&amp;Café</nav>
-  <div class="ad pp" data-modelo="cafe-e-cafe">
-    <div class="previa" aria-live="polite"><span class="selo-p">Foto real do sachê</span><div class="js-previa" role="img" aria-label="Sachê impresso da arte escolhida"></div></div>
+  <div class="pp" data-modelo="cafe-e-cafe">
+    <div class="gal">
+      <div class="pr"><img id="foto" src="" alt="Arte escolhida" width="1100" height="1100"></div>
+      <div class="mi"><button type="button" aria-current="true" data-src="" data-cena="0" data-previa="1" data-alt="Arte escolhida" aria-label="Arte escolhida"><img src="" alt="" width="120" height="120"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/01.webp" data-cena="1" data-alt="Drip Café é Vida em sachê branco ao lado do drip na caneca, foto real" aria-label="Foto 1"><img src="../../assets/img/produto/cafe-e-cafe/01-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/02.webp" data-cena="1" data-alt="Drip Tá Bão em kraft premium, foto real" aria-label="Foto 2"><img src="../../assets/img/produto/cafe-e-cafe/02-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/03.webp" data-cena="1" data-alt="Drip Café, Café e Mais Café em kraft clássico, foto real" aria-label="Foto 3"><img src="../../assets/img/produto/cafe-e-cafe/03-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/04.webp" data-cena="1" data-alt="Drip Uai, Sô em sachê branco, foto real" aria-label="Foto 4"><img src="../../assets/img/produto/cafe-e-cafe/04-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/05.webp" data-cena="1" data-alt="Drip Formulário Mineiro em kraft premium, foto real" aria-label="Foto 5"><img src="../../assets/img/produto/cafe-e-cafe/05-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/06.webp" data-cena="1" data-alt="O sachê: Kraft Clássico 10 × 12 cm, Kraft Premium 10 × 15 cm, Branco Premium 10 × 15 cm" aria-label="Foto 6"><img src="../../assets/img/produto/cafe-e-cafe/06-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/07.webp" data-cena="1" data-alt="As artes para escolher" aria-label="Foto 7"><img src="../../assets/img/produto/cafe-e-cafe/07-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/08.webp" data-cena="1" data-alt="Como funciona: Escolha a arte, Escolha a quantidade, Pague na loja, Receba" aria-label="Foto 8"><img src="../../assets/img/produto/cafe-e-cafe/08-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/09.webp" data-cena="1" data-alt="Café especial 80+ pontos SCA, avaliado por Q-Grader, origem única do Sul de Minas" aria-label="Foto 9"><img src="../../assets/img/produto/cafe-e-cafe/09-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button><button type="button" aria-current="false" data-src="../../assets/img/produto/cafe-e-cafe/10.webp" data-cena="1" data-alt="Como preparar o drip em 3 passos, sem cafeteira" aria-label="Foto 10"><img src="../../assets/img/produto/cafe-e-cafe/10-p.webp" alt="" class="cena" width="120" height="120" loading="lazy"></button></div>
+    </div><style>.gal .pr{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}.gal .pr img{-webkit-user-drag:none}.gal .gal-bt{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(30,20,16,.22);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:.85;transition:opacity .2s,background .2s}.gal .gal-bt:hover{opacity:1;background:rgba(30,20,16,.4)}.gal .gal-ant{left:8px}.gal .gal-prox{right:8px}.gal .gal-bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.gal .gal-n{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(30,20,16,.35);color:#fff;font-size:10.5px;letter-spacing:.06em;padding:3px 10px}</style>
+<script>(function(){var im=document.getElementById('foto');if(!im)return;var pr=im.closest('.pr'),bs=[].slice.call(document.querySelectorAll('.mi button'));if(!pr||bs.length<2)return;
+pr.style.overflow='hidden';
+function at(){for(var i=0;i<bs.length;i++){if(bs[i].getAttribute('aria-current')==='true')return i}return 0}
+var n=document.createElement('span');n.className='gal-n';pr.appendChild(n);function conta(){n.textContent=(at()+1)+' / '+bs.length}
+var calmo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,dir=0,cl=null,T='transform .42s cubic-bezier(.22,.7,.2,1)';
+function pre(i){var b=bs[(i+bs.length)%bs.length];if(b&&b.dataset.src){var x=new Image();x.src=b.dataset.src}}
+/* antes de a miniatura trocar a foto: copia a foto atual por cima, para ela sair pelo lado enquanto a nova entra */
+function copia(){if(calmo)return;if(cl&&cl.parentNode)cl.parentNode.removeChild(cl);cl=im.cloneNode(false);cl.removeAttribute('id');cl.setAttribute('aria-hidden','true');
+cl.style.cssText='position:absolute;left:'+im.offsetLeft+'px;top:'+im.offsetTop+'px;width:'+im.offsetWidth+'px;height:'+im.offsetHeight+'px;margin:0;z-index:2;transition:none;transform:translateX(0)';pr.appendChild(cl)}
+function corre(){if(calmo||!dir)return;var d=dir,c=cl;dir=0;im.style.transition='none';im.style.transform='translateX('+(d*100)+'%)';void im.offsetWidth;
+requestAnimationFrame(function(){im.style.transition=T;im.style.transform='translateX(0)';if(c){c.style.transition=T;c.style.transform='translateX('+(-d*100)+'%)';setTimeout(function(){if(c.parentNode)c.parentNode.removeChild(c)},460)}})}
+var arr=false;bs.forEach(function(b,i){b.addEventListener('click',function(){var a=at();if(i!==a&&!arr){dir=i>a?1:-1;copia()}setTimeout(function(){conta();if(im.complete)corre();else im.addEventListener('load',corre,{once:true});pre(i+1);pre(i-1)},0)})});
+function vai(d){var a=at(),k=(a+d+bs.length)%bs.length;bs[k].click();if(!calmo){dir=d}}
+[['gal-ant',-1,'M15 5l-7 7 7 7','Foto anterior'],['gal-prox',1,'M9 5l7 7-7 7','Próxima foto']].forEach(function(s){var b=document.createElement('button');b.type='button';b.className='gal-bt '+s[0];b.setAttribute('aria-label',s[3]);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+s[2]+'"/></svg>';b.addEventListener('click',function(e){e.preventDefault();vai(s[1])});pr.appendChild(b)});
+/* Celular: a foto acompanha o dedo; a vizinha aparece ao lado e, ao soltar, completa a troca ou volta */
+var x0=null,y0=0,dx=0,modo=0,viz={},W=0,t0=0,tu=0,xu=0,vel=0,EM='transform .3s cubic-bezier(.22,.7,.2,1)';
+function lado(d){var b=bs[(at()+d+bs.length)%bs.length],v=document.createElement('img');v.src=b.dataset.src;v.alt='';v.setAttribute('aria-hidden','true');v.className=b.dataset.cena==='0'?'':'cena';
+v.style.cssText='position:absolute;left:'+im.offsetLeft+'px;top:'+im.offsetTop+'px;width:'+im.offsetWidth+'px;height:'+im.offsetHeight+'px;margin:0;z-index:2;transition:none;transform:translateX('+(d*W)+'px)';pr.appendChild(v);return v}
+function poe(x,t){im.style.transition=t;im.style.transform='translateX('+x+'px)';[-1,1].forEach(function(d){if(viz[d]){viz[d].style.transition=t;viz[d].style.transform='translateX('+(x+d*W)+'px)'}})}
+function limpa(){[-1,1].forEach(function(d){if(viz[d]&&viz[d].parentNode)viz[d].parentNode.removeChild(viz[d])});viz={}}
+pr.addEventListener('touchstart',function(e){if(e.touches.length>1)return;var t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;modo=0;W=pr.clientWidth;t0=tu=Date.now();xu=x0;vel=0},{passive:true});
+pr.addEventListener('touchmove',function(e){if(x0===null)return;var t=e.touches[0],mx=t.clientX-x0,my=t.clientY-y0;
+if(!modo){if(Math.abs(mx)<8&&Math.abs(my)<8)return;modo=Math.abs(mx)>Math.abs(my)?1:2;if(modo===1){if(cl&&cl.parentNode)cl.parentNode.removeChild(cl);limpa();viz[-1]=lado(-1);viz[1]=lado(1)}}
+if(modo!==1)return;if(e.cancelable)e.preventDefault();var ag=Date.now();if(ag>tu){vel=0.6*vel+0.4*(t.clientX-xu)/(ag-tu)}tu=ag;xu=t.clientX;dx=mx;poe(dx,'none')},{passive:false});
+pr.addEventListener('touchend',function(){if(x0===null)return;x0=null;if(modo!==1){modo=0;return}modo=0;
+var rap=Math.abs(vel)>0.25&&(vel<0)===(dx<0)&&Date.now()-tu<120;if(Math.abs(dx)>W*0.12||(rap&&Math.abs(dx)>12)){var d=dx<0?1:-1,falta=W-Math.abs(dx),ms=Math.max(180,Math.min(380,rap?falta/Math.max(Math.abs(vel),0.8):falta*0.9));poe(-d*W,'transform '+ms+'ms cubic-bezier(.15,.75,.25,1)');setTimeout(function(){arr=true;bs[(at()+d+bs.length)%bs.length].click();arr=false;dir=0;im.style.transition='none';im.style.transform='translateX(0)';
+var fim=function(){limpa()};if(im.complete)setTimeout(fim,30);else im.addEventListener('load',fim,{once:true});conta();pre(at()+d)},ms+20)}
+else{poe(0,EM);setTimeout(limpa,320)}},{passive:true});
+pre(1);pre(-1);conta()})();</script>
     <div class="info">
       <span class="olho">Arte pronta</span>
       <h1>Drip Café&amp;Café</h1>
       <p class="med"><span class="js-sache">Kraft Clássico 10 × 12 cm</span> · a partir de 20 sachês</p>
       <p class="res">Doze artes sobre a paixão por café, do mineirês à tabela periódica. Escolha a sua e receba o sachê exatamente como na foto, com café especial de origem única.</p>
-      <span class="rot">1. Escolha a arte</span>
-      <div class="mods m4" role="group" aria-label="Artes"><button type="button" data-m="cafe-cafe-e-mais-cafe" aria-pressed="true"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/cafe-cafe-e-mais-cafe_kraft-classico.webp" alt="" loading="lazy"></span><span class="num">01</span>Café, Café e Mais Café<small>Kraft Clássico</small></button><button type="button" data-m="elementos-essenciais" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/elementos-essenciais_kraft-classico.webp" alt="" loading="lazy"></span><span class="num">02</span>Elementos Essenciais<small>Kraft Clássico</small></button><button type="button" data-m="agenda-da-semana" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/agenda-da-semana_branco-premium.webp" alt="" loading="lazy"></span><span class="num">03</span>Agenda da Semana<small>Branco Premium</small></button><button type="button" data-m="c-de-cafe" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/c-de-cafe_branco-premium.webp" alt="" loading="lazy"></span><span class="num">04</span>C de Café<small>Branco Premium</small></button><button type="button" data-m="cafe-e-vida" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/cafe-e-vida_branco-premium.webp" alt="" loading="lazy"></span><span class="num">05</span>Café é Vida<small>Branco Premium</small></button><button type="button" data-m="estudo-cientifico" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/estudo-cientifico_branco-premium.webp" alt="" loading="lazy"></span><span class="num">06</span>Estudo Científico<small>Branco Premium</small></button><button type="button" data-m="uai-so" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/uai-so_branco-premium.webp" alt="" loading="lazy"></span><span class="num">07</span>Uai, Sô<small>Branco Premium</small></button><button type="button" data-m="foco-forca-e-cafe" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/foco-forca-e-cafe_kraft-premium.webp" alt="" loading="lazy"></span><span class="num">08</span>Foco, Força e Café<small>Kraft Premium</small></button><button type="button" data-m="formulario-mineiro" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/formulario-mineiro_kraft-premium.webp" alt="" loading="lazy"></span><span class="num">09</span>Formulário Mineiro<small>Kraft Premium</small></button><button type="button" data-m="passa-um-cafe-so" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/passa-um-cafe-so_kraft-premium.webp" alt="" loading="lazy"></span><span class="num">10</span>Passa um Café, Sô<small>Kraft Premium</small></button><button type="button" data-m="receita-de-um-dia-bao" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/receita-de-um-dia-bao_kraft-premium.webp" alt="" loading="lazy"></span><span class="num">11</span>Receita de um Dia Bão<small>Kraft Premium</small></button><button type="button" data-m="ta-bao" aria-pressed="false"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/ta-bao_kraft-premium.webp" alt="" loading="lazy"></span><span class="num">12</span>Tá Bão<small>Kraft Premium</small></button></div>
-      <span class="rot">2. Quantidade</span>
+      <span class="rot">Escolha a arte<b class="js-arte-nome"></b></span>
+      <div class="mods" role="group" aria-label="Artes"><button type="button" data-m="cafe-cafe-e-mais-cafe" aria-pressed="true" aria-label="Café, Café e Mais Café"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/cafe-cafe-e-mais-cafe_kraft-classico.webp" alt="" loading="lazy"></span>01</button><button type="button" data-m="elementos-essenciais" aria-pressed="false" aria-label="Elementos Essenciais"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/elementos-essenciais_kraft-classico.webp" alt="" loading="lazy"></span>02</button><button type="button" data-m="agenda-da-semana" aria-pressed="false" aria-label="Agenda da Semana"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/agenda-da-semana_branco-premium.webp" alt="" loading="lazy"></span>03</button><button type="button" data-m="c-de-cafe" aria-pressed="false" aria-label="C de Café"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/c-de-cafe_branco-premium.webp" alt="" loading="lazy"></span>04</button><button type="button" data-m="cafe-e-vida" aria-pressed="false" aria-label="Café é Vida"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/cafe-e-vida_branco-premium.webp" alt="" loading="lazy"></span>05</button><button type="button" data-m="estudo-cientifico" aria-pressed="false" aria-label="Estudo Científico"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/estudo-cientifico_branco-premium.webp" alt="" loading="lazy"></span>06</button><button type="button" data-m="uai-so" aria-pressed="false" aria-label="Uai, Sô"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/uai-so_branco-premium.webp" alt="" loading="lazy"></span>07</button><button type="button" data-m="foco-forca-e-cafe" aria-pressed="false" aria-label="Foco, Força e Café"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/foco-forca-e-cafe_kraft-premium.webp" alt="" loading="lazy"></span>08</button><button type="button" data-m="formulario-mineiro" aria-pressed="false" aria-label="Formulário Mineiro"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/formulario-mineiro_kraft-premium.webp" alt="" loading="lazy"></span>09</button><button type="button" data-m="passa-um-cafe-so" aria-pressed="false" aria-label="Passa um Café, Sô"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/passa-um-cafe-so_kraft-premium.webp" alt="" loading="lazy"></span>10</button><button type="button" data-m="receita-de-um-dia-bao" aria-pressed="false" aria-label="Receita de um Dia Bão"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/receita-de-um-dia-bao_kraft-premium.webp" alt="" loading="lazy"></span>11</button><button type="button" data-m="ta-bao" aria-pressed="false" aria-label="Tá Bão"><span class="mini"><img src="../../assets/img/adaptaveis/cafe-e-cafe/mini/ta-bao_kraft-premium.webp" alt="" loading="lazy"></span>12</button></div>
+      <div class="fx js-fx" role="group" aria-label="Preço por quantidade"></div>
       <div class="linha-q">
         <div class="stepper"><button type="button" data-passo="-1" aria-label="Menos 10 sachês">−</button><output class="js-n tnum">20 sachês</output><button type="button" data-passo="1" aria-label="Mais 10 sachês">+</button></div>
         <div class="tot"><span class="js-un"></span><b class="js-tot tnum"></b></div>
       </div>
       <a class="btn btn-cafe js-comprar" data-produto="cafe-e-cafe" href="#">Comprar</a>
       <a class="btn btn-linha js-zap" data-origem="pagina-cafe-e-cafe" href="#" target="_blank" rel="noopener">Falar com a gente</a>
-      <ul class="gar">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Arte pronta, exatamente como nas fotos. Você não precisa enviar nenhum arquivo.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pronto em 2 dias úteis depois da confirmação do pagamento, mais o prazo da transportadora, calculado pelo CEP no carrinho.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Café especial 80+ pontos SCA, de origem única do Sul de Minas.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A partir de 20 sachês por arte. Quer misturar? Coloque uma arte no carrinho, volte e escolha outra: artes do mesmo sachê somam para a faixa de preço.</span></li>
-      </ul>
+      <ul class="gar"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Arte pronta, exatamente como nas fotos. Você não precisa enviar nenhum arquivo.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pronto em 2 dias úteis depois da confirmação do pagamento, mais o prazo da transportadora, calculado pelo CEP no carrinho.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Café especial 80+ pontos SCA, de origem única do Sul de Minas.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A partir de 20 sachês por arte. Quer misturar? Coloque uma arte no carrinho, volte e escolha outra: artes do mesmo sachê somam para a faixa de preço.</span></li></ul>
     </div>
   </div>
 </main>
+<section class="sec cinza">
+  <div class="wrap">
+    <div class="cab"><span class="olho">Como funciona</span><h2>Do site à sua xícara</h2></div>
+    <div class="passos4"><div><b>01</b><h3>Escolha a arte</h3><p>Igual às fotos. Você não envia nenhum arquivo.</p></div><div><b>02</b><h3>Escolha a quantidade</h3><p>A partir de 20 sachês, de 10 em 10.</p></div><div><b>03</b><h3>Pague na loja</h3><p>Pix, boleto ou cartão, com o frete calculado pelo CEP.</p></div><div><b>04</b><h3>Receba</h3><p>Produção em 2 dias úteis depois do pagamento, mais a entrega.</p></div></div>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap">
-    <div class="cab"><span class="olho">Fotos reais e detalhes</span><h2>Impresso e fotografado aqui</h2></div>
-    <div class="tira" tabindex="0" aria-label="Galeria de fotos"><img src="../../assets/img/temas/cafe-e-cafe/01.webp" srcset="../../assets/img/temas/cafe-e-cafe/01-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/01.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Drip de Café&amp;Café: foto real do sachê impresso" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/02.webp" srcset="../../assets/img/temas/cafe-e-cafe/02-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/02.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="As artes do drip de Café&amp;Café" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/03.webp" srcset="../../assets/img/temas/cafe-e-cafe/03-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/03.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Artes em Kraft Clássico: Café, Café e Mais Café, Elementos Essenciais" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/04.webp" srcset="../../assets/img/temas/cafe-e-cafe/04-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/04.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Artes em Branco Premium: Agenda da Semana, C de Café, Café é Vida, Estudo Científico, Uai, Sô" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/05.webp" srcset="../../assets/img/temas/cafe-e-cafe/05-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/05.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Artes em Kraft Premium: Foco, Força e Café, Formulário Mineiro, Passa um Café, Sô, Receita de um Dia Bão, Tá Bão" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/06.webp" srcset="../../assets/img/temas/cafe-e-cafe/06-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/06.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Fotos reais, sem retoque, dos sachês impressos" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/07.webp" srcset="../../assets/img/temas/cafe-e-cafe/07-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/07.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Foto real: Tá Bão, kraft premium" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/08.webp" srcset="../../assets/img/temas/cafe-e-cafe/08-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/08.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Foto real: Café, Café e Mais Café, kraft classico" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/09.webp" srcset="../../assets/img/temas/cafe-e-cafe/09-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/09.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Foto real: Uai, Sô, branco premium" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/10.webp" srcset="../../assets/img/temas/cafe-e-cafe/10-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/10.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Foto real: Formulário Mineiro, kraft premium" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/11.webp" srcset="../../assets/img/temas/cafe-e-cafe/11-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/11.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Para quem é" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/12.webp" srcset="../../assets/img/temas/cafe-e-cafe/12-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/12.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="Como preparar o drip em 3 passos" width="1100" height="1100" loading="lazy"><img src="../../assets/img/temas/cafe-e-cafe/13.webp" srcset="../../assets/img/temas/cafe-e-cafe/13-p.webp 240w, ../../assets/img/temas/cafe-e-cafe/13.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="O café e a ficha técnica" width="1100" height="1100" loading="lazy"></div>
+    <div class="cab"><span class="olho">Sobre o produto</span><h2>Drip Café&amp;Café</h2></div>
+    <div class="sobre2">
+      <div><h3>Para quem é</h3><ul class="lst"><li>Quem ama café, para o dia a dia</li><li>Escritório e equipe, para a pausa do café</li><li>Amigo secreto: presente pronto e com humor</li><li>Lojas, consultórios e cafeterias, como mimo para clientes</li><li>Visitas, para o cafezinho com prosa</li></ul></div>
+      <div><h3>O sachê</h3><ul class="lst"><li>Kraft Clássico 10 × 12 cm: kraft natural.</li><li>Kraft Premium 10 × 15 cm: kraft premium, liso, cantos arredondados.</li><li>Branco Premium 10 × 15 cm: branco premium.</li><li>Filtro interno e 10 g de café em cada sachê.</li><li>Arte da Drip Coffee Label, impressa direto no sachê.</li></ul></div>
+      <div><h3>O café</h3><ul class="lst"><li>Café especial com laudo: 80+ pontos SCA, avaliado por Q-Grader.</li><li>Origem única: Sul de Minas, Região Vulcânica.</li><li>100% arábica, torra média, moído na medida para o drip.</li><li>10 g por sachê. Validade de 6 meses.</li><li>Dosado, selado e conferido um a um, em pequenos lotes.</li></ul></div>
+      <div><h3>Como preparar</h3><p>Abra o sachê na linha indicada, encaixe as abas na borda da xícara, despeje água quente aos poucos e espere coar. Não precisa de cafeteira.</p></div>
+    </div>
   </div>
 </section>
 <section class="sec cinza">
   <div class="wrap">
+    <div class="cab"><span class="olho">Detalhes</span><h2>Ficha do produto</h2></div>
+    <div class="ficha"><div><span>Tamanho</span><b>10 × 12 cm ou 10 × 15 cm</b></div><div><span>Material</span><b>Kraft Clássico, Kraft Premium, Branco Premium</b></div><div><span>Café</span><b>10 g · 80+ pontos SCA</b></div><div><span>Origem</span><b>Sul de Minas, Região Vulcânica</b></div><div><span>Validade</span><b>6 meses</b></div><div><span>Produção</span><b>2 dias úteis</b></div></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
     <div class="cab"><span class="olho">Dúvidas</span><h2>Antes de pedir</h2></div>
-    <div class="faq"><details><summary>Posso mudar a arte?</summary><p>As artes prontas vão exatamente como nas fotos. Para uma arte com o seu nome, a sua marca ou do seu jeito, veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.</p></details><details><summary>Posso misturar artes no mesmo pedido?</summary><p>Sim. Coloque uma arte no carrinho, volte e escolha outra, cada uma a partir de 20 sachês. Artes do mesmo sachê somam para a faixa de preço.</p></details><details><summary>Qual é a quantidade mínima?</summary><p>A partir de 20 sachês, de 10 em 10.</p></details><details><summary>Qual é o prazo?</summary><p>Produzimos em 2 dias úteis depois da confirmação do pagamento. Em seguida vem o prazo da transportadora, que aparece no carrinho depois de informar o CEP.</p></details><details><summary>Precisa de cafeteira?</summary><p>Não. O sachê tem filtro interno: abra, encaixe na xícara e despeje cerca de 150 ml de água quente, sem ferver, aos poucos.</p></details><details><summary>Tem nota fiscal?</summary><p>Sim, em todos os pedidos, para empresa ou pessoa física.</p></details></div>
+    <div class="faq"><details><summary>Posso mudar a arte?</summary><p>As artes prontas vão exatamente como nas fotos. Para uma arte com o seu nome, a sua marca ou do seu jeito, veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.</p></details><details><summary>Posso misturar artes no mesmo pedido?</summary><p>Sim. Coloque uma arte no carrinho, volte e escolha outra, cada uma a partir de 20 sachês. Artes do mesmo sachê somam para a faixa de preço.</p></details><details><summary>Qual é a quantidade mínima?</summary><p>A partir de 20 sachês, de 10 em 10.</p></details><details><summary>Qual é o prazo?</summary><p>Produzimos em 2 dias úteis depois da confirmação do pagamento. Em seguida vem o prazo da transportadora, que aparece no carrinho depois de informar o CEP.</p></details><details><summary>Qual é a validade do café?</summary><p>6 meses. O café é 100% arábica, torra média, moído na medida para o preparo em drip.</p></details><details><summary>Precisa de cafeteira?</summary><p>Não. Abra o sachê, encaixe as abas na borda da xícara, despeje água quente aos poucos e aguarde coar.</p></details><details><summary>Tem nota fiscal?</summary><p>Sim, em todos os pedidos, para empresa ou pessoa física.</p></details></div>
   </div>
 </section>
 <footer>
@@ -828,7 +865,7 @@ var A={"n": "Drip Café&Café", "tema": "cafe-e-cafe", "teste": false, "pronta":
 var UTM='utm_source=drip-landing&utm_medium=site&utm_campaign=brindes&utm_content=pagina-'+A.tema;
 var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
 document.querySelectorAll('.js-zap').forEach(function(a){a.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Vim pelo site da Drip Coffee Label e tenho uma dúvida sobre o '+A.n+'.')});
-var c=document.querySelector('.pp'),pv=c.querySelector('.js-previa'),mod=Object.keys(A.nomes)[0],sa=A.saches[mod][0],g=0,q=A.min,menos=c.querySelector('[data-passo="-1"]');
+var c=document.querySelector('.pp'),im=document.getElementById('foto'),b0=c.querySelector('.mi button[data-previa]'),viva=null,mod=Object.keys(A.nomes)[0],sa=A.saches[mod][0],g=0,q=A.min,menos=c.querySelector('[data-passo="-1"]');
 function val(id){var i=document.getElementById('c-'+id);return i?i.value.trim():''}
 function ex(id){for(var k=0;k<A.campos.length;k++)if(A.campos[k].id===id)return A.campos[k].exemplo;return ''}
 function vd(){var v=val('data')||ex('data');var p=v.split('-');return p.length===3?{d:+p[2],m:+p[1],a:p[0]}:null}
@@ -853,11 +890,19 @@ function preenche(raiz){var n1=val('n1')||ex('n1'),n2=val('n2')||ex('n2'),d=vd()
   raiz.querySelectorAll('[data-tpl]').forEach(function(el){el.textContent=tpl(el.getAttribute('data-tpl'))});
   raiz.querySelectorAll('[data-w]').forEach(cabe);
   raiz.querySelectorAll('[data-apos]').forEach(function(r){var tx=r.parentNode.querySelector('[id="'+r.getAttribute('data-apos')+'"]');try{var b=tx.getBBox();r.setAttribute('x',(b.x+b.width+1).toFixed(2))}catch(e){}})}
-function desenha(){pv.innerHTML=svgDe(mod,sa);preenche(pv)}
+if(!A.pronta){viva=document.createElement('div');viva.className='arte-viva';im.parentNode.appendChild(viva)}
+function naPrevia(){return b0.getAttribute('aria-current')==='true'}
+function encaixa(){if(!viva)return;viva.hidden=!naPrevia()||!im.naturalWidth;viva.style.left=im.offsetLeft+'px';viva.style.top=im.offsetTop+'px';viva.style.width=im.offsetWidth+'px';viva.style.height=im.offsetHeight+'px'}
+im.addEventListener('load',function(){encaixa();if(viva&&!viva.hidden)preenche(viva)});addEventListener('resize',encaixa);
+function desenha(){var src=A.pronta?A.foto[mod]:A.bases[sa][0];b0.dataset.src=src;b0.dataset.alt=A.nomes[mod];b0.querySelector('img').src=A.mini[mod][sa];
+  if(naPrevia()&&im.getAttribute('src')!==src){im.src=src;im.className='';im.alt=A.nomes[mod]}
+  encaixa();if(viva){viva.innerHTML='<div class="arte">'+A.svg[mod]+'</div>';if(!viva.hidden)preenche(viva)}}
 function sasDe(){var w=c.querySelector('.js-sas');if(!w)return;var l=A.saches[mod];w.hidden=l.length<2;
   w.innerHTML=l.length<2?'':l.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="'+(s===sa)+'">'+A.sn[s]+'</button>'}).join('')}
 function genDe(){var w=c.querySelector('.gen');if(w)w.hidden=!(A.svg[mod]&&A.svg[mod].indexOf('{G:')>=0)}
 function fx(){return A.fx[sa]||[]}
+function fxDe(){var w=c.querySelector('.js-fx');if(!w||w.hidden)return;var f=fx();w.innerHTML=f.map(function(x,k){var ate=k+1<f.length?f[k+1][0]-1:0;
+  return '<button type="button" data-q="'+x[0]+'"><span>'+(ate?x[0]+' a '+ate+' sachês':x[0]+' sachês ou mais')+(k?'<small>'+(k==f.length-1?'melhor preço':'desconto')+'</small>':'')+'</span><b>'+brl(x[1])+'</b></button>'}).join('')}
 function preco(n){var f=fx(),p=f.length?f[0][1]:0;f.forEach(function(x){if(n>=x[0])p=x[1]});return p}
 function opn(){var o=A.op[mod][sa];return o?'Opção '+z(o)+' ':''}
 function texto(){if(A.pronta)return A.n+' · '+opn()+A.nomes[mod];var d=vd(),gn=c.querySelector('.gen'),dt=d?z(d.d)+'/'+z(d.m)+'/'+d.a:'';
@@ -865,22 +910,26 @@ function texto(){if(A.pronta)return A.n+' · '+opn()+A.nomes[mod];var d=vd(),gn=
   return A.n+' · '+opn()+A.nomes[mod]+' ('+A.sn[sa].split(' 10')[0]+') | '+nm+(gn&&!gn.hidden?' ('+(g?'masculino':'feminino')+')':'')+' | '+dt}
 function falta(){if(A.pronta)return '';for(var k=0;k<A.campos.length;k++){var f=A.campos[k];if(!val(f.id))return f.tipo==='data'?'Escolha a '+f.rotulo.toLowerCase()+'.':'Preencha o campo '+f.rotulo.toLowerCase()+'.'}
   if(!c.querySelector('.js-ok').checked)return 'Marque a confirmação de que os textos estão corretos.';return ''}
-function mostra(){c.querySelector('.js-n').textContent=q+' sachês';menos.disabled=q<=A.min;c.querySelector('.js-sache').textContent=A.sn[sa]+' cm';
+function mostra(){c.querySelector('.js-n').textContent=q+' sachês';var an=c.querySelector('.js-arte-nome');if(an)an.textContent=A.nomes[mod];c.querySelectorAll('.js-fx button').forEach(function(b,k){var f=fx(),de=f[k][0],ate=k+1<f.length?f[k+1][0]:1e9;b.setAttribute('aria-pressed',String(q>=de&&q<ate))});menos.disabled=q<=A.min;c.querySelector('.js-sache').textContent=A.sn[sa]+' cm';
   var un=c.querySelector('.js-un');if(un&&fx().length){var u=preco(q);un.textContent=brl(u)+' por sachê';c.querySelector('.js-tot').textContent=brl(u*q)}
   c.querySelectorAll('.js-conta').forEach(function(s){var i=document.getElementById('c-'+s.dataset.c);s.textContent=i.value.length+'/'+i.maxLength})}
-function troca(){fonte(mod);sasDe();genDe();desenha();mostra();var b=c.querySelector('.mods button[data-m="'+mod+'"] .mini img');if(b)b.src=A.mini[mod][sa]}
+function troca(){fonte(mod);sasDe();genDe();fxDe();desenha();mostra();var b=c.querySelector('.mods button[data-m="'+mod+'"] .mini img');if(b)b.src=A.mini[mod][sa]}
 c.addEventListener('input',function(e){if(e.target.matches('.cp input')){desenha();mostra()}if(e.target.matches('.js-ok,.cp input')){var er=c.querySelector('.js-erro');if(er)er.textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('change',function(e){if(e.target.matches('.js-ok')){c.querySelector('.js-erro').textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('click',function(e){
-  var m=e.target.closest('.mods button');if(m){mod=m.dataset.m;if(A.saches[mod].indexOf(sa)<0)sa=A.saches[mod][0];c.querySelectorAll('.mods button').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});troca();if(innerWidth<900)pv.scrollIntoView({behavior:'smooth',block:'center'});return}
+  var m=e.target.closest('.mods button');if(m){mod=m.dataset.m;if(A.saches[mod].indexOf(sa)<0)sa=A.saches[mod][0];c.querySelectorAll('.mods button').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});troca();if(!naPrevia())b0.click();return}
   var s=e.target.closest('.js-sas button');if(s){sa=s.dataset.s;troca();return}
   var gb=e.target.closest('.gen button');if(gb){g=+gb.dataset.g;c.querySelectorAll('.gen button').forEach(function(b){b.setAttribute('aria-pressed',String(b===gb))});desenha();return}
   var b=e.target.closest('[data-passo]');if(b){q=Math.max(A.min,Math.min(5000,q+(+b.dataset.passo)*A.passo));mostra();return}
+  var fb=e.target.closest('.js-fx button');if(fb){q=Math.max(A.min,Math.ceil(+fb.dataset.q/A.passo)*A.passo);mostra();return}
   var bt=e.target.closest('.js-comprar');if(bt){var f=falta();if(f){e.preventDefault();e.stopImmediatePropagation();var er=c.querySelector('.js-erro');er.textContent=f;if(/confirma/.test(f))c.querySelector('.conf').classList.add('erro');er.scrollIntoView({behavior:'smooth',block:'center'});return}
     var arte=(A.teste?'TESTE ADAPTÁVEL · ':'')+texto(),p=A.prod[sa];
     if(p){bt.href='https://www.bloomingclub.com.br/checkout/cart?drip_artes='+encodeURIComponent(JSON.stringify([{p:p,s:A.sn[sa],q:q,a:[[arte,q]]}]))+'&'+UTM;bt.removeAttribute('target')}
     else{bt.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Quero o '+arte+' ('+A.sn[sa]+'), '+q+' sachês.');bt.target='_blank'}}
 },true);
+/* galeria: a miniatura troca a foto; a 1ª é a arte escolhida (depois da animação da galeria, que ouve o mesmo clique) */
+c.addEventListener('click',function(e){var t=e.target.closest('.mi button');if(!t)return;im.src=t.dataset.src;im.alt=t.dataset.alt;im.className=t.dataset.cena==='1'?'cena':'';
+  c.querySelectorAll('.mi button').forEach(function(x){x.setAttribute('aria-current',String(x===t))});if(t===b0)desenha();else encaixa()});
 troca();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(desenha);
 var PX_DRIP='1636404041306148',PX_NUVEM='29552796950978987';

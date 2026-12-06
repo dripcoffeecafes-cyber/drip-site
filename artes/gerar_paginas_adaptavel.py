@@ -7,13 +7,19 @@ Dois tipos de tema, com a mesma página (cabeçalho, estilos e rodapé da págin
   artes/importar_adaptavel.py) ou com data-tpl (modelo com {N} {D} {A} {A1}..{A3} {PROC} {G:fem|masc}; do artes/importar_vivo.py).
 - arte pronta (tipo "pronta", ex.: Café&Café): sem campos; a prévia é a foto recortada do sachê impresso e o preço é o da
   tabela das artes prontas (catalogo/modelos.json, artes_prontas).
-Miniaturas em assets/img/adaptaveis/<tema>/mini/<modelo>_<sachê>.webp; galeria em assets/img/temas/<tema>/ (artes/imagens_temas.py).
+Página de produto única (artes/pagina_produto.py, Adriano 06/12): galeria no topo com a arte escolhida como 1ª imagem
+(na adaptável, a arte viva por cima da foto do sachê liso), escolha da arte numa fileira de miniaturas, faixas, quantidade e Comprar.
+Miniaturas em assets/img/adaptaveis/<tema>/mini/<modelo>_<sachê>.webp; galeria em assets/img/produto/<tema>/ (artes/imagens_produto.py)
+ou, enquanto o tema não tem as imagens novas, em assets/img/temas/<tema>/ (artes/imagens_temas.py).
 Rodar: python3 artes/gerar_paginas_adaptavel.py  (no main: só os temas sem "teste")
       python3 artes/gerar_paginas_adaptavel.py --teste  (no ramo: inclui os temas em teste, com noindex)
 """
 import json, re, html, sys
 from pathlib import Path
 from PIL import Image as _I
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from galeria_deslizar import GAL
+from pagina_produto import fotos, galeria, garantias, secoes, SACHE as SACHE_TXT
 
 R = Path(__file__).resolve().parent.parent
 CFG = json.loads((R / 'catalogo/adaptaveis.json').read_text())
@@ -41,42 +47,11 @@ def svg_modelo(tema, m):
 BASES = {k: ['../../assets/img/adaptaveis/bases/' + k + '.webp', round(_I.open(R / f'assets/img/adaptaveis/bases/{k}.webp').width / 1000, 4)]
          for k in ('kraft-classico', 'kraft-premium', 'branco-premium')}
 CSS = """<style>
-.saq{position:relative;width:min(100%,340px);margin:0 auto;isolation:isolate;filter:drop-shadow(0 12px 18px rgba(40,25,15,.25))}
-.saq .base{display:block;width:100%;height:100%;object-fit:fill}
-.saq .arte{position:absolute;inset:4%;mix-blend-mode:multiply;opacity:.93}
-.saq .arte svg{display:block;width:100%;height:100%;filter:none}
-.saq.foto{filter:none}.saq.foto img{display:block;width:100%;height:auto}
-@media(max-width:900px){.ad .previa .saq{width:auto;height:34vh;height:34svh}.ad .previa .saq.foto img{height:100%;width:auto}}
-.ad{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding:8px 0 56px}
-@media(max-width:900px){.ad{grid-template-columns:1fr;gap:22px}}
-.ad .previa{position:sticky;top:90px;background:linear-gradient(#f3eee7,#e9e2d8);padding:28px;display:flex;justify-content:center}
-@media(max-width:900px){.ad .previa{top:58px;z-index:30;padding:10px;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}}
-.ad .previa .selo-p{position:absolute;z-index:2;left:12px;top:12px;font:500 11px 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#fff;padding:5px 9px;color:var(--cafe)}
-@media(max-width:900px){.ad .previa .selo-p{display:none}}
-.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 20px}.mods.m4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:520px){.mods.m4{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mods small{display:block;font-size:11px;color:var(--apoio);line-height:1.3;margin-top:2px}
-.mods .mini{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;margin-bottom:6px;background:#f3eee7;padding:6px}.mods .mini img{max-width:100%;max-height:100%;width:auto;height:auto}
-.mods button{border:1px solid var(--borda);background:#fff;padding:8px 8px 6px;cursor:pointer;font:400 13px/1.3 'Outfit',sans-serif;color:var(--texto);text-align:left}
-.mods button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--ink)}
-.mods .num{font:600 11px 'Outfit',sans-serif;letter-spacing:.08em;color:var(--apoio);display:block}
-.sas{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 20px}.sas[hidden]{display:none}
-.sas button,.gen button{border:1px solid var(--borda);background:#fff;padding:10px 14px;cursor:pointer;font:400 14px 'Outfit',sans-serif;color:var(--texto)}
-.sas button[aria-pressed="true"],.gen button[aria-pressed="true"]{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);color:var(--ink)}
-.gen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 18px}.gen[hidden]{display:none}.gen span{font:400 14px 'Outfit',sans-serif;color:var(--texto);margin-right:4px}
-.rot{display:block;font:500 12px 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
-.cps{display:grid;gap:12px;margin-bottom:18px}
-.cp label{display:flex;justify-content:space-between;font:400 14px 'Outfit',sans-serif;color:var(--texto);margin-bottom:5px}
-.cp label small{color:var(--apoio)}
-.cp input{width:100%;padding:13px 14px;border:1px solid var(--borda);border-radius:0;font:400 16px 'Open Sans',sans-serif;color:var(--ink);background:#fff}
-.cp input:focus{outline:2px solid var(--cafe);outline-offset:-1px;border-color:var(--cafe)}
-.conf{display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--papel);border:1px solid var(--borda);font-size:14px;line-height:1.5;cursor:pointer;margin:4px 0 6px}
-.conf input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--cafe);flex:none}
-.conf.erro{border-color:#b3261e;background:#fdf3f2}
-.msg-erro{color:#b3261e;font-size:13.5px;min-height:20px;margin:2px 0 4px}
-.teste{background:#fff4d6;border:1px dashed #c99a1e;padding:10px 12px;font-size:13px;margin-bottom:14px}
-.tira{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,340px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.tira img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;scroll-snap-align:start;background:#efe9e1}
+.gal .pr .arte-viva .arte{position:absolute;inset:4%;mix-blend-mode:multiply;opacity:.93}
+.gal .pr .arte-viva svg{display:block;width:100%;height:100%}
+.gal .pr .arte-viva[hidden]{display:none}
+@media(max-width:899px){.pp.viva .gal{position:sticky;top:58px;z-index:30;background:#EDE6DC;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}
+ .pp.viva .gal .pr{aspect-ratio:auto;height:36vh;height:36svh}.pp.viva .gal .mi{display:none}}
 </style>
 """
 
@@ -121,10 +96,9 @@ def pagina(t):
 
     def num(m):
         ns = [f'{m["opcoes"][s]:02d}' for s in m['saches'] if s in m['opcoes']]
-        return f'<span class="num">{" · ".join(ns)}</span>' if ns else ''
-    botoes = ''.join(f'<button type="button" data-m="{m["slug"]}" aria-pressed="{str(i == 0).lower()}"><span class="mini"><img src="{mini(tema, m, m["saches"][0])}" alt="" loading="lazy"></span>'
-                     f'{num(m)}{e(m["nome"])}<small>{e(" ou ".join(CFG["saches"][s].split(" 10")[0] for s in m["saches"]))}</small></button>' for i, m in enumerate(mods))
-    n_mods = 'mods m4' if len(mods) > 9 else 'mods'
+        return ns[0] if ns else ''
+    botoes = ''.join(f'<button type="button" data-m="{m["slug"]}" aria-pressed="{str(i == 0).lower()}" aria-label="{e(m["nome"])}"><span class="mini"><img src="{mini(tema, m, m["saches"][0])}" alt="" loading="lazy"></span>{num(m) or "%02d" % (i + 1)}</button>'
+                     for i, m in enumerate(mods))
 
     fx = {s: AP['faixas'][s] for s in CFG['saches']} if pronta else (t.get('faixas') or {})
     tem_preco = any(fx.values())
@@ -132,76 +106,61 @@ def pagina(t):
                   else '<div class="tot"><span>Preço por sachê</span><b class="tnum">no carrinho</b></div>')
     teste_html = ('<p class="teste"><b>Protótipo (ramo de teste).</b> Preço ainda sem tabela; o carrinho usa os produtos da arte pronta do mesmo sachê e o pedido vai marcado TESTE.</p>'
                   if t.get('teste') else '')
+    escolha = ('<span class="rot">Escolha a arte<b class="js-arte-nome"></b></span>\n'
+               f'      <div class="mods" role="group" aria-label="Artes">{botoes}</div>')
     if pronta:
-        passos = f'''<span class="rot">1. Escolha a arte</span>
-      <div class="{n_mods}" role="group" aria-label="Artes">{botoes}</div>
-      <span class="rot">2. Quantidade</span>'''
-        conf = ''
-        gar1 = 'Arte pronta, exatamente como nas fotos. Você não precisa enviar nenhum arquivo.'
-        gar2 = f'A partir de {CFG["min"]} sachês por arte. Quer misturar? Coloque uma arte no carrinho, volte e escolha outra: artes do mesmo sachê somam para a faixa de preço.'
+        gar = ['Arte pronta, exatamente como nas fotos. Você não precisa enviar nenhum arquivo.',
+               f'A partir de {CFG["min"]} sachês por arte. Quer misturar? Coloque uma arte no carrinho, volte e escolha outra: artes do mesmo sachê somam para a faixa de preço.']
     else:
-        passos = f'''<span class="rot">1. Escolha a arte</span>
-      <div class="{n_mods}" role="group" aria-label="Modelos">{botoes}</div>
-      <div class="sas js-sas" role="group" aria-label="Sachê" hidden></div>
-      <span class="rot">2. Escreva os textos</span>
-      <div class="cps">{campos}</div>{gen}
-      <label class="conf"><input type="checkbox" class="js-ok"><span>Conferi os textos. A arte será impressa <b>exatamente como na prévia</b>, sem prova antes da produção.</span></label>
-      <p class="msg-erro js-erro" role="alert"></p>
-      <span class="rot">3. Quantidade</span>'''
-        gar1 = 'Você vê a arte pronta antes de comprar. Sem arquivo, sem espera de prova.'
-        gar2 = 'Quer outra fonte, monograma ou a sua própria arte? Veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.'
-    gal = ''.join(f'<img src="../../assets/img/temas/{tema}/{n}.webp" srcset="../../assets/img/temas/{tema}/{n}-p.webp 240w, ../../assets/img/temas/{tema}/{n}.webp 1100w" sizes="(max-width:600px) 78vw, 340px" alt="{e(a)}" width="1100" height="1100" loading="lazy">'
-                  for n, a in t.get('galeria', []))
-    galeria = f'''<section class="sec">
-  <div class="wrap">
-    <div class="cab"><span class="olho">Fotos reais e detalhes</span><h2>Impresso e fotografado aqui</h2></div>
-    <div class="tira" tabindex="0" aria-label="Galeria de fotos">{gal}</div>
-  </div>
-</section>
-''' if gal else ''
+        escolha += ('\n      <div class="sas js-sas" role="group" aria-label="Sachê" hidden></div>'
+                    '\n      <span class="rot">Escreva os textos</span>'
+                    f'\n      <div class="cps">{campos}</div>{gen}'
+                    '\n      <label class="conf"><input type="checkbox" class="js-ok"><span>Conferi os textos. A arte será impressa <b>exatamente como na prévia</b>, sem prova antes da produção.</span></label>'
+                    '\n      <p class="msg-erro js-erro" role="alert"></p>')
+        gar = ['Você vê a arte pronta antes de comprar. Sem arquivo, sem espera de prova.',
+               'Quer outra fonte, monograma ou a sua própria arte? Veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.']
+    gar.insert(1, f'Pronto em {CFG["prazo_dias"]} dias úteis depois da confirmação do pagamento, mais o prazo da transportadora, calculado pelo CEP no carrinho.')
+    gar.insert(2, 'Café especial 80+ pontos SCA, de origem única do Sul de Minas.')
+    fs = fotos(tema, [(f'temas/{tema}/{n}.webp', f'temas/{tema}/{n}-p.webp', a) for n, a in t.get('galeria', [])])
+
     if pronta:
-        faq = (f'<details><summary>Posso mudar a arte?</summary><p>As artes prontas vão exatamente como nas fotos. Para uma arte com o seu nome, a sua marca ou do seu jeito, veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.</p></details>'
-               f'<details><summary>Posso misturar artes no mesmo pedido?</summary><p>Sim. Coloque uma arte no carrinho, volte e escolha outra, cada uma a partir de {CFG["min"]} sachês. Artes do mesmo sachê somam para a faixa de preço.</p></details>')
+        faq = [('Posso mudar a arte?', 'As artes prontas vão exatamente como nas fotos. Para uma arte com o seu nome, a sua marca ou do seu jeito, veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.'),
+               ('Posso misturar artes no mesmo pedido?', f'Sim. Coloque uma arte no carrinho, volte e escolha outra, cada uma a partir de {CFG["min"]} sachês. Artes do mesmo sachê somam para a faixa de preço.')]
     else:
-        faq = ('<details><summary>O que posso alterar na arte?</summary><p>Os textos dos campos. Desenho, fonte e cores são os do modelo escolhido. Para monograma ou arte própria, veja os modelos personalizados.</p></details>'
-               '<details><summary>Tem prova antes de produzir?</summary><p>Não precisa: a prévia da página já é a arte final. Imprimimos exatamente o que você digitou, por isso confira com calma antes de comprar.</p></details>')
-    faq += (f'<details><summary>Qual é a quantidade mínima?</summary><p>A partir de {CFG["min"]} sachês, de {CFG["passo"]} em {CFG["passo"]}.</p></details>'
-            f'<details><summary>Qual é o prazo?</summary><p>Produzimos em {CFG["prazo_dias"]} dias úteis depois da confirmação do pagamento. Em seguida vem o prazo da transportadora, que aparece no carrinho depois de informar o CEP.</p></details>'
-            '<details><summary>Precisa de cafeteira?</summary><p>Não. O sachê tem filtro interno: abra, encaixe na xícara e despeje cerca de 150 ml de água quente, sem ferver, aos poucos.</p></details>'
-            '<details><summary>Tem nota fiscal?</summary><p>Sim, em todos os pedidos, para empresa ou pessoa física.</p></details>')
+        faq = [('O que posso alterar na arte?', 'Os textos dos campos. Desenho, fonte e cores são os do modelo escolhido. Para monograma ou arte própria, veja os modelos personalizados.'),
+               ('Tem prova antes de produzir?', 'Não precisa: a prévia da página já é a arte final. Imprimimos exatamente o que você digitou, por isso confira com calma antes de comprar.')]
+    faq += [('Qual é a quantidade mínima?', f'A partir de {CFG["min"]} sachês, de {CFG["passo"]} em {CFG["passo"]}.'),
+            ('Qual é o prazo?', f'Produzimos em {CFG["prazo_dias"]} dias úteis depois da confirmação do pagamento. Em seguida vem o prazo da transportadora, que aparece no carrinho depois de informar o CEP.')]
+    usados = sorted({s for m in mods for s in m['saches']}, key=list(CFG['saches']).index)
+    sache_txt = ('O sachê', [f'{SACHE_TXT[s][0]}: {SACHE_TXT[s][1].lower()}.' for s in usados] + ['Filtro interno e 10 g de café em cada sachê.', 'Arte da Drip Coffee Label, impressa direto no sachê.'])
+    ficha = [('Tamanho', ' ou '.join(sorted({CFG['saches'][s].split(' ', 2)[-1] + ' cm' for s in usados}))), ('Material', ', '.join(SACHE_TXT[s][0].split(' 10')[0] for s in usados)),
+             ('Café', '10 g · 80+ pontos SCA'), ('Origem', 'Sul de Minas, Região Vulcânica'), ('Validade', '6 meses'), ('Produção', f'{CFG["prazo_dias"]} dias úteis')]
+    abaixo, perg = secoes(t['nome'], 'pronta' if pronta else 'adaptavel', t.get('para_quem', []), sache_txt, ficha, faq)
     m0 = mods[0]
+    viva = '' if pronta else ' viva'
+    fx_attr = '' if tem_preco else ' hidden'
     main = f'''<main class="wrap">
   <nav class="migalha" aria-label="Você está em"><a href="../../">Início</a> / <a href="../">Modelos</a> / {e(t["nome"])}</nav>
-  <div class="ad pp" data-modelo="{tema}">
-    <div class="previa" aria-live="polite"><span class="selo-p">{"Foto real do sachê" if pronta else "Prévia da sua arte"}</span><div class="js-previa" role="img" aria-label="{"Sachê impresso da arte escolhida" if pronta else "Prévia do sachê com os textos digitados"}"></div></div>
+  <div class="pp{viva}" data-modelo="{tema}">
+    {galeria(fs, previa=True)}{GAL}
     <div class="info">
       {teste_html}<span class="olho">{e(t["olho"])}</span>
       <h1>{e(t["nome"])}</h1>
       <p class="med"><span class="js-sache">{e(CFG["saches"][m0["sache"]])} cm</span> · a partir de {CFG["min"]} sachês</p>
       <p class="res">{e(t["resumo"])}</p>
-      {passos}
+      {escolha}
+      <div class="fx js-fx" role="group" aria-label="Preço por quantidade"{fx_attr}></div>
       <div class="linha-q">
         <div class="stepper"><button type="button" data-passo="-1" aria-label="Menos {CFG["passo"]} sachês">−</button><output class="js-n tnum">{CFG["min"]} sachês</output><button type="button" data-passo="1" aria-label="Mais {CFG["passo"]} sachês">+</button></div>
         {preco_html}
       </div>
       <a class="btn btn-cafe js-comprar" data-produto="{tema}" href="#">Comprar</a>
       <a class="btn btn-linha js-zap" data-origem="pagina-{tema}" href="#" target="_blank" rel="noopener">Falar com a gente</a>
-      <ul class="gar">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{gar1}</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pronto em {CFG["prazo_dias"]} dias úteis depois da confirmação do pagamento, mais o prazo da transportadora, calculado pelo CEP no carrinho.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Café especial 80+ pontos SCA, de origem única do Sul de Minas.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{gar2}</span></li>
-      </ul>
+      {garantias(gar)}
     </div>
   </div>
 </main>
-{galeria}<section class="sec cinza">
-  <div class="wrap">
-    <div class="cab"><span class="olho">Dúvidas</span><h2>Antes de pedir</h2></div>
-    <div class="faq">{faq}</div>
-  </div>
-</section>
-'''
+{abaixo}'''
 
     js_cfg = {
         'n': t['nome'], 'tema': tema, 'teste': bool(t.get('teste')), 'pronta': pronta,
@@ -216,7 +175,7 @@ def pagina(t):
 var UTM='utm_source=drip-landing&utm_medium=site&utm_campaign=brindes&utm_content=pagina-'+A.tema;
 var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
 document.querySelectorAll('.js-zap').forEach(function(a){a.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Vim pelo site da Drip Coffee Label e tenho uma dúvida sobre o '+A.n+'.')});
-var c=document.querySelector('.pp'),pv=c.querySelector('.js-previa'),mod=Object.keys(A.nomes)[0],sa=A.saches[mod][0],g=0,q=A.min,menos=c.querySelector('[data-passo="-1"]');
+var c=document.querySelector('.pp'),im=document.getElementById('foto'),b0=c.querySelector('.mi button[data-previa]'),viva=null,mod=Object.keys(A.nomes)[0],sa=A.saches[mod][0],g=0,q=A.min,menos=c.querySelector('[data-passo="-1"]');
 function val(id){var i=document.getElementById('c-'+id);return i?i.value.trim():''}
 function ex(id){for(var k=0;k<A.campos.length;k++)if(A.campos[k].id===id)return A.campos[k].exemplo;return ''}
 function vd(){var v=val('data')||ex('data');var p=v.split('-');return p.length===3?{d:+p[2],m:+p[1],a:p[0]}:null}
@@ -241,11 +200,19 @@ function preenche(raiz){var n1=val('n1')||ex('n1'),n2=val('n2')||ex('n2'),d=vd()
   raiz.querySelectorAll('[data-tpl]').forEach(function(el){el.textContent=tpl(el.getAttribute('data-tpl'))});
   raiz.querySelectorAll('[data-w]').forEach(cabe);
   raiz.querySelectorAll('[data-apos]').forEach(function(r){var tx=r.parentNode.querySelector('[id="'+r.getAttribute('data-apos')+'"]');try{var b=tx.getBBox();r.setAttribute('x',(b.x+b.width+1).toFixed(2))}catch(e){}})}
-function desenha(){pv.innerHTML=svgDe(mod,sa);preenche(pv)}
+if(!A.pronta){viva=document.createElement('div');viva.className='arte-viva';im.parentNode.appendChild(viva)}
+function naPrevia(){return b0.getAttribute('aria-current')==='true'}
+function encaixa(){if(!viva)return;viva.hidden=!naPrevia()||!im.naturalWidth;viva.style.left=im.offsetLeft+'px';viva.style.top=im.offsetTop+'px';viva.style.width=im.offsetWidth+'px';viva.style.height=im.offsetHeight+'px'}
+im.addEventListener('load',function(){encaixa();if(viva&&!viva.hidden)preenche(viva)});addEventListener('resize',encaixa);
+function desenha(){var src=A.pronta?A.foto[mod]:A.bases[sa][0];b0.dataset.src=src;b0.dataset.alt=A.nomes[mod];b0.querySelector('img').src=A.mini[mod][sa];
+  if(naPrevia()&&im.getAttribute('src')!==src){im.src=src;im.className='';im.alt=A.nomes[mod]}
+  encaixa();if(viva){viva.innerHTML='<div class="arte">'+A.svg[mod]+'</div>';if(!viva.hidden)preenche(viva)}}
 function sasDe(){var w=c.querySelector('.js-sas');if(!w)return;var l=A.saches[mod];w.hidden=l.length<2;
   w.innerHTML=l.length<2?'':l.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="'+(s===sa)+'">'+A.sn[s]+'</button>'}).join('')}
 function genDe(){var w=c.querySelector('.gen');if(w)w.hidden=!(A.svg[mod]&&A.svg[mod].indexOf('{G:')>=0)}
 function fx(){return A.fx[sa]||[]}
+function fxDe(){var w=c.querySelector('.js-fx');if(!w||w.hidden)return;var f=fx();w.innerHTML=f.map(function(x,k){var ate=k+1<f.length?f[k+1][0]-1:0;
+  return '<button type="button" data-q="'+x[0]+'"><span>'+(ate?x[0]+' a '+ate+' sachês':x[0]+' sachês ou mais')+(k?'<small>'+(k==f.length-1?'melhor preço':'desconto')+'</small>':'')+'</span><b>'+brl(x[1])+'</b></button>'}).join('')}
 function preco(n){var f=fx(),p=f.length?f[0][1]:0;f.forEach(function(x){if(n>=x[0])p=x[1]});return p}
 function opn(){var o=A.op[mod][sa];return o?'Opção '+z(o)+' ':''}
 function texto(){if(A.pronta)return A.n+' · '+opn()+A.nomes[mod];var d=vd(),gn=c.querySelector('.gen'),dt=d?z(d.d)+'/'+z(d.m)+'/'+d.a:'';
@@ -253,22 +220,26 @@ function texto(){if(A.pronta)return A.n+' · '+opn()+A.nomes[mod];var d=vd(),gn=
   return A.n+' · '+opn()+A.nomes[mod]+' ('+A.sn[sa].split(' 10')[0]+') | '+nm+(gn&&!gn.hidden?' ('+(g?'masculino':'feminino')+')':'')+' | '+dt}
 function falta(){if(A.pronta)return '';for(var k=0;k<A.campos.length;k++){var f=A.campos[k];if(!val(f.id))return f.tipo==='data'?'Escolha a '+f.rotulo.toLowerCase()+'.':'Preencha o campo '+f.rotulo.toLowerCase()+'.'}
   if(!c.querySelector('.js-ok').checked)return 'Marque a confirmação de que os textos estão corretos.';return ''}
-function mostra(){c.querySelector('.js-n').textContent=q+' sachês';menos.disabled=q<=A.min;c.querySelector('.js-sache').textContent=A.sn[sa]+' cm';
+function mostra(){c.querySelector('.js-n').textContent=q+' sachês';var an=c.querySelector('.js-arte-nome');if(an)an.textContent=A.nomes[mod];c.querySelectorAll('.js-fx button').forEach(function(b,k){var f=fx(),de=f[k][0],ate=k+1<f.length?f[k+1][0]:1e9;b.setAttribute('aria-pressed',String(q>=de&&q<ate))});menos.disabled=q<=A.min;c.querySelector('.js-sache').textContent=A.sn[sa]+' cm';
   var un=c.querySelector('.js-un');if(un&&fx().length){var u=preco(q);un.textContent=brl(u)+' por sachê';c.querySelector('.js-tot').textContent=brl(u*q)}
   c.querySelectorAll('.js-conta').forEach(function(s){var i=document.getElementById('c-'+s.dataset.c);s.textContent=i.value.length+'/'+i.maxLength})}
-function troca(){fonte(mod);sasDe();genDe();desenha();mostra();var b=c.querySelector('.mods button[data-m="'+mod+'"] .mini img');if(b)b.src=A.mini[mod][sa]}
+function troca(){fonte(mod);sasDe();genDe();fxDe();desenha();mostra();var b=c.querySelector('.mods button[data-m="'+mod+'"] .mini img');if(b)b.src=A.mini[mod][sa]}
 c.addEventListener('input',function(e){if(e.target.matches('.cp input')){desenha();mostra()}if(e.target.matches('.js-ok,.cp input')){var er=c.querySelector('.js-erro');if(er)er.textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('change',function(e){if(e.target.matches('.js-ok')){c.querySelector('.js-erro').textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('click',function(e){
-  var m=e.target.closest('.mods button');if(m){mod=m.dataset.m;if(A.saches[mod].indexOf(sa)<0)sa=A.saches[mod][0];c.querySelectorAll('.mods button').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});troca();if(innerWidth<900)pv.scrollIntoView({behavior:'smooth',block:'center'});return}
+  var m=e.target.closest('.mods button');if(m){mod=m.dataset.m;if(A.saches[mod].indexOf(sa)<0)sa=A.saches[mod][0];c.querySelectorAll('.mods button').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});troca();if(!naPrevia())b0.click();return}
   var s=e.target.closest('.js-sas button');if(s){sa=s.dataset.s;troca();return}
   var gb=e.target.closest('.gen button');if(gb){g=+gb.dataset.g;c.querySelectorAll('.gen button').forEach(function(b){b.setAttribute('aria-pressed',String(b===gb))});desenha();return}
   var b=e.target.closest('[data-passo]');if(b){q=Math.max(A.min,Math.min(5000,q+(+b.dataset.passo)*A.passo));mostra();return}
+  var fb=e.target.closest('.js-fx button');if(fb){q=Math.max(A.min,Math.ceil(+fb.dataset.q/A.passo)*A.passo);mostra();return}
   var bt=e.target.closest('.js-comprar');if(bt){var f=falta();if(f){e.preventDefault();e.stopImmediatePropagation();var er=c.querySelector('.js-erro');er.textContent=f;if(/confirma/.test(f))c.querySelector('.conf').classList.add('erro');er.scrollIntoView({behavior:'smooth',block:'center'});return}
     var arte=(A.teste?'TESTE ADAPTÁVEL · ':'')+texto(),p=A.prod[sa];
     if(p){bt.href='https://www.bloomingclub.com.br/checkout/cart?drip_artes='+encodeURIComponent(JSON.stringify([{p:p,s:A.sn[sa],q:q,a:[[arte,q]]}]))+'&'+UTM;bt.removeAttribute('target')}
     else{bt.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Quero o '+arte+' ('+A.sn[sa]+'), '+q+' sachês.');bt.target='_blank'}}
 },true);
+/* galeria: a miniatura troca a foto; a 1ª é a arte escolhida (depois da animação da galeria, que ouve o mesmo clique) */
+c.addEventListener('click',function(e){var t=e.target.closest('.mi button');if(!t)return;im.src=t.dataset.src;im.alt=t.dataset.alt;im.className=t.dataset.cena==='1'?'cena':'';
+  c.querySelectorAll('.mi button').forEach(function(x){x.setAttribute('aria-current',String(x===t))});if(t===b0)desenha();else encaixa()});
 troca();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(desenha);
 var PX_DRIP='1636404041306148',PX_NUVEM='29552796950978987';

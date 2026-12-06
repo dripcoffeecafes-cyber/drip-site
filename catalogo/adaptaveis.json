@@ -212,7 +212,13 @@
           "O café e a ficha técnica"
         ]
       ],
-      "codigo": "DCL-PD-CAS"
+      "codigo": "DCL-PD-CAS",
+      "para_quem": [
+        "Lembrancinha para os convidados do casamento",
+        "Chá de panela, chá bar e noivado",
+        "Presente para padrinhos e madrinhas",
+        "Bodas e renovação de votos"
+      ]
     },
     {
       "slug": "formatura",
@@ -439,6 +445,12 @@
           "13",
           "O café e a ficha técnica"
         ]
+      ],
+      "para_quem": [
+        "Lembrancinha da turma na colação e no baile",
+        "Presente para professores, paraninfos e homenageados",
+        "Família e amigos que acompanharam a jornada",
+        "Consultório ou escritório de quem acabou de se formar"
       ]
     },
     {
@@ -639,6 +651,13 @@
           "13",
           "O café e a ficha técnica"
         ]
+      ],
+      "para_quem": [
+        "Quem ama café, para o dia a dia",
+        "Escritório e equipe, para a pausa do café",
+        "Amigo secreto: presente pronto e com humor",
+        "Lojas, consultórios e cafeterias, como mimo para clientes",
+        "Visitas, para o cafezinho com prosa"
       ]
     }
   ],

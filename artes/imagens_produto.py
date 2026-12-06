@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Galeria das páginas de produto da Drip (Adriano, 06/12): imagens feitas para o site, iguais em todos os produtos.
+
+Regra: primeiro as fotos reais do produto; depois os cartões de informação, sempre na mesma ordem:
+O sachê, Preto ou colorido (só personalizado premium), As artes (só tema), Como funciona, O café, Como preparar.
+Cartões no visual do site (fundo areia, Cormorant Garamond e Outfit), sem texto de anúncio. A Shopee e o Mercado Livre
+servem só de fonte de informação, nunca de imagem.
+
+Saída: assets/img/produto/<slug>/NN.webp (1100 px) e NN-p.webp (240 px). Fotos reais são só copiadas (recorte quadrado).
+Rodar: python3 artes/imagens_produto.py [slug ...]   (sem slug: todos do PRODUTOS)
+Precisa do Playwright com o Chromium (python3 -m playwright install chromium).
+"""
+import asyncio, json, shutil, sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+from pathlib import Path
+from PIL import Image
+
+R = Path(__file__).resolve().parent.parent
+IMG = R / 'assets/img'
+FONTES = R / 'artes/fontes'
+C = json.loads((R / 'catalogo/modelos.json').read_text())
+AD = json.loads((R / 'catalogo/adaptaveis.json').read_text())
+
+MED = {'kraft-classico': ('Kraft Clássico', '10 × 12 cm', 10, 12, 'Kraft natural, aspecto rústico'),
+       'kraft-premium': ('Kraft Premium', '10 × 15 cm', 10, 15, 'Kraft liso, cantos arredondados'),
+       'branco-premium': ('Branco Premium', '10 × 15 cm', 10, 15, 'Papel branco')}
+IMPRESSAO = {'kraft-classico': 'Preto sólido', 'kraft-premium': 'Preto ou colorida', 'branco-premium': 'Preto ou colorida'}
+
+from pagina_produto import PASSOS  # textos dos passos: um lugar só (a página e a imagem dizem o mesmo)
+
+# Cada produto: tipo, sachês e fotos reais (arquivo em assets/img, texto alternativo). Capa = 1ª foto (também a do cartão do catálogo).
+PRODUTOS = {
+    'kraft-premium': {'tipo': 'personalizado', 'saches': ['kraft-premium'], 'fotos': [
+        ('ml/kraft-premium-01.webp', 'Drip Kraft Premium com a sua marca impressa'),
+        ('real/dkj-q.webp', 'Drip Kraft Premium da DKJ Psicologia, foto real'),
+        ('real/matrikem-q.webp', 'Drip Kraft Premium da MatriKem, foto real'),
+        ('o2.webp', 'Drip Kraft Premium com a sua marca em reunião de negócios')]},
+    'cafe-e-cafe': {'tipo': 'pronta', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [
+        ('temas/cafe-e-cafe/01.webp', 'Drip Café é Vida em sachê branco ao lado do drip na caneca, foto real'),
+        ('temas/cafe-e-cafe/07.webp', 'Drip Tá Bão em kraft premium, foto real'),
+        ('temas/cafe-e-cafe/08.webp', 'Drip Café, Café e Mais Café em kraft clássico, foto real'),
+        ('temas/cafe-e-cafe/09.webp', 'Drip Uai, Sô em sachê branco, foto real'),
+        ('temas/cafe-e-cafe/10.webp', 'Drip Formulário Mineiro em kraft premium, foto real')]},
+}
+
+CSS = f"""
+@font-face{{font-family:Cormorant;src:url({(FONTES/'cormorant-garamond-latin-300-normal.woff2').as_uri()});font-weight:300}}
+@font-face{{font-family:Cormorant;src:url({(FONTES/'cormorant-garamond-latin-400-normal.woff2').as_uri()});font-weight:400}}
+@font-face{{font-family:Cormorant;src:url({(FONTES/'cormorant-garamond-latin-500-normal.woff2').as_uri()});font-weight:500}}
+@font-face{{font-family:Cormorant;src:url({(FONTES/'cormorant-garamond-latin-400-italic.woff2').as_uri()});font-style:italic}}
+@font-face{{font-family:Outfit;src:url({(FONTES/'outfit-latin-300-normal.woff2').as_uri()});font-weight:300}}
+@font-face{{font-family:Outfit;src:url({(FONTES/'outfit-latin-400-normal.woff2').as_uri()});font-weight:400}}
+@font-face{{font-family:Outfit;src:url({(FONTES/'outfit-latin-500-normal.woff2').as_uri()});font-weight:500}}
+@font-face{{font-family:Outfit;src:url({(FONTES/'outfit-latin-600-normal.woff2').as_uri()});font-weight:600}}
+*{{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums !important}}
+html,body{{width:1100px;height:1100px;overflow:hidden}}
+body{{background:#F0EEEC;font-family:Outfit;font-weight:300;color:#3F3D3B;position:relative;font-variant-numeric:lining-nums}}
+.c{{position:absolute;inset:0;padding:84px 84px 0}}
+.olho{{font:500 26px Outfit;letter-spacing:.24em;text-transform:uppercase;color:#854734}}
+h2{{font:400 92px/1 Cormorant;color:#1D1D1B;margin-top:20px;letter-spacing:-.01em}}
+.sub{{font:300 36px/1.35 Outfit;margin-top:20px;max-width:900px}}
+.marca{{position:absolute;right:84px;bottom:64px;height:70px;opacity:.9}}
+
+.rows{{margin-top:36px}}
+.rows div{{display:flex;justify-content:space-between;align-items:baseline;gap:30px;padding:22px 0;border-bottom:1px solid #CDCCCC}}
+.rows div:first-child{{border-top:1px solid #CDCCCC}}
+.rows span{{font:500 22px Outfit;letter-spacing:.16em;text-transform:uppercase;color:#716F6E;white-space:nowrap}}
+.rows b{{font:400 48px/1.1 Cormorant;color:#1D1D1B;text-align:right}}
+"""
+
+
+def pag(corpo, logo=False):
+    lg = f'<img class="marca" src="{(IMG/"logo.png").as_uri()}">' if logo else ''
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{corpo}{lg}</body></html>'
+
+
+def u(p):
+    return (IMG / p).as_uri()
+
+
+def card_sache(saches):
+    if len(saches) == 1:
+        s = saches[0]; nome, med, w, h, mat = MED[s]
+        alt = 470; larg = round(alt * w / h)
+        return pag(f'''<div class="c"><span class="olho">O sachê</span><h2>{nome}</h2>
+<div style="display:flex;gap:56px;margin-top:44px;align-items:flex-start">
+ <div style="flex:1;font:300 36px/1.3 Outfit">
+  <p style="font:400 54px/1 Cormorant;color:#1D1D1B">{med}</p><p style="margin-top:10px">{mat}</p>
+  <p style="font:400 54px/1 Cormorant;color:#1D1D1B;margin-top:40px">{IMPRESSAO[s]}</p><p style="margin-top:10px">Impressão direto no sachê</p>
+  <p style="font:400 54px/1 Cormorant;color:#1D1D1B;margin-top:40px">10 g</p><p style="margin-top:10px">De café, com filtro de papel</p></div>
+ <div style="position:relative;width:{larg+60}px;height:{alt+60}px;flex:none">
+  <img src="{u('adaptaveis/bases/'+s+'.webp')}" style="position:absolute;left:0;top:0;width:{larg}px;height:{alt}px;object-fit:fill;filter:drop-shadow(0 14px 18px rgba(40,25,15,.18))">
+  <div style="position:absolute;left:8px;width:{larg-16}px;top:{alt+22}px;border-top:1px solid #716F6E"></div>
+  <div style="position:absolute;left:0;width:{larg}px;top:{alt+30}px;text-align:center;font:500 24px Outfit;letter-spacing:.12em;color:#716F6E">{w} CM</div>
+  <div style="position:absolute;left:{larg+22}px;top:8px;height:{alt-16}px;border-left:1px solid #716F6E"></div>
+  <div style="position:absolute;left:{larg+30}px;top:{alt//2-30}px;font:500 24px Outfit;letter-spacing:.12em;color:#716F6E;writing-mode:vertical-rl">{h} CM</div>
+ </div></div></div><div class="fio"></div>''')
+    # vários sachês (tema): lado a lado, na escala real
+    esc = 34  # px por cm
+    cols = ''.join(f'''<div style="text-align:center;width:310px"><div style="height:{15*esc}px;display:flex;align-items:flex-end;justify-content:center">
+<img src="{u('adaptaveis/bases/'+s+'.webp')}" style="width:{MED[s][2]*esc}px;height:{MED[s][3]*esc}px;object-fit:fill;filter:drop-shadow(0 12px 16px rgba(40,25,15,.18))"></div>
+<p style="font:400 44px/1.05 Cormorant;color:#1D1D1B;margin-top:30px;white-space:nowrap">{MED[s][0]}</p><p style="font:300 32px Outfit;margin-top:8px">{MED[s][1]}</p></div>''' for s in saches)
+    return pag(f'''<div class="c"><span class="olho">O sachê</span><h2>Cada arte no seu sachê</h2>
+<p class="sub">Todos com filtro e 10 g de café.</p>
+<div style="display:flex;justify-content:space-between;margin-top:60px">{cols}</div></div>''')
+
+
+def card_cores(s):
+    pre = 'p-kraft-premium' if s == 'kraft-premium' else 'p-branco'
+    im = lambda f, t: f'''<div style="text-align:center"><img src="{u(f)}" style="height:500px;filter:drop-shadow(0 14px 18px rgba(40,25,15,.18))">
+<p style="font:500 26px Outfit;letter-spacing:.2em;text-transform:uppercase;color:#716F6E;margin-top:24px">{t}</p></div>'''
+    return pag(f'''<div class="c"><span class="olho">Impressão</span><h2>Preto ou colorido,<br>pelo mesmo preço</h2>
+<div style="display:flex;justify-content:center;gap:90px;margin-top:40px">{im(pre+'-pb-cut.webp', 'Preto')}{im(pre+'-cor-cut.webp', 'Colorido')}</div>
+<p style="font:300 32px/1.35 Outfit;margin-top:30px;text-align:center">O fundo é sempre o próprio sachê.</p></div>''', logo=False)
+
+
+def card_artes(tema):
+    t = next(x for x in AD['temas'] if x['slug'] == tema)
+    ms = t['modelos']
+    n = len(ms); cols = 6 if n > 8 else 4
+    cel = ''.join(f'''<div style="text-align:center"><div style="height:200px;display:flex;align-items:center;justify-content:center">
+<img src="{u('adaptaveis/'+tema+'/mini/'+m['slug']+'_'+(m.get('saches') or [m['sache']])[0]+'.webp')}" style="max-height:200px;max-width:136px;filter:drop-shadow(0 8px 10px rgba(40,25,15,.16))"></div>
+<p style="font:500 28px Outfit;letter-spacing:.08em;color:#854734;margin-top:12px">{k+1:02d}</p></div>'''
+                  for k, m in enumerate(ms))
+    return pag(f'''<div class="c"><span class="olho">As artes</span><h2>{n} artes para escolher</h2>
+<p class="sub">Impressas exatamente como nas fotos.</p>
+<div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:34px 22px;margin-top:56px">{cel}</div></div>''', logo=False)
+
+
+def card_passos(tipo):
+    tit, ps = PASSOS[tipo]
+    li = ''.join(f'''<div style="display:flex;gap:40px;align-items:baseline;padding:26px 0;border-bottom:1px solid #CDCCCC">
+<b style="font:300 84px/1 Cormorant;color:#854734;width:110px;flex:none">{k+1:02d}</b>
+<div><p style="font:400 52px/1.05 Cormorant;color:#1D1D1B">{a}</p><p style="font:300 30px/1.3 Outfit;margin-top:8px">{b}</p></div></div>''' for k, (a, b) in enumerate(ps))
+    return pag(f'''<div class="c"><span class="olho">Como funciona</span><h2>{tit}</h2><div style="margin-top:30px;border-top:1px solid #CDCCCC">{li}</div></div>''')
+
+
+def card_cafe():
+    return pag(f'''<div class="c"><span class="olho">O café</span>
+<div style="display:flex;align-items:center;gap:40px;margin-top:10px"><b style="font:300 300px/1 Cormorant;color:#854734;letter-spacing:-.03em">80+</b>
+<p style="font:400 58px/1.05 Cormorant;color:#1D1D1B">pontos SCA,<br>avaliado por<br>Q-Grader</p></div>
+<div class="rows" style="margin-top:20px"><div><span>Origem</span><b>Única, Sul de Minas</b></div><div><span>Grão</span><b>100% arábica</b></div>
+<div><span>Torra</span><b>Média</b></div><div><span>Produção</span><b>Selado um a um</b></div><div><span>Validade</span><b>6 meses</b></div></div></div>''')
+
+
+def card_preparo():
+    ps = [('Abra', 'o sachê'), ('Encaixe', 'na xícara'), ('Despeje', 'água quente')]
+    co = ''.join(f'''<div style="flex:1"><b style="font:300 80px/1 Cormorant;color:#854734">{k+1:02d}</b><p style="font:400 50px/1.05 Cormorant;color:#1D1D1B;margin-top:10px">{a}</p>
+<p style="font:300 32px/1.3 Outfit;margin-top:4px">{b}</p></div>''' for k, (a, b) in enumerate(ps))
+    return pag(f'''<img src="{u('preparo.webp')}" style="position:absolute;left:0;top:0;width:1100px;height:520px;object-fit:cover;object-position:50% 55%">
+<div class="c" style="top:520px;padding-top:50px"><span class="olho">Como preparar</span><h2 style="font-size:74px;margin-top:12px">Sem cafeteira</h2>
+<div style="display:flex;gap:40px;margin-top:30px">{co}</div></div>''', logo=False)
+
+
+def lista(slug):
+    p = PRODUTOS[slug]
+    itens = [('foto', f, a) for f, a in p['fotos']]
+    itens.append(('html', card_sache(p['saches']), 'O sachê: ' + ', '.join(MED[s][0] + ' ' + MED[s][1] for s in p['saches'])))
+    if p['tipo'] == 'personalizado' and p['saches'][0] != 'kraft-classico':
+        itens.append(('html', card_cores(p['saches'][0]), 'Impressão em preto ou colorida, pelo mesmo preço'))
+    if p.get('tema'):
+        itens.append(('html', card_artes(slug), 'As artes para escolher'))
+    tipo = p['tipo']
+    itens.append(('html', card_passos(tipo), 'Como funciona: ' + ', '.join(a for a, b in PASSOS[tipo][1])))
+    itens.append(('html', card_cafe(), 'Café especial 80+ pontos SCA, avaliado por Q-Grader, origem única do Sul de Minas'))
+    itens.append(('html', card_preparo(), 'Como preparar o drip em 3 passos, sem cafeteira'))
+    return itens
+
+
+def quadrado(src, dst):
+    im = Image.open(src).convert('RGB')
+    w, h = im.size; s = min(w, h)
+    im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((1100, 1100), Image.LANCZOS)
+    im.save(dst, 'WEBP', quality=82, method=6)
+    return im
+
+
+async def gera(slugs):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch()
+        pg = await b.new_page(viewport={'width': 1100, 'height': 1100})
+        for slug in slugs:
+            out = IMG / 'produto' / slug
+            shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
+            meta = []
+            for k, (tipo, x, alt) in enumerate(lista(slug), 1):
+                dst = out / f'{k:02d}.webp'
+                if tipo == 'foto':
+                    im = quadrado(IMG / x, dst)
+                else:
+                    tmp = out / '_t.html'; tmp.write_text(x)
+                    await pg.goto(tmp.as_uri(), wait_until='load')
+                    await pg.evaluate('document.fonts.ready'); tmp.unlink()
+                    png = out / '_t.png'
+                    await pg.screenshot(path=str(png))
+                    im = Image.open(png).convert('RGB'); png.unlink()
+                    im.save(dst, 'WEBP', quality=86, method=6)
+                p = im.copy(); p.thumbnail((240, 240)); p.save(out / f'{k:02d}-p.webp', 'WEBP', quality=80)
+                meta.append([f'{k:02d}', alt])
+            (out / 'galeria.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+            print('ok', slug, len(meta), 'imagens')
+        await b.close()
+
+
+if __name__ == '__main__':
+    asyncio.run(gera(sys.argv[1:] or list(PRODUTOS)))

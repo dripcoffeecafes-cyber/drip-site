@@ -9,15 +9,12 @@
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from galeria_deslizar import GAL
+from pagina_produto import CSS, fotos as fotos_produto, galeria, faixas, garantias, secoes, SACHE as SACHE_TXT
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
 C = json.load(open(os.path.join(RAIZ, 'catalogo', 'modelos.json'), encoding='utf-8'))
 AP = C['artes_prontas']
 SACHE = {s['id']: s['nome'] for s in C['saches']}
-# Estilo da página de produto: o mesmo dos personalizados (bloco CSS do gerar_paginas_modelo.py)
-CSS = re.search(r"CSS = '''(.*?)'''", open(os.path.join(RAIZ, 'artes', 'gerar_paginas_modelo.py'), encoding='utf-8').read(), re.S).group(1)
-CSS = CSS.replace('</style>', '.aviso-humor{font-size:14px;color:var(--apoio);border-left:2px solid var(--cafe);padding:2px 0 2px 12px;margin:16px 0 0}\n</style>')
-
 def entre(a, b):
     i = H.index(a); return H[i:H.index(b, i) + len(b)]
 estilo = entre('<style>', '</style>')
@@ -47,11 +44,8 @@ def faq(i, pg):
          ('Posso juntar artes diferentes no mesmo pedido?', 'Sim. Volte aos modelos e coloque outras artes no carrinho. Artes do mesmo sachê somam para a faixa de preço: o preço por sachê cai em %s sachês.' % (lambda l: ', '.join(l[:-1]) + ' e ' + l[-1] if len(l) > 1 else l[0])([str(x[0]) for x in AP['faixas'][i['sache']][1:]])),
          ('Dá para colocar a minha marca?', 'Na arte pronta, não. Para drip com a sua logo, nome ou frase, veja os modelos personalizados, a partir de 50 sachês, com a arte criada por nós sem custo.'),
          ('Qual é o prazo?', 'Produzimos em %d dias úteis depois da confirmação do pagamento. Em seguida vem o prazo da transportadora, que aparece no carrinho junto com o frete, depois de informar o CEP.' % AP.get('prazo_dias', 2)),
-         ('Qual é a validade do café?', '6 meses. O café é 100% arábica, torra média, moído na medida para o preparo em drip.'),
-         ('Precisa de cafeteira?', 'Não. Abra o sachê, encaixe as abas na borda da xícara, despeje água quente aos poucos e aguarde coar.'),
-         ('Tem nota fiscal?', 'Sim, em todos os pedidos, para empresa ou pessoa física.')]
-    q = [x for x in q if x]
-    return ''.join('<details><summary>%s</summary><p>%s</p></details>' % x for x in q), q
+         ]
+    return [x for x in q if x]
 
 n_pag = 0
 for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publicado', True) and x.get('pagina')]:
@@ -64,22 +58,22 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
     passo = kit['saches'] if kit else AP['passo']
     q_min = kit['saches'] if kit else AP['min_sache']
     un = lambda n: ('%d kit%s · %d sachês' % (n // passo, '' if n // passo == 1 else 's', n)) if kit else '%d sachês' % n
-    fotos = [('artes/%s/%s.webp' % (sl, n), 'artes/%s/%s-p.webp' % (sl, n), a) for n, a in pg['fotos']]
+    fotos = fotos_produto(sl, [('artes/%s/%s.webp' % (sl, n), 'artes/%s/%s-p.webp' % (sl, n), a) for n, a in pg['fotos']])
     f0 = fotos[0]
-    mi = ''.join('<button type="button" aria-current="%s" data-src="../../assets/img/%s" data-cena="1" data-alt="%s" aria-label="Foto %d"><img src="../../assets/img/%s" alt="" class="cena" width="120" height="120" loading="lazy"></button>'
-                 % ('true' if k == 0 else 'false', g, esc(a), k + 1, p) for k, (g, p, a) in enumerate(fotos))
     def faixa_txt(k):
         de = fx_[k][0]; ate = fx_[k + 1][0] - 1 if k + 1 < len(fx_) else None
         if kit:
             kd = -(-de // passo); ka = ate // passo if ate else None
             return ('%d kit%s' % (kd, '' if kd == 1 else 's')) if ka == kd else ('%d a %d kits' % (kd, ka) if ka else '%d kits ou mais' % kd)
         return '%d a %d sachês' % (de, ate) if ate else '%d sachês ou mais' % de
-    tag = lambda k: '' if k == 0 else ('<small>melhor preço</small>' if k == len(fx_) - 1 else '<small>desconto</small>')
-    fx = ''.join('<button type="button" data-q="%d"><span>%s%s</span><b>%s</b></button>' % (fx_[k][0], faixa_txt(k), tag(k), brl(fx_[k][1])) for k in range(len(fx_)))
+    fx = faixas(fx_, lambda k: faixa_txt(k))
     tam, mat = MAT[sa]
     if kit: mat = kit['material']
-    ficha = ''.join('<div><span>%s</span><b>%s</b></div>' % x for x in [('Tamanho', tam), ('Material', mat), ('Impressão', pg.get('impressao', 'Colorida')), ('Café', '10 g · 80+ pontos SCA'), ('Origem', 'Sul de Minas, Região Vulcânica'), ('Validade', '6 meses'), ('Produção', '%d dias úteis' % AP.get('prazo_dias', 2))])
+    ficha = [('Tamanho', tam), ('Material', mat), ('Impressão', pg.get('impressao', 'Colorida')), ('Café', '10 g · 80+ pontos SCA'), ('Origem', 'Sul de Minas, Região Vulcânica'), ('Validade', '6 meses'), ('Produção', '%d dias úteis' % AP.get('prazo_dias', 2))]
     url = SITE + 'modelos/%s/' % sl
+    sache_txt = ('As artes do kit' if kit else 'O sachê', ([x + '.' for x in kit['artes']] if kit else []) + ['Sachê %s %s, com filtro interno.' % (mat.lower(), tam), 'Impressão %s.' % pg.get('impressao', 'colorida').lower(), 'Arte da Drip Coffee Label, igual às fotos. Não é personalizado.'])
+    abaixo, perg = secoes('Drip Coffee ' + i['nome'], 'kit' if kit else 'pronta', pg['para_quem'], sache_txt, ficha, faq(i, pg),
+        extra='<h3 style="margin-top:22px">Quer com a sua marca?</h3><p>Também personalizamos o sachê com a sua logo, nome ou frase, a partir de 50 unidades, com a arte criada por nós sem custo. <a href="../" style="text-decoration:underline">Veja os modelos personalizados</a>.</p>')
     nome = i['nome']
     desc = ('%s Kit de drip coffee com %s. Café especial 80+ SCA, de %s a %s por sachê.' % (pg['chamada'], kit['composicao'], brl(p_min), brl(p_max))) if kit else '%s Drip coffee de arte pronta, café especial 80+ SCA, a partir de %d sachês, de %s a %s por sachê.' % (pg['chamada'], AP['min_sache'], brl(p_min), brl(p_max))
     ld = {"@context": "https://schema.org", "@graph": [
@@ -87,7 +81,7 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
          "category": "Café especial", "material": mat, "image": [SITE + 'assets/img/' + g for g, p, a in fotos],
          "brand": {"@type": "Brand", "name": "Drip Coffee Label"},
          "offers": {"@type": "AggregateOffer", "priceCurrency": "BRL", "lowPrice": p_min, "highPrice": p_max, "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": url, "offerCount": len(fx_), "seller": {"@id": SITE + "#organization"}}},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in faq(i, pg)[1]]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in perg]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE},
             {"@type": "ListItem", "position": 2, "name": "Modelos", "item": SITE + "modelos/"},
@@ -128,10 +122,7 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
 <main class="wrap">
   <nav class="migalha" aria-label="Você está em"><a href="../../">Início</a> / <a href="../">Modelos</a> / {esc(nome)}</nav>
   <div class="pp" data-modelo="{sl}">
-    <div class="gal">
-      <div class="pr"><img id="foto" src="../../assets/img/{f0[0]}" alt="{esc(f0[2])}" width="1100" height="1100" class="cena"></div>
-      <div class="mi">{mi}</div>
-    </div>{GAL}
+    {galeria(fotos)}{GAL}
     <div class="info">
       <span class="olho">{'Kit de arte pronta' if kit else 'Arte pronta'}</span>
       <h1>{esc(nome)}</h1>
@@ -144,41 +135,12 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
       </div>
       <a class="btn btn-cafe js-comprar" data-produto="{sl}" href="#">Comprar</a>
       <a class="btn btn-linha js-zap" data-origem="pagina-{sl}" href="#" target="_blank" rel="noopener">Falar com a gente</a>
-      <ul class="gar">
-        <li>{OK}<span>Arte pronta, exatamente como nas fotos. Você não precisa enviar nenhum arquivo.</span></li>
-        <li>{OK}<span>{('Cada kit tem ' + kit['composicao'] + '. Quanto mais kits, menor o preço por sachê.') if kit else 'A partir de %d sachês. Artes do mesmo sachê somam para a faixa de preço.' % AP['min_sache']}</span></li>
-        <li>{OK}<span>Pronto em {AP.get('prazo_dias', 2)} dias úteis depois da confirmação do pagamento, mais o prazo da transportadora, calculado pelo CEP no carrinho.</span></li>
-        <li>{OK}<span>Café especial 80+ pontos SCA, de origem única.</span></li>
-      </ul>
+      {garantias(['Arte pronta, exatamente como nas fotos. Você não precisa enviar nenhum arquivo.', ('Cada kit tem ' + kit['composicao'] + '. Quanto mais kits, menor o preço por sachê.') if kit else 'A partir de %d sachês. Artes do mesmo sachê somam para a faixa de preço.' % AP['min_sache'], 'Pronto em %d dias úteis depois da confirmação do pagamento, mais o prazo da transportadora, calculado pelo CEP no carrinho.' % AP.get('prazo_dias', 2), 'Café especial 80+ pontos SCA, de origem única.'])}
       {aviso}
     </div>
   </div>
 </main>
-<section class="sec">
-  <div class="wrap">
-    <div class="cab"><span class="olho">Sobre o produto</span><h2>Drip Coffee {esc(nome)}</h2></div>
-    <div class="sobre2">
-      <div><h3>Para quem é</h3><ul class="lst">{''.join('<li>%s</li>' % esc(x) for x in pg['para_quem'])}</ul><p style="margin-top:14px">{esc(pg['chamada'])}</p></div>
-      <div><h3>O café é sério</h3><ul class="lst"><li>Café especial com laudo: 80+ pontos SCA, avaliado por Q-Grader.</li><li>Origem única: Sul de Minas, Região Vulcânica.</li><li>100% arábica, torra média, moído na medida para o drip.</li><li>10 g por sachê. Validade de 6 meses.</li><li>Dosado, selado e conferido um a um, em pequenos lotes.</li></ul></div>
-      <div><h3>{'As artes do kit' if kit else 'O sachê'}</h3><ul class="lst">{''.join('<li>%s.</li>' % esc(x) for x in kit['artes']) if kit else ''}<li>Sachê {esc(mat.lower())} {tam}, com filtro interno.</li><li>Impressão {esc(pg.get('impressao', 'colorida').lower())}.</li><li>Arte da Drip Coffee Label, igual às fotos. Não é personalizado.</li></ul></div>
-      <div><h3>Como preparar</h3><p>Abra o sachê na linha indicada, encaixe as abas na borda da xícara, despeje água quente aos poucos e espere escoar. Não precisa de cafeteira.</p><h3 style="margin-top:22px">Quer com a sua marca?</h3><p>Também personalizamos o sachê com a sua logo, nome ou frase, a partir de 50 unidades, com a arte criada por nós sem custo. <a href="../" style="text-decoration:underline">Veja os modelos personalizados</a>.</p></div>
-    </div>
-  </div>
-</section>
-<section class="sec cinza">
-  <div class="wrap">
-    <div class="cab"><span class="olho">Detalhes</span><h2>Ficha do produto</h2></div>
-    <div class="ficha">{ficha}</div>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="cab"><span class="olho">Dúvidas</span><h2>Antes de pedir o {esc(nome)}</h2></div>
-    <div class="faq">{faq(i, pg)[0]}</div>
-    <p style="text-align:center;margin-top:28px;font-size:14px;color:var(--apoio)">Emitimos nota fiscal em todos os pedidos, para empresa ou pessoa física.</p>
-  </div>
-</section>
-{rodape}
+{abaixo}{rodape}
 {zap}
 <script>
 (function(){{
