@@ -8,9 +8,10 @@ Dois tipos de tema, com a mesma página (cabeçalho, estilos e rodapé da págin
 - arte pronta (tipo "pronta", ex.: Café&Café): sem campos; a prévia é a foto recortada do sachê impresso e o preço é o da
   tabela das artes prontas (catalogo/modelos.json, artes_prontas).
 Miniaturas em assets/img/adaptaveis/<tema>/mini/<modelo>_<sachê>.webp; galeria em assets/img/temas/<tema>/ (artes/imagens_temas.py).
-Rodar: python3 artes/gerar_paginas_adaptavel.py
+Rodar: python3 artes/gerar_paginas_adaptavel.py  (no main: só os temas sem "teste")
+      python3 artes/gerar_paginas_adaptavel.py --teste  (no ramo: inclui os temas em teste, com noindex)
 """
-import json, re, html
+import json, re, html, sys
 from pathlib import Path
 from PIL import Image as _I
 
@@ -289,5 +290,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     print('ok', out.relative_to(R))
 
 
+TESTE = '--teste' in sys.argv
 for t in CFG['temas']:
+    if t.get('teste') and not TESTE:
+        continue
     pagina(t)
