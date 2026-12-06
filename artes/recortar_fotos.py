@@ -8,9 +8,9 @@ largura toda; se nem assim o sachê cabe inteiro, as laterais são completadas c
 Saída: assets/img/real/<nome>-q.webp (1100 px). Depois: python3 artes/imagens_produto.py <slugs>.
 Uso: python3 artes/recortar_fotos.py [nome ...]   (drip-acervo clonado em /home/claude/drip-acervo)
 """
-import sys
+import io, sys
 from pathlib import Path
-from PIL import Image, ImageOps, ImageFilter
+from PIL import Image, ImageOps, ImageFilter, ImageCms
 
 R = Path(__file__).resolve().parent.parent
 AC = Path('/home/claude/drip-acervo/fotos')
@@ -65,9 +65,24 @@ FOTOS = {
 }
 
 
+SRGB = ImageCms.createProfile('sRGB')
+
+
+def abre(arq):
+    """Abre o original já em sRGB. As fotos do iPhone vêm em Display P3: sem converter, o navegador lê as cores
+    como sRGB e a foto fica apagada (06/12). Não é tratamento de cor: é a cor que a câmera registrou."""
+    im = Image.open(arq)
+    icc = im.info.get('icc_profile')
+    im = ImageOps.exif_transpose(im)
+    if icc:
+        im = ImageCms.profileToProfile(im.convert('RGB'), ImageCms.ImageCmsProfile(io.BytesIO(icc)), SRGB,
+                                       renderingIntent=ImageCms.Intent.PERCEPTUAL, outputMode='RGB')
+    return im.convert('RGB')
+
+
 def recorta(nome):
     arq, (a, b, c, d) = FOTOS[nome]
-    im = ImageOps.exif_transpose(Image.open(AC / arq)).convert('RGB')
+    im = abre(AC / arq)
     W, H = im.size
     x0, y0, x1, y1 = a * W, b * H, c * W, d * H
     bw, bh = x1 - x0, y1 - y0
