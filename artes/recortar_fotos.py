@@ -41,10 +41,10 @@ FOTOS = {
     'natal-arvore': (NAT + '/natal_arvore-drip-xicara_07.jpg', (.015, .46, .40, .74)),
     'natal-laco': (NAT + '/natal_laco_01.jpg', (.125, .17, .80, .93)),
     'natal-caneca': (NAT + '/natal_caneca-caneca-hohoho_01.jpg', (.47, .45, .94, .86)),
-    # Café&Café
-    'cafe-e-cafe-cafe-e-vida': (CAF + '/cafe-e-cafe-cafe-e-vida_branco-premium_pote-juta-rosado_03.jpg', (.40, .43, .945, .975)),
-    'cafe-e-cafe-ta-bao': (CAF + '/cafe-e-cafe-ta-bao_kraft-premium_pote-juta-rosado_02.jpg', (.475, .42, .935, .97)),
-    'cafe-e-cafe-cafe-cafe-e-mais-cafe': (CAF + '/cafe-e-cafe-cafe-cafe-e-mais-cafe_kraft-classico_pote-juta-rosado_01.jpg', (.54, .48, .99, .945)),
+    # Café&Café (06/12: fotos com o sachê longe da borda; as de antes encostavam embaixo ou na lateral)
+    'cafe-e-cafe-cafe-e-vida': (CAF + '/cafe-e-cafe-cafe-e-vida_branco-premium_pote-juta-rosado_01.jpg', (.47, .32, .94, .70)),
+    'cafe-e-cafe-ta-bao': (CAF + '/cafe-e-cafe-ta-bao_kraft-premium_pote-juta-rosado_01.jpg', (.47, .435, .93, .82)),
+    'cafe-e-cafe-cafe-cafe-e-mais-cafe': (CAF + '/cafe-e-cafe-cafe-cafe-e-mais-cafe_kraft-classico_pote-juta-rosado_02.jpg', (.50, .47, .97, .80)),
     'cafe-e-cafe-uai-so': (CAF + '/cafe-e-cafe-uai-so_branco-premium_pote-juta-rosado_01.jpg', (.44, .30, .96, .745)),
     'cafe-e-cafe-formulario-mineiro': (CAF + '/cafe-e-cafe-formulario-mineiro_kraft-premium_pote-juta-rosado_01.jpg', (.43, .37, .915, .82)),
     # Casamento
