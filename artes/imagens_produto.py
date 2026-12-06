@@ -6,7 +6,7 @@ O sachê, Preto ou colorido (só personalizado premium), As artes (só tema), Co
 Cartões no visual do site (fundo areia, Cormorant Garamond e Outfit), sem texto de anúncio. A Shopee e o Mercado Livre
 servem só de fonte de informação, nunca de imagem.
 
-Saída: assets/img/produto/<slug>/NN.webp (1100 px) e NN-p.webp (240 px). Fotos reais são só copiadas (recorte quadrado feito por artes/recortar_fotos.py, com o drip inteiro).
+Saída: assets/img/produto/<slug>/NN.webp (cartões 1100 px; fotos até 1600 px, com o perfil de cor do original) e NN-p.webp (240 px). Fotos reais são só copiadas (recorte quadrado feito por artes/recortar_fotos.py, com o drip inteiro).
 Rodar: python3 artes/imagens_produto.py [slug ...]   (sem slug: todos do PRODUTOS)
 Precisa do Playwright com o Chromium (python3 -m playwright install chromium).
 """
@@ -214,10 +214,14 @@ def lista(slug):
 
 
 def quadrado(src, dst):
-    im = Image.open(src).convert('RGB')
+    """Foto real: recorte quadrado no tamanho dela (até 1600 px), com o perfil de cor do original e uma compressão leve."""
+    im = Image.open(src); icc = im.info.get('icc_profile'); im = im.convert('RGB')
     w, h = im.size; s = min(w, h)
-    im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((1100, 1100), Image.LANCZOS)
-    im.save(dst, 'WEBP', quality=82, method=6)
+    im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))
+    if s > 1600:
+        im = im.resize((1600, 1600), Image.LANCZOS)
+    im.save(dst, 'WEBP', quality=92, method=6, **({'icc_profile': icc} if icc else {}))
+    im.info['icc_profile'] = icc
     return im
 
 
@@ -242,7 +246,11 @@ async def gera(slugs):
                     await pg.screenshot(path=str(png))
                     im = Image.open(png).convert('RGB'); png.unlink()
                     im.save(dst, 'WEBP', quality=86, method=6)
-                p = im.copy(); p.thumbnail((240, 240)); p.save(out / f'{k:02d}-p.webp', 'WEBP', quality=80)
+                p = im.copy(); p.thumbnail((240, 240)); icc = im.info.get('icc_profile')
+                p.save(out / f'{k:02d}-p.webp', 'WEBP', quality=84, **({'icc_profile': icc} if icc else {}))
+                if k == 1:  # capa leve para os cartões do catálogo e da inicial (a foto grande fica só na página)
+                    c = im.copy(); c.thumbnail((700, 700)); icc = im.info.get('icc_profile')
+                    c.save(out / '01-c.webp', 'WEBP', quality=88, method=6, **({'icc_profile': icc} if icc else {}))
                 meta.append([f'{k:02d}', alt])
             (out / 'galeria.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1))
             print('ok', slug, len(meta), 'imagens')

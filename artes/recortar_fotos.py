@@ -5,12 +5,12 @@ Para cada foto: o original no drip-acervo e a caixa do sachê no original (fraç
 O quadrado fica centrado no sachê, com o sachê ocupando cerca de 70% da altura (folga para o celular, que nas páginas
 de tema mostra a foto inteira numa faixa mais baixa). Se o original não tem largura para isso, o quadrado usa a
 largura toda; se nem assim o sachê cabe inteiro, as laterais são completadas com a borda da própria foto, desfocada.
-Saída: assets/img/real/<nome>-q.webp (1100 px). Depois: python3 artes/imagens_produto.py <slugs>.
+Saída: assets/img/real/<nome>-q.webp (até 1600 px, com o perfil de cor do original). Depois: python3 artes/imagens_produto.py <slugs>.
 Uso: python3 artes/recortar_fotos.py [nome ...]   (drip-acervo clonado em /home/claude/drip-acervo)
 """
-import io, sys
+import sys
 from pathlib import Path
-from PIL import Image, ImageOps, ImageFilter, ImageCms
+from PIL import Image, ImageOps, ImageFilter
 
 R = Path(__file__).resolve().parent.parent
 AC = Path('/home/claude/drip-acervo/fotos')
@@ -65,24 +65,20 @@ FOTOS = {
 }
 
 
-SRGB = ImageCms.createProfile('sRGB')
+LADO = 1600  # px do quadrado salvo (nunca amplia: se o recorte é menor, fica no tamanho do original)
 
 
 def abre(arq):
-    """Abre o original já em sRGB. As fotos do iPhone vêm em Display P3: sem converter, o navegador lê as cores
-    como sRGB e a foto fica apagada (06/12). Não é tratamento de cor: é a cor que a câmera registrou."""
+    """Abre o original como veio da câmera. As fotos do iPhone vêm em Display P3: o perfil segue embutido no arquivo
+    do site, e o navegador mostra a cor original (06/12). Sem conversão e sem tratamento de cor."""
     im = Image.open(arq)
     icc = im.info.get('icc_profile')
-    im = ImageOps.exif_transpose(im)
-    if icc:
-        im = ImageCms.profileToProfile(im.convert('RGB'), ImageCms.ImageCmsProfile(io.BytesIO(icc)), SRGB,
-                                       renderingIntent=ImageCms.Intent.PERCEPTUAL, outputMode='RGB')
-    return im.convert('RGB')
+    return ImageOps.exif_transpose(im).convert('RGB'), icc
 
 
 def recorta(nome):
     arq, (a, b, c, d) = FOTOS[nome]
-    im = abre(AC / arq)
+    im, icc = abre(AC / arq)
     W, H = im.size
     x0, y0, x1, y1 = a * W, b * H, c * W, d * H
     bw, bh = x1 - x0, y1 - y0
@@ -105,9 +101,10 @@ def recorta(nome):
             fonte = im.crop((0, y_a, larg, y_b)) if lado_esq else im.crop((W - larg, y_a, W, y_b))
             faixa = ImageOps.mirror(fonte).filter(ImageFilter.GaussianBlur(max(6, larg // 10)))
             q.paste(faixa, (0 if lado_esq else S - larg, max(-T, 0)))
-    q = q.resize((1100, 1100), Image.LANCZOS)
+    if S > LADO:
+        q = q.resize((LADO, LADO), Image.LANCZOS)
     out = R / 'assets/img/real' / (nome + '-q.webp')
-    q.save(out, 'WEBP', quality=86, method=6)
+    q.save(out, 'WEBP', quality=96, method=6, **({'icc_profile': icc} if icc else {}))
     sb, sl = bh / S, bw / S
     print(f'{nome}: quadrado {S}px, sachê {sb:.0%} da altura e {sl:.0%} da largura', '(laterais completadas)' if L < 0 or L + S > W else '')
 
