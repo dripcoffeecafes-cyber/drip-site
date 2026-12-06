@@ -35,9 +35,8 @@ FOTOS = {
     # Pitágoras
     'pitagoras-frente': (PIT + '/pitagoras_branco-premium_frente_tronco_01.jpg', (.24, .175, .80, .67)),
     'pitagoras-verso': (PIT + '/pitagoras_branco-premium_verso_tronco_01.jpg', (.29, .165, .91, .67)),
-    # Kit de Natal (05, Gratidão, segue a foto antiga: o original não está no acervo)
-    'natal-mesa': (NAT + '/natal_mesa_01.jpg', (.1, .27, .9, .82)),
-    'natal-linha': (NAT + '/natal_linha_01.jpg', (.1, .37, .9, .88)),
+    # Kit de Natal: uma foto por arte (Gratidão segue a foto antiga: o original não está no acervo).
+    # Fora (06/12): natal_mesa_01 e natal_linha_01, com sachês cortados na borda da própria foto.
     'natal-noel': (NAT + '/natal_noel_01.jpg', (.12, .165, .90, .965)),
     'natal-arvore': (NAT + '/natal_arvore-drip-xicara_07.jpg', (.015, .46, .40, .74)),
     'natal-laco': (NAT + '/natal_laco_01.jpg', (.125, .17, .80, .93)),

@@ -48,8 +48,6 @@ PRODUTOS = {
         ('real/pitagoras-frente-q.webp', 'Drip Pitágoras, frente do sachê, foto real'),
         ('real/pitagoras-verso-q.webp', 'Drip Pitágoras, verso do sachê, foto real')]},
     'kit-natal': {'tipo': 'kit', 'saches': ['kraft-premium', 'branco-premium'], 'fotos': [
-        ('real/natal-mesa-q.webp', 'Kit Drip de Natal: as cinco artes de Natal sobre a mesa, foto real'),
-        ('real/natal-linha-q.webp', 'As artes do Kit de Natal lado a lado, foto real'),
         ('artes/kit-natal/05.webp', 'Drip de Natal Gratidão, foto real'),
         ('real/natal-noel-q.webp', 'Drip de Natal Papai Noel, foto real'),
         ('real/natal-arvore-q.webp', 'Drip de Natal Árvore Boas Festas ao lado do drip na xícara, foto real'),
