@@ -383,11 +383,11 @@
       "med": "5 artes com os nomes do casal · Kraft e Branco",
       "preco_de": 6.3,
       "preco_cheio": 6.9,
-      "img": "temas/casamento/01.webp",
+      "img": "produto/casamento/01.webp",
       "alt": "Drip de casamento Pombinhos, sachê branco com os nomes do casal, ao lado do drip na caneca",
       "url": "modelos/casamento/",
       "ordem": 11,
-      "publicado": false,
+      "publicado": true,
       "codigo": "DCL-PD-CAS",
       "chamada": "Cinco artes com os nomes do casal e a data, vistas prontas na tela antes de comprar"
     },
@@ -411,11 +411,11 @@
       "med": "9 cursos com o nome do formando · Kraft e Branco",
       "preco_de": 6.3,
       "preco_cheio": 6.9,
-      "img": "temas/formatura/01.webp",
+      "img": "produto/formatura/01.webp",
       "alt": "Drip de formatura de Medicina, sachê branco com receituário e nome da formanda",
       "url": "modelos/formatura/",
       "ordem": 13,
-      "publicado": false,
+      "publicado": true,
       "codigo": "DCL-PD-FOR",
       "chamada": "Uma arte para cada curso, com o nome do formando e a data, vista pronta na tela antes de comprar"
     }

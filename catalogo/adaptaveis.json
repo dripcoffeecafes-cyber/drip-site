@@ -1,5 +1,5 @@
 {
-  "_como_usar": "Linha arte pronta adaptável: o cliente escolhe o modelo do tema, digita nomes e data e vê a arte mudar na tela. As artes vêm prontas do projeto da Drip (SVG final de produção no drip-acervo); artes/importar_adaptavel.py <pasta final> <tema> gera em assets/img/adaptaveis/<tema>/ a ilustração (.webp) e o modelo da prévia (.svg, textos com data-t). modelos[].textos = papel de cada <text> do SVG final, na ordem: n1, n2, i1, i2, data, e_n2, fixo, {t, w} para limitar a largura (mm) ou {par: largura, x: centro} para nome & nome. A página sai de artes/gerar_paginas_adaptavel.py. produtos = ID do link do produto adaptável de cada sachê na Betalabs (vazio = Comprar vai ao WhatsApp). faixas = tabela do Adriano por sachê (vazio = preço só no carrinho). teste = true marca o pedido como TESTE no campo arte e tira a página do Google (usar só no ramo). Desde 05/12 também tema de arte pronta sem campos (tipo \"pronta\", ex.: Café&Café): preço da tabela das artes prontas (modelos.json artes_prontas), produtos de verdade, prévia = foto recortada do sachê impresso. modelos[].saches = sachês em que a arte existe (botão de sachê na página); opcoes = número da opção por sachê, igual ao Mercado Livre e à Shopee. Miniaturas: mini/<modelo>_<sachê>.webp (foto real recortada). Artes de vetor com texto vivo (vivo: true, Formatura): artes/importar_vivo.py. Galeria: artes/imagens_temas.py.",
+  "_como_usar": "Linha arte pronta adaptável: o cliente escolhe o modelo do tema, digita nomes e data e vê a arte mudar na tela. As artes vêm prontas do projeto da Drip (SVG final de produção no drip-acervo); artes/importar_adaptavel.py <pasta final> <tema> gera em assets/img/adaptaveis/<tema>/ a ilustração (.webp) e o modelo da prévia (.svg, textos com data-t). modelos[].textos = papel de cada <text> do SVG final, na ordem: n1, n2, i1, i2, data, e_n2, fixo, {t, w} para limitar a largura (mm) ou {par: largura, x: centro} para nome & nome. A página sai de artes/gerar_paginas_adaptavel.py. produtos = ID do link do produto adaptável de cada sachê na Betalabs (vazio = Comprar vai ao WhatsApp). faixas = tabela do Adriano por sachê (vazio = preço só no carrinho). teste = true marca o pedido como TESTE no campo arte e tira a página do Google (usar só no ramo). Desde 05/12 também tema de arte pronta sem campos (tipo \"pronta\", ex.: Café&Café): preço da tabela das artes prontas (modelos.json artes_prontas), produtos de verdade, prévia = foto recortada do sachê impresso. modelos[].saches = sachês em que a arte existe (botão de sachê na página); opcoes = número da opção por sachê, igual ao Mercado Livre e à Shopee. Miniaturas: mini/<modelo>_<sachê>.webp (foto real recortada). Artes de vetor com texto vivo (vivo: true, Formatura): artes/importar_vivo.py. Galeria: artes/imagens_produto.py (página única, desde 06/12).",
   "min": 20,
   "passo": 10,
   "prazo_dias": 2,
@@ -11,7 +11,6 @@
       "descricao_seo": "Escolha a arte, escreva os nomes e a data e veja o sachê pronto na tela. Drip coffee de café especial 80+ SCA, a partir de 20 sachês, enviado em 2 dias úteis.",
       "olho": "Arte pronta com o seu nome",
       "resumo": "Escolha a arte e o sachê, escreva os nomes e a data e veja o drip pronto antes de comprar. Café especial de origem única para os convidados levarem o seu dia para casa.",
-      "teste": true,
       "campos": [
         {
           "id": "n1",
@@ -282,7 +281,6 @@
       "descricao_seo": "Arte do seu curso com o nome e a data da formatura, vista pronta na tela. Drip coffee de café especial 80+ SCA, a partir de 20 sachês, enviado em 2 dias úteis.",
       "olho": "Arte pronta com o seu nome",
       "resumo": "Uma arte para cada curso, com o seu nome e a data da colação. Você vê o sachê pronto antes de comprar. Café especial de origem única para agradecer a quem esteve com você até aqui.",
-      "teste": true,
       "campos": [
         {
           "id": "nome",
@@ -571,7 +569,6 @@
       "descricao_seo": "Doze artes prontas sobre café, em kraft ou branco, com café especial 80+ SCA de origem única. A partir de 20 sachês, enviado em 2 dias úteis.",
       "olho": "Arte pronta",
       "resumo": "Doze artes sobre a paixão por café, do mineirês à tabela periódica. Escolha a sua e receba o sachê exatamente como na foto, com café especial de origem única.",
-      "teste": false,
       "campos": [],
       "modelos": [
         {
@@ -772,9 +769,9 @@
     }
   ],
   "produtos": {
-    "kraft-classico": "279",
-    "kraft-premium": "286",
-    "branco-premium": "283"
+    "kraft-classico": "287",
+    "kraft-premium": "288",
+    "branco-premium": "289"
   },
   "saches": {
     "kraft-classico": "Kraft Clássico 10 × 12",
