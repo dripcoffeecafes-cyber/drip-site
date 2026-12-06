@@ -9,7 +9,7 @@
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from galeria_deslizar import GAL
-from pagina_produto import CSS, fotos as fotos_produto, galeria, faixas, garantias, secoes, SACHE as SACHE_TXT
+from pagina_produto import CSS, fotos as fotos_produto, galeria, faixas, garantias, secoes, SACHE as SACHE_TXT, SACHE_CURTO
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
 C = json.load(open(os.path.join(RAIZ, 'catalogo', 'modelos.json'), encoding='utf-8'))
@@ -87,7 +87,7 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
             {"@type": "ListItem", "position": 2, "name": "Modelos", "item": SITE + "modelos/"},
             {"@type": "ListItem", "position": 3, "name": nome, "item": url}]}]}
     aviso = '<p class="aviso-humor"><b>Aviso de humor:</b> %s</p>' % esc(pg['aviso']) if pg.get('aviso') else ''
-    cfg = {'n': kit['nome_carrinho'] if kit else nome, 's': SACHE.get(sa, sa), 'p': pid, 'f': fx_, 'min': q_min, 'passo': passo, 'k': sl, 'kit': passo if kit else 0, 'na': len(kit['artes']) if kit else 0}
+    cfg = {'n': kit['nome_carrinho'] if kit else nome, 's': SACHE_CURTO.get(sa, SACHE.get(sa, sa)), 'p': pid, 'f': fx_, 'min': q_min, 'passo': passo, 'k': sl, 'kit': passo if kit else 0, 'na': len(kit['artes']) if kit else 0}
     html = f'''<!doctype html>
 <html lang="pt-BR">
 <head>

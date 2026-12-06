@@ -1,5 +1,5 @@
 {
-  "_como_usar": "Linha arte pronta adaptável: o cliente escolhe o modelo do tema, digita nomes e data e vê a arte mudar na tela. As artes vêm prontas do projeto da Drip (SVG final de produção no drip-acervo); artes/importar_adaptavel.py <pasta final> <tema> gera em assets/img/adaptaveis/<tema>/ a ilustração (.webp) e o modelo da prévia (.svg, textos com data-t). modelos[].textos = papel de cada <text> do SVG final, na ordem: n1, n2, i1, i2, data, e_n2, fixo, {t, w} para limitar a largura (mm) ou {par: largura, x: centro} para nome & nome. A página sai de artes/gerar_paginas_adaptavel.py. produtos = ID do link do produto adaptável de cada sachê na Betalabs (vazio = Comprar vai ao WhatsApp). faixas = tabela do Adriano por sachê (vazio = preço só no carrinho). teste = true marca o pedido como TESTE no campo arte e tira a página do Google (usar só no ramo). Desde 05/12 também tema de arte pronta sem campos (tipo \"pronta\", ex.: Café&Café): preço da tabela das artes prontas (modelos.json artes_prontas), produtos de verdade, prévia = foto recortada do sachê impresso. modelos[].saches = sachês em que a arte existe (botão de sachê na página); opcoes = número da opção por sachê, igual ao Mercado Livre e à Shopee. Miniaturas: mini/<modelo>_<sachê>.webp (foto real recortada). Artes de vetor com texto vivo (vivo: true, Formatura): artes/importar_vivo.py. Galeria: artes/imagens_produto.py (página única, desde 06/12).",
+  "_como_usar": "Linha arte pronta adaptável: o cliente escolhe o modelo do tema, digita nomes e data e vê a arte mudar na tela. As artes vêm prontas do projeto da Drip (SVG final de produção no drip-acervo); artes/importar_adaptavel.py <pasta final> <tema> gera em assets/img/adaptaveis/<tema>/ a ilustração (.webp) e o modelo da prévia (.svg, textos com data-t). modelos[].textos = papel de cada <text> do SVG final, na ordem: n1, n2, i1, i2, data, e_n2, fixo, {t, w} para limitar a largura (mm) ou {par: largura, x: centro} para nome & nome. A página sai de artes/gerar_paginas_adaptavel.py. produtos = ID do link do produto adaptável de cada sachê na Betalabs (vazio = Comprar vai ao WhatsApp). faixas = tabela do Adriano por sachê (vazio = preço só no carrinho). teste = true marca o pedido como TESTE no campo arte e tira a página do Google (usar só no ramo). Desde 05/12 também tema de arte pronta sem campos (tipo \"pronta\", ex.: Café&Café): preço da tabela das artes prontas (modelos.json artes_prontas), produtos de verdade, prévia = foto recortada do sachê impresso. modelos[].saches = sachês em que a arte existe (botão de sachê na página); opcoes = número da opção por sachê, igual ao Mercado Livre e à Shopee. Miniaturas: mini/<modelo>_<sachê>.webp (foto real recortada). Artes de vetor com texto vivo (vivo: true, Formatura): artes/importar_vivo.py. Galeria: artes/imagens_produto.py (página única, desde 06/12). curto = nome do tema no campo \"arte\" do pedido (o pedido leva só tema curto, número da opção, nome da arte e os textos do cliente; sachê curto em artes/pagina_produto.py SACHE_CURTO). Campos: até 3 por arte (nomes, data, frase), cada um com max de letras que cabe na arte; com o primeiro modelo que pedir campos diferentes dos do tema, passar campos para dentro de modelos[] (a página troca os campos ao trocar o modelo).",
   "min": 20,
   "passo": 10,
   "prazo_dias": 2,
@@ -272,7 +272,8 @@
         "Chá de panela, chá bar e noivado",
         "Presente para padrinhos e madrinhas",
         "Bodas e renovação de votos"
-      ]
+      ],
+      "curto": "Casamento"
     },
     {
       "slug": "formatura",
@@ -559,7 +560,8 @@
         "Presente para professores, paraninfos e homenageados",
         "Família e amigos que acompanharam a jornada",
         "Consultório ou escritório de quem acabou de se formar"
-      ]
+      ],
+      "curto": "Formatura"
     },
     {
       "slug": "cafe-e-cafe",
@@ -765,7 +767,8 @@
         "Amigo secreto: presente pronto e com humor",
         "Lojas, consultórios e cafeterias, como mimo para clientes",
         "Visitas, para o cafezinho com prosa"
-      ]
+      ],
+      "curto": "Café&Café"
     }
   ],
   "produtos": {

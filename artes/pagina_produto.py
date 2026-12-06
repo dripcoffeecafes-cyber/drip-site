@@ -45,6 +45,9 @@ CAFE = ['Café especial com laudo: 80+ pontos SCA, avaliado por Q-Grader.', 'Ori
         'Dosado, selado e conferido um a um, em pequenos lotes.']
 PREPARO = 'Abra o sachê na linha indicada, encaixe as abas na borda da xícara, despeje água quente aos poucos e espere coar. Não precisa de cafeteira.'
 
+# Nome curto do sachê no campo "arte" do pedido (o mínimo para a equipe identificar; sobra espaço para o texto do cliente)
+SACHE_CURTO = {'kraft-classico': 'Kraft Clássico', 'kraft-premium': 'Kraft Premium', 'branco-premium': 'Branco'}
+
 SACHE = {
     'kraft-classico': ('Kraft Clássico 10 × 12 cm', 'Kraft natural'),
     'kraft-premium': ('Kraft Premium 10 × 15 cm', 'Kraft premium, liso, cantos arredondados'),

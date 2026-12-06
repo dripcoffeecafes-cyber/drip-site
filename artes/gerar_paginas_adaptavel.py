@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image as _I
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from galeria_deslizar import GAL
-from pagina_produto import fotos, galeria, garantias, secoes, SACHE as SACHE_TXT
+from pagina_produto import fotos, galeria, garantias, secoes, SACHE as SACHE_TXT, SACHE_CURTO
 
 R = Path(__file__).resolve().parent.parent
 CFG = json.loads((R / 'catalogo/adaptaveis.json').read_text())
@@ -163,7 +163,7 @@ def pagina(t):
 {abaixo}'''
 
     js_cfg = {
-        'n': t['nome'], 'tema': tema, 'teste': bool(t.get('teste')), 'pronta': pronta,
+        'n': t['nome'], 'cu': t.get('curto') or t['nome'], 'sc': SACHE_CURTO, 'tema': tema, 'teste': bool(t.get('teste')), 'pronta': pronta,
         'prod': AP['produtos'] if pronta else CFG['produtos'], 'sn': CFG['saches'], 'fx': fx, 'min': CFG['min'], 'passo': CFG['passo'],
         'svg': svgs, 'bases': BASES, 'nomes': {m['slug']: m['nome'] for m in mods}, 'saches': {m['slug']: m['saches'] for m in mods},
         'op': {m['slug']: m['opcoes'] for m in mods}, 'fontes': fontes,
@@ -214,10 +214,13 @@ function fx(){return A.fx[sa]||[]}
 function fxDe(){var w=c.querySelector('.js-fx');if(!w||w.hidden)return;var f=fx();w.innerHTML=f.map(function(x,k){var ate=k+1<f.length?f[k+1][0]-1:0;
   return '<button type="button" data-q="'+x[0]+'"><span>'+(ate?x[0]+' a '+ate+' sachês':x[0]+' sachês ou mais')+(k?'<small>'+(k==f.length-1?'melhor preço':'desconto')+'</small>':'')+'</span><b>'+brl(x[1])+'</b></button>'}).join('')}
 function preco(n){var f=fx(),p=f.length?f[0][1]:0;f.forEach(function(x){if(n>=x[0])p=x[1]});return p}
-function opn(){var o=A.op[mod][sa];return o?'Opção '+z(o)+' ':''}
-function texto(){if(A.pronta)return A.n+' · '+opn()+A.nomes[mod];var d=vd(),gn=c.querySelector('.gen'),dt=d?z(d.d)+'/'+z(d.m)+'/'+d.a:'';
-  var nm=A.campos.some(function(k){return k.id==='n1'})?val('n1')+' e '+val('n2'):val('nome');
-  return A.n+' · '+opn()+A.nomes[mod]+' ('+A.sn[sa].split(' 10')[0]+') | '+nm+(gn&&!gn.hidden?' ('+(g?'masculino':'feminino')+')':'')+' | '+dt}
+function opn(){var o=A.op[mod][sa];return o?z(o)+' ':''}
+// Campo "arte" do pedido, curto (Adriano, 06/12): tema curto, número da opção (já diz arte e sachê) e o nome da arte;
+// depois os textos do cliente na ordem dos campos, separados por ' · ', sem rótulo. Ex.: Casamento 04 Votos · Ana e Pedro · 20/05/2027
+function texto(){var b=A.cu+' '+opn()+A.nomes[mod];if(A.pronta)return b;var d=vd(),gn=c.querySelector('.gen'),dt=d?z(d.d)+'/'+z(d.m)+'/'+d.a:'',r=[];
+  A.campos.forEach(function(f){if(f.id==='n2')return;var v=f.tipo==='data'?dt:f.id==='n1'?val('n1')+' e '+val('n2'):val(f.id);
+    if(f.id==='nome'&&gn&&!gn.hidden)v+=' ('+(g?'masc.':'fem.')+')';r.push(v)});
+  return b+' · '+r.join(' · ')}
 function falta(){if(A.pronta)return '';for(var k=0;k<A.campos.length;k++){var f=A.campos[k];if(!val(f.id))return f.tipo==='data'?'Escolha a '+f.rotulo.toLowerCase()+'.':'Preencha o campo '+f.rotulo.toLowerCase()+'.'}
   if(!c.querySelector('.js-ok').checked)return 'Marque a confirmação de que os textos estão corretos.';return ''}
 function mostra(){c.querySelector('.js-n').textContent=q+' sachês';var an=c.querySelector('.js-arte-nome');if(an)an.textContent=A.nomes[mod];c.querySelectorAll('.js-fx button').forEach(function(b,k){var f=fx(),de=f[k][0],ate=k+1<f.length?f[k+1][0]:1e9;b.setAttribute('aria-pressed',String(q>=de&&q<ate))});menos.disabled=q<=A.min;c.querySelector('.js-sache').textContent=A.sn[sa]+' cm';
@@ -234,7 +237,7 @@ c.addEventListener('click',function(e){
   var fb=e.target.closest('.js-fx button');if(fb){q=Math.max(A.min,Math.ceil(+fb.dataset.q/A.passo)*A.passo);mostra();return}
   var bt=e.target.closest('.js-comprar');if(bt){var f=falta();if(f){e.preventDefault();e.stopImmediatePropagation();var er=c.querySelector('.js-erro');er.textContent=f;if(/confirma/.test(f))c.querySelector('.conf').classList.add('erro');er.scrollIntoView({behavior:'smooth',block:'center'});return}
     var arte=(A.teste?'TESTE ADAPTÁVEL · ':'')+texto(),p=A.prod[sa];
-    if(p){bt.href='https://www.bloomingclub.com.br/checkout/cart?drip_artes='+encodeURIComponent(JSON.stringify([{p:p,s:A.sn[sa],q:q,a:[[arte,q]]}]))+'&'+UTM;bt.removeAttribute('target')}
+    if(p){bt.href='https://www.bloomingclub.com.br/checkout/cart?drip_artes='+encodeURIComponent(JSON.stringify([{p:p,s:A.sc[sa],q:q,a:[[arte,q]]}]))+'&'+UTM;bt.removeAttribute('target')}
     else{bt.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Quero o '+arte+' ('+A.sn[sa]+'), '+q+' sachês.');bt.target='_blank'}}
 },true);
 /* galeria: a miniatura troca a foto; a 1ª é a arte escolhida (depois da animação da galeria, que ouve o mesmo clique) */
