@@ -30,11 +30,35 @@ from pagina_produto import PASSOS  # textos dos passos: um lugar só (a página 
 
 # Cada produto: tipo, sachês e fotos reais (arquivo em assets/img, texto alternativo). Capa = 1ª foto (também a do cartão do catálogo).
 PRODUTOS = {
+    'kraft-classico': {'tipo': 'personalizado', 'saches': ['kraft-classico'], 'fotos': [
+        ('ml/kraft-classico-01.webp', 'Drip Kraft Clássico com a sua marca impressa em preto'),
+        ('real/floema-q.webp', 'Drip Kraft Clássico da Floema Arquitetura, foto real'),
+        ('real/binotto-q.webp', 'Drip Kraft Clássico da Binotto & Zanette, foto real'),
+        ('real/brastelha-q.webp', 'Drip Kraft Clássico da Brastelha, foto real'),
+        ('real/carol-fardo-q.webp', 'Drip Kraft Clássico de formatura ao lado da xícara, foto real'),
+        ('real/casa-yoni-q.webp', 'Drip Kraft Clássico da Casa Yoni com a xícara, foto real')]},
     'kraft-premium': {'tipo': 'personalizado', 'saches': ['kraft-premium'], 'fotos': [
         ('ml/kraft-premium-01.webp', 'Drip Kraft Premium com a sua marca impressa'),
         ('real/dkj-q.webp', 'Drip Kraft Premium da DKJ Psicologia, foto real'),
+        ('real/clrd-q.webp', 'Drip Kraft Premium colorido da CLRD, foto real'),
         ('real/matrikem-q.webp', 'Drip Kraft Premium da MatriKem, foto real'),
-        ('o2.webp', 'Drip Kraft Premium com a sua marca em reunião de negócios')]},
+        ('real/carina-acioly-q.webp', 'Drip Kraft Premium colorido de fim de ano com a xícara, foto real')]},
+    'branco-premium': {'tipo': 'personalizado', 'saches': ['branco-premium'], 'fotos': [
+        ('ml/branco-premium-01.webp', 'Drip Branco Premium com a sua marca impressa'),
+        ('real/nieto-branco-q.webp', 'Drip Branco Premium da Nieto, foto real'),
+        ('real/conceito-q.webp', 'Drip Branco Premium da Conceito Joias, foto real')]},
+    'pitagoras': {'tipo': 'pronta_uma', 'saches': ['branco-premium'], 'impressao': 'Colorida, frente e verso', 'fotos': [
+        ('artes/pitagoras/01.webp', 'Drip Pitágoras: frente e verso do sachê branco'),
+        ('real/pitagoras-frente-q.webp', 'Drip Pitágoras, frente do sachê, foto real'),
+        ('real/pitagoras-verso-q.webp', 'Drip Pitágoras, verso do sachê, foto real')]},
+    'kit-natal': {'tipo': 'kit', 'saches': ['kraft-premium', 'branco-premium'], 'fotos': [
+        ('artes/kit-natal/01.webp', 'Kit Drip de Natal: as cinco artes de Natal sobre a mesa, foto real'),
+        ('artes/kit-natal/04.webp', 'As artes do Kit de Natal lado a lado, foto real'),
+        ('artes/kit-natal/05.webp', 'Drip de Natal Gratidão, foto real'),
+        ('artes/kit-natal/06.webp', 'Drip de Natal Papai Noel, foto real'),
+        ('artes/kit-natal/07.webp', 'Drip de Natal Árvore Boas Festas, foto real'),
+        ('artes/kit-natal/08.webp', 'Drip de Natal Laço de Natal, foto real'),
+        ('artes/kit-natal/09.webp', 'Drip de Natal Caneca Feliz Natal, foto real')]},
     'cafe-e-cafe': {'tipo': 'pronta', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [
         ('temas/cafe-e-cafe/01.webp', 'Drip Café é Vida em sachê branco ao lado do drip na caneca, foto real'),
         ('temas/cafe-e-cafe/07.webp', 'Drip Tá Bão em kraft premium, foto real'),
@@ -78,7 +102,7 @@ def u(p):
     return (IMG / p).as_uri()
 
 
-def card_sache(saches):
+def card_sache(saches, impressao=None):
     if len(saches) == 1:
         s = saches[0]; nome, med, w, h, mat = MED[s]
         alt = 470; larg = round(alt * w / h)
@@ -86,7 +110,7 @@ def card_sache(saches):
 <div style="display:flex;gap:56px;margin-top:44px;align-items:flex-start">
  <div style="flex:1;font:300 36px/1.3 Outfit">
   <p style="font:400 54px/1 Cormorant;color:#1D1D1B">{med}</p><p style="margin-top:10px">{mat}</p>
-  <p style="font:400 54px/1 Cormorant;color:#1D1D1B;margin-top:40px">{IMPRESSAO[s]}</p><p style="margin-top:10px">Impressão direto no sachê</p>
+  <p style="font:400 54px/1 Cormorant;color:#1D1D1B;margin-top:40px">{impressao or IMPRESSAO[s]}</p><p style="margin-top:10px">Impressão direto no sachê</p>
   <p style="font:400 54px/1 Cormorant;color:#1D1D1B;margin-top:40px">10 g</p><p style="margin-top:10px">De café, com filtro de papel</p></div>
  <div style="position:relative;width:{larg+60}px;height:{alt+60}px;flex:none">
   <img src="{u('adaptaveis/bases/'+s+'.webp')}" style="position:absolute;left:0;top:0;width:{larg}px;height:{alt}px;object-fit:fill;filter:drop-shadow(0 14px 18px rgba(40,25,15,.18))">
@@ -155,7 +179,7 @@ def card_preparo():
 def lista(slug):
     p = PRODUTOS[slug]
     itens = [('foto', f, a) for f, a in p['fotos']]
-    itens.append(('html', card_sache(p['saches']), 'O sachê: ' + ', '.join(MED[s][0] + ' ' + MED[s][1] for s in p['saches'])))
+    itens.append(('html', card_sache(p['saches'], p.get('impressao')), 'O sachê: ' + ', '.join(MED[s][0] + ' ' + MED[s][1] for s in p['saches'])))
     if p['tipo'] == 'personalizado' and p['saches'][0] != 'kraft-classico':
         itens.append(('html', card_cores(p['saches'][0]), 'Impressão em preto ou colorida, pelo mesmo preço'))
     if p.get('tema'):

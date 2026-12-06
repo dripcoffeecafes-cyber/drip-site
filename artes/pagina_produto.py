@@ -23,6 +23,11 @@ PASSOS = {
         ('Escolha a quantidade', 'A partir de 20 sachês, de 10 em 10.'),
         ('Pague na loja', 'Pix, boleto ou cartão, com o frete calculado pelo CEP.'),
         ('Receba', 'Produção em 2 dias úteis depois do pagamento, mais a entrega.')]),
+    'pronta_uma': ('Do site à sua xícara', [
+        ('Escolha a quantidade', 'A partir de 20 sachês, de 10 em 10.'),
+        ('Pague na loja', 'Pix, boleto ou cartão, com o frete calculado pelo CEP.'),
+        ('Produzimos', 'Em 2 dias úteis depois da confirmação do pagamento.'),
+        ('Receba', 'No prazo da transportadora, mostrado no carrinho.')]),
     'kit': ('Do site à sua xícara', [
         ('Escolha os kits', 'Cada kit vem com todas as artes, na mesma quantidade.'),
         ('Pague na loja', 'Pix, boleto ou cartão, com o frete calculado pelo CEP.'),

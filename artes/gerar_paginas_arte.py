@@ -72,7 +72,7 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
     ficha = [('Tamanho', tam), ('Material', mat), ('Impressão', pg.get('impressao', 'Colorida')), ('Café', '10 g · 80+ pontos SCA'), ('Origem', 'Sul de Minas, Região Vulcânica'), ('Validade', '6 meses'), ('Produção', '%d dias úteis' % AP.get('prazo_dias', 2))]
     url = SITE + 'modelos/%s/' % sl
     sache_txt = ('As artes do kit' if kit else 'O sachê', ([x + '.' for x in kit['artes']] if kit else []) + ['Sachê %s %s, com filtro interno.' % (mat.lower(), tam), 'Impressão %s.' % pg.get('impressao', 'colorida').lower(), 'Arte da Drip Coffee Label, igual às fotos. Não é personalizado.'])
-    abaixo, perg = secoes('Drip Coffee ' + i['nome'], 'kit' if kit else 'pronta', pg['para_quem'], sache_txt, ficha, faq(i, pg),
+    abaixo, perg = secoes('Drip Coffee ' + i['nome'], 'kit' if kit else 'pronta_uma', pg['para_quem'], sache_txt, ficha, faq(i, pg),
         extra='<h3 style="margin-top:22px">Quer com a sua marca?</h3><p>Também personalizamos o sachê com a sua logo, nome ou frase, a partir de 50 unidades, com a arte criada por nós sem custo. <a href="../" style="text-decoration:underline">Veja os modelos personalizados</a>.</p>')
     nome = i['nome']
     desc = ('%s Kit de drip coffee com %s. Café especial 80+ SCA, de %s a %s por sachê.' % (pg['chamada'], kit['composicao'], brl(p_min), brl(p_max))) if kit else '%s Drip coffee de arte pronta, café especial 80+ SCA, a partir de %d sachês, de %s a %s por sachê.' % (pg['chamada'], AP['min_sache'], brl(p_min), brl(p_max))
