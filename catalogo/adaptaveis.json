@@ -156,7 +156,62 @@
           }
         }
       ],
-      "faixas": {},
+      "faixas": {
+        "kraft-classico": [
+          [
+            20,
+            5.9
+          ],
+          [
+            50,
+            5.7
+          ],
+          [
+            100,
+            5.5
+          ],
+          [
+            150,
+            5.3
+          ]
+        ],
+        "kraft-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ],
+        "branco-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ]
+      },
       "acervo": "drip-acervo identidade/scripts/2026-12-03/casamento/final (Ramo de Cafeeiro: opção B, a do Drive)",
       "galeria": [
         [
@@ -389,7 +444,62 @@
           }
         }
       ],
-      "faixas": {},
+      "faixas": {
+        "kraft-classico": [
+          [
+            20,
+            5.9
+          ],
+          [
+            50,
+            5.7
+          ],
+          [
+            100,
+            5.5
+          ],
+          [
+            150,
+            5.3
+          ]
+        ],
+        "kraft-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ],
+        "branco-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ]
+      },
       "acervo": "drip-acervo identidade/scripts/2026-12-01/formatura/visual-london/artes.py (saída /home/claude/vlfor/svg)",
       "codigo": "DCL-PD-FOR",
       "galeria": [
