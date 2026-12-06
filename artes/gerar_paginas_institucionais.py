@@ -55,11 +55,13 @@ P = {
 <h2>Já comprou?</h2>
 <p>Os pedidos são finalizados na loja Blooming Club. Para ver o seu pedido, acesse <a href="https://www.bloomingclub.com.br/contato?entrar=1">Minha conta</a>. Para mandar a logo ou aprovar a arte, use o WhatsApp.</p>''' % (WA % 'contato')),
  'trocas-e-devolucoes': dict(tipo='WebPage', nome='Trocas e devoluções', titulo='Trocas e devoluções | Drip Coffee Label',
-   desc='Política de trocas e devoluções da Drip Coffee Label: drip personalizado, arte pronta, avaria no transporte, prazos e como pedir.',
+   desc='Política de trocas e devoluções da Drip Coffee Label: drip personalizado, arte com o seu texto, arte pronta, avaria no transporte, prazos e como pedir.',
    olho='Políticas', h1='Trocas e devoluções',
-   corpo='''<p>O drip personalizado é feito sob encomenda, com a sua arte, por isso tem regras próprias de troca. O drip de arte pronta segue as regras de um produto comum comprado pela internet. Esta política segue a <a href="https://www.bloomingclub.com.br/politica-de-troca-e-devolucao" target="_blank" rel="noopener">política de troca e devolução da Blooming Club</a>, loja onde a compra é finalizada.</p>
+   corpo='''<p>O drip personalizado e o drip de arte com o seu texto são feitos sob encomenda, com a sua arte ou o seu texto, por isso têm regras próprias de troca. O drip de arte pronta segue as regras de um produto comum comprado pela internet. Esta política segue a <a href="https://www.bloomingclub.com.br/politica-de-troca-e-devolucao" target="_blank" rel="noopener">política de troca e devolução da Blooming Club</a>, loja onde a compra é finalizada.</p>
 <h2>Produto personalizado</h2>
 <ul class="lst"><li>O cancelamento é permitido até a aprovação da arte. Para cancelar, fale com a gente pelo WhatsApp.</li><li>Depois da aprovação da arte não é mais possível cancelar, porque o produto é feito sob medida.</li><li>Troca ou devolução do valor só em caso de vício ou defeito de produção, ou se o produto sair diferente da arte aprovada.</li><li>Erros de grafia ou de conteúdo que já estavam na arte aprovada por você não dão direito a troca ou reembolso. Por isso, confira a prova digital com atenção.</li></ul>
+<h2>Arte com o seu texto</h2>
+<ul class="lst"><li>Os textos são escritos e confirmados por você na página, antes da compra, e o sachê é feito sob medida com eles. Por isso, depois da compra não é possível cancelar.</li><li>Troca ou devolução do valor só em caso de vício ou defeito de produção, ou se o produto sair diferente da prévia confirmada.</li><li>Erros de grafia nos textos que você digitou e confirmou não dão direito a troca ou reembolso. Viu um erro logo depois de comprar? Fale com a gente pelo WhatsApp antes de entrarmos em produção.</li></ul>
 <h2>Arte pronta</h2>
 <ul class="lst"><li>Direito de arrependimento conforme o artigo 49 do Código de Defesa do Consumidor: até 7 dias corridos depois do recebimento, com aviso pelo WhatsApp ou e-mail dentro desse prazo.</li><li>Defeito de fabricação ou sachê diferente das fotos da página: troca ou devolução do valor.</li></ul>
 <h2>Avaria no transporte</h2>
