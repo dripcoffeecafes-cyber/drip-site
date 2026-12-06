@@ -80,7 +80,7 @@ def faq(k, d):
     return ''.join('<details><summary>%s</summary><p>%s</p></details>' % x for x in q), q
 
 SKU = {'kraft': '4001', 'kraftp': '5005', 'branco': '5001'}
-CARD = {'kraft': 'p-kraft-cut.webp?v=3', 'kraftp': 'p-kraft-premium-cor-cut.webp?v=5', 'branco': 'p-branco-cor-cut.webp?v=5'}
+CARD = {'kraft': 'p-kraft-cut.webp?v=7', 'kraftp': 'p-kraft-premium-cor-cut.webp?v=7', 'branco': 'p-branco-cor-cut.webp?v=7'}
 brl = lambda v: ('R$ %.2f' % v).replace('.', ',')
 OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 

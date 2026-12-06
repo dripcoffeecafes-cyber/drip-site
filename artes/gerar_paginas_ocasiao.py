@@ -28,9 +28,9 @@ def rel(x):
 
 topo, rodape, zap = rel(topo), rel(rodape), rel(zap)
 
-MODELOS = [('kraft-classico', 'Kraft Clássico', '10 × 12 cm · impressão em preto', 'p-kraft-cut.webp?v=3', 'R$ 4,90'),
-           ('kraft-premium', 'Kraft Premium', '10 × 15 cm · preto ou colorido', 'p-kraft-premium-cor-cut.webp?v=5', 'R$ 5,90'),
-           ('branco-premium', 'Branco Premium', '10 × 15 cm · preto ou colorido', 'p-branco-cor-cut.webp?v=5', 'R$ 5,90')]
+MODELOS = [('kraft-classico', 'Kraft Clássico', '10 × 12 cm · impressão em preto', 'p-kraft-cut.webp?v=7', 'R$ 4,90'),
+           ('kraft-premium', 'Kraft Premium', '10 × 15 cm · preto ou colorido', 'p-kraft-premium-cor-cut.webp?v=7', 'R$ 5,90'),
+           ('branco-premium', 'Branco Premium', '10 × 15 cm · preto ou colorido', 'p-branco-cor-cut.webp?v=7', 'R$ 5,90')]
 
 COMUM = [
     ('Qual é o pedido mínimo?', '50 sachês. Acima disso, a quantidade que você quiser, de 10 em 10, e o preço por sachê cai a cada 50 sachês até 300, e de novo em 400 e 500.'),
@@ -140,8 +140,8 @@ CSS = '''<style>
 
 for sl, d in P.items():
     url = B + sl + '/'
-    cards = ''.join('''<a class="prod mini" href="../modelos/%s/"><div class="img"><img src="../assets/img/%s" alt="Drip %s" width="416" height="605" loading="lazy"></div><div class="tx"><h3>%s</h3><p class="med">%s</p><p class="de">a partir de <b class="tnum">%s</b>/sachê</p><span class="ver">Ver modelo e preços</span></div></a>''' % m[:1] + (m[3], m[1], m[1], m[2], m[4]) if False else
-                    '<a class="prod mini" href="../modelos/%s/"><div class="img"><img src="../assets/img/%s" alt="Drip %s" width="416" height="605" loading="lazy"></div><div class="tx"><h3>%s</h3><p class="med">%s</p><p class="de">a partir de <b class="tnum">%s</b>/sachê</p><span class="ver">Ver modelo e preços</span></div></a>' % (m[0], m[3], m[1], m[1], m[2], m[4]) for m in MODELOS)
+    cards = ''.join('''<a class="prod mini" href="../modelos/%s/"><div class="img"><img src="../assets/img/%s" alt="Drip %s" width="416" height="624" loading="lazy"></div><div class="tx"><h3>%s</h3><p class="med">%s</p><p class="de">a partir de <b class="tnum">%s</b>/sachê</p><span class="ver">Ver modelo e preços</span></div></a>''' % m[:1] + (m[3], m[1], m[1], m[2], m[4]) if False else
+                    '<a class="prod mini" href="../modelos/%s/"><div class="img"><img src="../assets/img/%s" alt="Drip %s" width="416" height="624" loading="lazy"></div><div class="tx"><h3>%s</h3><p class="med">%s</p><p class="de">a partir de <b class="tnum">%s</b>/sachê</p><span class="ver">Ver modelo e preços</span></div></a>' % (m[0], m[3], m[1], m[1], m[2], m[4]) for m in MODELOS)
     usos = ''.join('<div><h3>%s</h3><p>%s</p></div>' % u for u in d['usos'])
     fotos = ''.join('<figure><img src="../assets/img/%s" alt="Drip personalizado: %s" width="720" height="1279" loading="lazy"><figcaption>%s</figcaption></figure>' % (f, c, c) for f, c in d['fotos'])
     faq = ''.join('<details><summary>%s</summary><p>%s</p></details>' % q for q in d['faq'])

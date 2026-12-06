@@ -491,8 +491,8 @@
           "nome": "Agenda da Semana",
           "sache": "branco-premium",
           "img": "agenda-da-semana.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "branco-premium": 3
           }
@@ -502,8 +502,8 @@
           "nome": "C de Café",
           "sache": "branco-premium",
           "img": "c-de-cafe.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "branco-premium": 4
           }
@@ -513,8 +513,8 @@
           "nome": "Café é Vida",
           "sache": "branco-premium",
           "img": "cafe-e-vida.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "branco-premium": 5
           }
@@ -524,8 +524,8 @@
           "nome": "Estudo Científico",
           "sache": "branco-premium",
           "img": "estudo-cientifico.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "branco-premium": 6
           }
@@ -535,8 +535,8 @@
           "nome": "Uai, Sô",
           "sache": "branco-premium",
           "img": "uai-so.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "branco-premium": 7
           }
@@ -546,8 +546,8 @@
           "nome": "Foco, Força e Café",
           "sache": "kraft-premium",
           "img": "foco-forca-e-cafe.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "kraft-premium": 8
           }
@@ -557,8 +557,8 @@
           "nome": "Formulário Mineiro",
           "sache": "kraft-premium",
           "img": "formulario-mineiro.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "kraft-premium": 9
           }
@@ -568,8 +568,8 @@
           "nome": "Passa um Café, Sô",
           "sache": "kraft-premium",
           "img": "passa-um-cafe-so.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "kraft-premium": 10
           }
@@ -579,8 +579,8 @@
           "nome": "Receita de um Dia Bão",
           "sache": "kraft-premium",
           "img": "receita-de-um-dia-bao.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "kraft-premium": 11
           }
@@ -590,8 +590,8 @@
           "nome": "Tá Bão",
           "sache": "kraft-premium",
           "img": "ta-bao.webp",
-          "w": 560,
-          "h": 839,
+          "w": 561,
+          "h": 840,
           "opcoes": {
             "kraft-premium": 12
           }
