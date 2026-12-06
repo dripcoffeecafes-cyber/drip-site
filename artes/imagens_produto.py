@@ -6,7 +6,7 @@ O sachê, Preto ou colorido (só personalizado premium), As artes (só tema), Co
 Cartões no visual do site (fundo areia, Cormorant Garamond e Outfit), sem texto de anúncio. A Shopee e o Mercado Livre
 servem só de fonte de informação, nunca de imagem.
 
-Saída: assets/img/produto/<slug>/NN.webp (1100 px) e NN-p.webp (240 px). Fotos reais são só copiadas (recorte quadrado).
+Saída: assets/img/produto/<slug>/NN.webp (1100 px) e NN-p.webp (240 px). Fotos reais são só copiadas (recorte quadrado feito por artes/recortar_fotos.py, com o drip inteiro).
 Rodar: python3 artes/imagens_produto.py [slug ...]   (sem slug: todos do PRODUTOS)
 Precisa do Playwright com o Chromium (python3 -m playwright install chromium).
 """
@@ -48,19 +48,19 @@ PRODUTOS = {
         ('real/pitagoras-frente-q.webp', 'Drip Pitágoras, frente do sachê, foto real'),
         ('real/pitagoras-verso-q.webp', 'Drip Pitágoras, verso do sachê, foto real')]},
     'kit-natal': {'tipo': 'kit', 'saches': ['kraft-premium', 'branco-premium'], 'fotos': [
-        ('artes/kit-natal/01.webp', 'Kit Drip de Natal: as cinco artes de Natal sobre a mesa, foto real'),
-        ('artes/kit-natal/04.webp', 'As artes do Kit de Natal lado a lado, foto real'),
+        ('real/natal-mesa-q.webp', 'Kit Drip de Natal: as cinco artes de Natal sobre a mesa, foto real'),
+        ('real/natal-linha-q.webp', 'As artes do Kit de Natal lado a lado, foto real'),
         ('artes/kit-natal/05.webp', 'Drip de Natal Gratidão, foto real'),
-        ('artes/kit-natal/06.webp', 'Drip de Natal Papai Noel, foto real'),
-        ('artes/kit-natal/07.webp', 'Drip de Natal Árvore Boas Festas, foto real'),
-        ('artes/kit-natal/08.webp', 'Drip de Natal Laço de Natal, foto real'),
-        ('artes/kit-natal/09.webp', 'Drip de Natal Caneca Feliz Natal, foto real')]},
+        ('real/natal-noel-q.webp', 'Drip de Natal Papai Noel, foto real'),
+        ('real/natal-arvore-q.webp', 'Drip de Natal Árvore Boas Festas ao lado do drip na xícara, foto real'),
+        ('real/natal-laco-q.webp', 'Drip de Natal Laço de Natal, foto real'),
+        ('real/natal-caneca-q.webp', 'Drip de Natal Caneca Feliz Natal, foto real')]},
     'cafe-e-cafe': {'tipo': 'pronta', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [
-        ('temas/cafe-e-cafe/01.webp', 'Drip Café é Vida em sachê branco ao lado do drip na caneca, foto real'),
-        ('temas/cafe-e-cafe/07.webp', 'Drip Tá Bão em kraft premium, foto real'),
-        ('temas/cafe-e-cafe/08.webp', 'Drip Café, Café e Mais Café em kraft clássico, foto real'),
-        ('temas/cafe-e-cafe/09.webp', 'Drip Uai, Sô em sachê branco, foto real'),
-        ('temas/cafe-e-cafe/10.webp', 'Drip Formulário Mineiro em kraft premium, foto real')]},
+        ('real/cafe-e-cafe-cafe-e-vida-q.webp', 'Drip Café é Vida em sachê branco ao lado do drip na caneca, foto real'),
+        ('real/cafe-e-cafe-ta-bao-q.webp', 'Drip Tá Bão em kraft premium, foto real'),
+        ('real/cafe-e-cafe-cafe-cafe-e-mais-cafe-q.webp', 'Drip Café, Café e Mais Café em kraft clássico, foto real'),
+        ('real/cafe-e-cafe-uai-so-q.webp', 'Drip Uai, Sô em sachê branco, foto real'),
+        ('real/cafe-e-cafe-formulario-mineiro-q.webp', 'Drip Formulário Mineiro em kraft premium, foto real')]},
     'casamento': {'tipo': 'adaptavel', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [
         ('real/casamento-chuva-de-graos_kraft-premium-q.webp', 'Drip de casamento Chuva de Grãos em kraft premium ao lado da caneca, foto real'),
         ('real/casamento-votos_branco-premium-q.webp', 'Drip de casamento Votos em sachê branco, foto real'),

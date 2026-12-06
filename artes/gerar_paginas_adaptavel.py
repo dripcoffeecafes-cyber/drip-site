@@ -51,7 +51,9 @@ CSS = """<style>
 .gal .pr .arte-viva svg{display:block;width:100%;height:100%}
 .gal .pr .arte-viva[hidden]{display:none}
 @media(max-width:899px){.pp.viva .gal{position:sticky;top:58px;z-index:30;background:#EDE6DC;margin:0 -20px;box-shadow:0 6px 12px -8px rgba(0,0,0,.25)}
- .pp.viva .gal .pr{aspect-ratio:auto;height:36vh;height:36svh}.pp.viva .gal .mi{display:none}}
+ .pp.viva .gal .pr{aspect-ratio:auto;height:36vh;height:36svh}.pp.viva .gal .mi{display:none}
+ /* faixa baixa do celular: a foto aparece inteira, sem cortar o drip (06/12) */
+ .pp.viva .gal .pr img.cena{object-fit:contain}}
 </style>
 """
 
