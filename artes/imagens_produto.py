@@ -65,6 +65,20 @@ PRODUTOS = {
         ('temas/cafe-e-cafe/08.webp', 'Drip Café, Café e Mais Café em kraft clássico, foto real'),
         ('temas/cafe-e-cafe/09.webp', 'Drip Uai, Sô em sachê branco, foto real'),
         ('temas/cafe-e-cafe/10.webp', 'Drip Formulário Mineiro em kraft premium, foto real')]},
+    'casamento': {'tipo': 'adaptavel', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [
+        ('real/casamento-chuva-de-graos_kraft-premium-q.webp', 'Drip de casamento Chuva de Grãos em kraft premium ao lado da caneca, foto real'),
+        ('real/casamento-votos_branco-premium-q.webp', 'Drip de casamento Votos em sachê branco, foto real'),
+        ('real/casamento-guirlanda-de-florada_branco-premium-q.webp', 'Drip de casamento Guirlanda de Florada em sachê branco, foto real'),
+        ('real/casamento-pombinhos_kraft-premium-q.webp', 'Drip de casamento Pombinhos em kraft premium, foto real'),
+        ('real/casamento-ramo-de-cafeeiro_kraft-classico-q.webp', 'Drip de casamento Ramo de Cafeeiro em kraft clássico, foto real'),
+        ('real/casamento-chuva-de-graos_branco-premium-q.webp', 'Drip de casamento Chuva de Grãos em sachê branco, foto real')]},
+    'formatura': {'tipo': 'adaptavel', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [
+        ('real/formatura-medicina_branco-premium-q.webp', 'Drip de formatura de Medicina em sachê branco, foto real'),
+        ('real/formatura-direito_kraft-classico-q.webp', 'Drip de formatura de Direito em kraft clássico, foto real'),
+        ('real/formatura-odontologia_kraft-premium-q.webp', 'Drip de formatura de Odontologia em kraft premium, foto real'),
+        ('real/formatura-pedagogia_branco-premium-q.webp', 'Drip de formatura de Pedagogia em sachê branco, foto real'),
+        ('real/formatura-fisioterapia_kraft-premium-q.webp', 'Drip de formatura de Fisioterapia em kraft premium, foto real'),
+        ('real/formatura-administracao_kraft-classico-q.webp', 'Drip de formatura de Administração em kraft clássico, foto real')]},
 }
 
 CSS = f"""
@@ -141,13 +155,15 @@ def card_cores(s):
 def card_artes(tema):
     t = next(x for x in AD['temas'] if x['slug'] == tema)
     ms = t['modelos']
-    n = len(ms); cols = 6 if n > 8 else 4
-    cel = ''.join(f'''<div style="text-align:center"><div style="height:200px;display:flex;align-items:center;justify-content:center">
-<img src="{u('adaptaveis/'+tema+'/mini/'+m['slug']+'_'+(m.get('saches') or [m['sache']])[0]+'.webp')}" style="max-height:200px;max-width:136px;filter:drop-shadow(0 8px 10px rgba(40,25,15,.16))"></div>
+    n = len(ms); cols = n if n <= 6 else 5 if n <= 10 else 6
+    alt_mini, larg_mini = (300, 190) if n <= 6 else (200, 136)
+    sub = 'Com os seus nomes e a data.' if t.get('tipo') != 'pronta' else 'Impressas exatamente como nas fotos.'
+    cel = ''.join(f'''<div style="text-align:center"><div style="height:{alt_mini}px;display:flex;align-items:center;justify-content:center">
+<img src="{u('adaptaveis/'+tema+'/mini/'+m['slug']+'_'+(m.get('saches') or [m['sache']])[0]+'.webp')}" style="max-height:{alt_mini}px;max-width:{larg_mini}px;filter:drop-shadow(0 8px 10px rgba(40,25,15,.16))"></div>
 <p style="font:500 28px Outfit;letter-spacing:.08em;color:#854734;margin-top:12px">{k+1:02d}</p></div>'''
                   for k, m in enumerate(ms))
     return pag(f'''<div class="c"><span class="olho">As artes</span><h2>{n} artes para escolher</h2>
-<p class="sub">Impressas exatamente como nas fotos.</p>
+<p class="sub">{sub}</p>
 <div style="display:grid;grid-template-columns:repeat({cols},1fr);gap:34px 22px;margin-top:56px">{cel}</div></div>''', logo=False)
 
 
