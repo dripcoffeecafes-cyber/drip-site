@@ -202,8 +202,13 @@ function preenche(raiz){var n1=val('n1')||ex('n1'),n2=val('n2')||ex('n2'),d=vd()
   raiz.querySelectorAll('[data-apos]').forEach(function(r){var tx=r.parentNode.querySelector('[id="'+r.getAttribute('data-apos')+'"]');try{var b=tx.getBBox();r.setAttribute('x',(b.x+b.width+1).toFixed(2))}catch(e){}})}
 if(!A.pronta){viva=document.createElement('div');viva.className='arte-viva';im.parentNode.appendChild(viva)}
 function naPrevia(){return b0.getAttribute('aria-current')==='true'}
-function encaixa(){if(!viva)return;viva.hidden=!naPrevia()||!im.naturalWidth;viva.style.left=im.offsetLeft+'px';viva.style.top=im.offsetTop+'px';viva.style.width=im.offsetWidth+'px';viva.style.height=im.offsetHeight+'px'}
+function encaixa(){if(!viva)return;viva.hidden=!naPrevia()||!im.complete||!im.naturalWidth;viva.style.left=im.offsetLeft+'px';viva.style.top=im.offsetTop+'px';viva.style.width=im.offsetWidth+'px';viva.style.height=im.offsetHeight+'px'}
 im.addEventListener('load',function(){encaixa();if(viva&&!viva.hidden)preenche(viva)});addEventListener('resize',encaixa);
+/* galeria: a cópia da arte viva que anda com a foto vizinha é preenchida aqui; bases e fotos dos modelos já carregadas,
+   para a troca de modelo não mostrar a arte nova sobre o sachê antigo (06/12) */
+window.dripArteViva=function(r){preenche(r)};
+(function(){var u={};Object.keys(A.bases||{}).forEach(function(k){u[A.bases[k][0]]=1});Object.keys(A.foto||{}).forEach(function(k){u[A.foto[k]]=1});
+  var vai=function(){Object.keys(u).forEach(function(s){var x=new Image();x.src=s})};if(document.readyState==='complete')vai();else addEventListener('load',vai)})();
 function desenha(){var src=A.pronta?A.foto[mod]:A.bases[sa][0];b0.dataset.src=src;b0.dataset.alt=A.nomes[mod];b0.querySelector('img').src=A.mini[mod][sa];
   if(naPrevia()&&im.getAttribute('src')!==src){im.src=src;im.className='';im.alt=A.nomes[mod]}
   encaixa();if(viva){viva.innerHTML='<div class="arte">'+A.svg[mod]+'</div>';if(!viva.hidden)preenche(viva)}}
