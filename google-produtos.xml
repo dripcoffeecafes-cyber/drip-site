@@ -18,6 +18,7 @@
 <g:product_type>Com a sua marca</g:product_type>
 <g:custom_label_0>Drip</g:custom_label_0>
 <g:identifier_exists>no</g:identifier_exists>
+<g:return_policy_label>sob_encomenda</g:return_policy_label>
 </item>
 <item>
 <g:id>branco</g:id>
@@ -33,6 +34,7 @@
 <g:product_type>Com a sua marca</g:product_type>
 <g:custom_label_0>Drip</g:custom_label_0>
 <g:identifier_exists>no</g:identifier_exists>
+<g:return_policy_label>sob_encomenda</g:return_policy_label>
 </item>
 <item>
 <g:id>kraftp</g:id>
@@ -48,6 +50,7 @@
 <g:product_type>Com a sua marca</g:product_type>
 <g:custom_label_0>Drip</g:custom_label_0>
 <g:identifier_exists>no</g:identifier_exists>
+<g:return_policy_label>sob_encomenda</g:return_policy_label>
 </item>
 <item>
 <g:id>casamento</g:id>
@@ -63,6 +66,7 @@
 <g:product_type>Artes prontas</g:product_type>
 <g:custom_label_0>Drip</g:custom_label_0>
 <g:identifier_exists>no</g:identifier_exists>
+<g:return_policy_label>sob_encomenda</g:return_policy_label>
 </item>
 <item>
 <g:id>cafe-e-cafe</g:id>
@@ -93,6 +97,7 @@
 <g:product_type>Artes prontas</g:product_type>
 <g:custom_label_0>Drip</g:custom_label_0>
 <g:identifier_exists>no</g:identifier_exists>
+<g:return_policy_label>sob_encomenda</g:return_policy_label>
 </item>
 </channel>
 </rss>

@@ -25,6 +25,7 @@ Página estática (HTML, CSS e JS puros), pronta para GitHub Pages com domínio 
 ## Google Shopping (Merchant Center)
 - `google-produtos.xml` sai do mesmo `artes/gerar_feed_meta.py`, com o mesmo preço, foto e `id`. Só produtos da Drip: kits ficam fora por decisão do Adriano (28/12/2026) e o Pitágoras porque o Google restringe palavrão no Shopping (`FORA_GOOGLE`).
 - O clube não entra em arquivo nenhum do Google Shopping: assinatura de produto físico só é aceita nos Estados Unidos (support.google.com/merchants/answer/7437904).
+- Devolução: produto feito sob encomenda (com a marca ou o texto do cliente) sai com `return_policy_label` = `sob_encomenda`, que precisa existir com o mesmo nome no Merchant Center (só por defeito). Os outros seguem a política padrão de lá (7 dias).
 - O preço nos dados estruturados das páginas de produto (`Offer`) é o total do pedido mínimo, igual ao arquivo. O Google compara os dois; se divergirem, reprova o produto.
 
 ## Imagens
