@@ -17,6 +17,11 @@ Página estática (HTML, CSS e JS puros), pronta para GitHub Pages com domínio 
 - Todos os links para a loja levam UTM (`utm_source=drip-landing`) para separar as vendas vindas da página no relatório da loja.
 - Cabeçalho: logo da Drip, "by" e logo do Blooming Club (assets/img/blooming.webp, feito do blooming.png); ícones de conta (www.bloomingclub.com.br/contato?entrar=1, abre o login da loja) e carrinho (/checkout/cart) da loja Betalabs.
 
+## Catálogo da Meta (WhatsApp, Instagram e Facebook)
+- `meta-produtos.xml` é o arquivo que a Meta busca de hora em hora. Sai de `artes/gerar_feed_meta.py`, que roda no fim de `gerar_catalogo.py`, `gerar_paginas_modelo.py` e `gerar_paginas_adaptavel.py`. Nunca editar o XML à mão.
+- Mudou preço, nome, foto ou produto no site: rodar os geradores de sempre e publicar junto o XML e `assets/img/meta/`. `publicado: false` tira o produto do catálogo.
+- O preço é o total do pedido mínimo, igual ao que a página mostra ao abrir. O `id` é o `content_ids` que o Pixel manda; não trocar.
+
 ## Imagens
 - `fotos/`: originais enviados pelo Adriano em 17/10/2026.
 - `assets/img/`: versões otimizadas em WebP usadas na página. Sachês do topo e dos produtos (hero-drips, p-*-cut) saem dos mockups oficiais do acervo (drip-acervo, ilustracoes/claude-mockup_sua-marca-kraft_v3, branco_v3 e kraft-premium_v5). Clientes (cli-*) saem dos recortes reais do acervo (fotos/2026-11_*_fundo-transparente.png; Termolar e GL Fibra com a cor do kraft corrigida só aqui). Todos os clientes autorizaram o uso.

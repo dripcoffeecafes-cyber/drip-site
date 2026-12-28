@@ -276,3 +276,8 @@ for t in CFG['temas']:
     if t.get('teste') and not TESTE:
         continue
     pagina(t)
+
+# Arquivo de produtos do catálogo da Meta
+if not TESTE:
+    import gerar_feed_meta
+    gerar_feed_meta.main()
