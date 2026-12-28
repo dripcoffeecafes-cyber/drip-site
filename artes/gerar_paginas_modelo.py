@@ -70,8 +70,8 @@ COR_FAQ = {
 def faq(k, d):
     q = [('A impressão pode ser colorida?', COR_FAQ[k]),
          ('Posso colocar uma foto ou um fundo colorido?', 'Não fazemos fundo colorido nem foto ou arte cobrindo o sachê. Imprimimos a sua logo, nome, frase ou data sobre o próprio sachê.'),
-         ('Qual arquivo da logo devo enviar?', 'Em vetor: PDF vetorial, AI, EPS ou SVG, com os textos convertidos em curvas. É o arquivo original da sua marca, feito no Illustrator, CorelDRAW ou Canva. Foto, print ou imagem salva como PDF não servem. Você envia pelo WhatsApp depois da compra.'),
-         ('Não tenho a logo em vetor. E agora?', 'Peça o arquivo original a quem criou a sua marca (designer ou gráfica). Ele costuma estar em PDF, AI ou CDR. Se não conseguir, ou se você não tem logo nem arte, criamos a arte do seu sachê sem custo. Fale com a gente pelo WhatsApp.'),
+         ('Qual arquivo da logo devo enviar?', 'De preferência em vetor: AI, EPS, SVG ou PDF vetorial, o arquivo original da sua marca. PNG ou JPG também servem, com pelo menos 1.000 pixels no lado maior. Print, foto da logo ou imagem menor não servem. Você envia pelo WhatsApp depois da compra.'),
+         ('Não tenho a logo em vetor. E agora?', 'PNG ou JPG também servem, com pelo menos 1.000 pixels no lado maior. Se a sua imagem for menor, peça o arquivo original a quem criou a sua marca (designer ou gráfica). Se não conseguir, ou se você não tem logo nem arte, criamos a arte do seu sachê sem custo. Fale com a gente pelo WhatsApp.'),
          ('Não tenho logo nem arte. Vocês criam?', 'Sim, sem custo. Criamos a arte do sachê com o nome, uma frase ou uma data que você escolher, e mandamos a prova digital para você aprovar, com 2 ajustes incluídos.'),
          ('Posso usar mais de uma arte?', 'Não. Cada pedido leva uma arte só, em qualquer quantidade. Para outra arte, faça outro pedido.'),
          ('Qual é o prazo?', 'Produzimos em 5 dias úteis depois da aprovação da arte. Em seguida vem o prazo da transportadora, calculado pelo CEP no carrinho.'),

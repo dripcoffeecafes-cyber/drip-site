@@ -53,7 +53,7 @@ P = {
    fotos=[('real/matrikem.webp', 'MatriKem'), ('real/necta.webp', 'Necta Negócios'), ('real/binotto.webp', 'Binotto & Zanette')],
    faq=[('Dá para ter uma arte por setor ou filial?', 'Sim, com um pedido para cada setor ou filial. Cada pedido leva uma arte só, a partir de 50 sachês.'),
         ('A impressão pode ser colorida?', 'Nos modelos Premium (Kraft e Branco), sim, pelo mesmo preço, para logo ou texto, sem foto nem fundo cheio. O Kraft Clássico é impresso em preto.'),
-        ('Que arquivo da logo eu mando?', 'Em vetor: AI, EPS, SVG ou PDF vetorial, pelo WhatsApp depois da compra. Não tem a logo em vetor ou não tem logo? Criamos a arte sem custo.')] + COMUM),
+        ('Que arquivo da logo eu mando?', 'De preferência em vetor: AI, EPS, SVG ou PDF vetorial. PNG ou JPG também servem, com pelo menos 1.000 pixels no lado maior. Você envia pelo WhatsApp depois da compra. Não tem logo? Criamos a arte sem custo.')] + COMUM),
  'casamentos': dict(
    nome='Casamentos', titulo='Lembrancinha de casamento: drip coffee personalizado | Drip Coffee Label',
    desc='Lembrancinha de casamento em drip coffee com o nome do casal: café especial 80+ SCA para o café da manhã seguinte. Arte sem custo, a partir de 50 sachês.',
@@ -217,7 +217,7 @@ for sl, d in P.items():
     <div class="cab"><span class="olho">Como funciona</span><h2>Do pedido à caixa em 4 passos</h2></div>
     <div class="passos4">
       <div><b>01</b><h3>Escolha e pague</h3><p>Modelo e quantidade no site, com Pix, boleto ou cartão.</p></div>
-      <div><b>02</b><h3>Envie a sua logo</h3><p>Em vetor, pelo WhatsApp. Sem logo? Criamos a arte sem custo.</p></div>
+      <div><b>02</b><h3>Envie a sua logo</h3><p>Em vetor, ou PNG e JPG a partir de 1.000 pixels, pelo WhatsApp. Sem logo? Criamos a arte sem custo.</p></div>
       <div><b>03</b><h3>Aprove a arte</h3><p>Mandamos a prova digital, com 2 ajustes incluídos.</p></div>
       <div><b>04</b><h3>Receba</h3><p>Produção em 5 dias úteis depois da aprovação, mais o prazo da entrega.</p></div>
     </div>
