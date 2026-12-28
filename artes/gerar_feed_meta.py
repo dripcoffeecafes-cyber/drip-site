@@ -17,6 +17,9 @@ UTM = '?utm_source=meta&utm_medium=catalogo'
 UTM_GOOGLE = '?utm_source=google&utm_medium=shopping'
 # pitagoras: a arte traz palavrão (mesmo com @), que o Google restringe no Shopping (answer/6149990)
 FORA_GOOGLE = {'pitagoras'}
+# Feito sob encomenda (com a marca ou o texto do cliente): troca só por defeito, como em /trocas-e-devolucoes/. O rótulo
+# escolhe a política de mesmo nome no Merchant Center; sem rótulo vale a padrão (arte pronta, 7 dias).
+DEVOLUCAO_SOB_ENCOMENDA = 'sob_encomenda'
 # Capa da página é de outro sachê, de outro preço: aqui vai a foto do sachê do preço mostrado
 FOTO = {'cafe-e-cafe': '03', 'casamento': '05', 'formatura': '02'}
 
@@ -52,7 +55,8 @@ def produtos():
             texto += ' Nos sachês premium, 10 × 15 cm, o valor muda.'
         yield dict(id=re.search(r'data-produto="([^"]+)"', pagina).group(1), slug=slug, titulo='%s, %d sachês' % (nome, minimo),
                    texto=texto, preco=round(minimo * un, 2), url=SITE + i['url'], kit=bool(i.get('kit')),
-                   linha='Com a sua marca' if i['linha'] == 'sua-marca' else 'Artes prontas')
+                   linha='Com a sua marca' if i['linha'] == 'sua-marca' else 'Artes prontas',
+                   sob_encomenda=i['linha'] == 'sua-marca' or bool(tema and tema['campos']))
 
 def foto(slug):
     destino = os.path.join('assets', 'img', 'meta', slug + '.jpg')
@@ -79,7 +83,8 @@ def main():
         meta.append(campos(UTM, 'in stock'))
         if not p['kit'] and p['slug'] not in FORA_GOOGLE:
             # sem código de barras: o produto é feito por nós
-            google.append(campos(UTM_GOOGLE, 'in_stock') + [('identifier_exists', 'no')])
+            devolucao = [('return_policy_label', DEVOLUCAO_SOB_ENCOMENDA)] if p['sob_encomenda'] else []
+            google.append(campos(UTM_GOOGLE, 'in_stock') + [('identifier_exists', 'no')] + devolucao)
     gravar('meta-produtos.xml', meta)
     gravar('google-produtos.xml', google)
     print('catálogo da Meta: %d produtos; Google: %d' % (len(meta), len(google)))
