@@ -260,3 +260,8 @@ if '<loc>%smodelos/</loc>' % SITE not in S:
                   '  <url>\n    <loc>%smodelos/</loc>\n    <lastmod>2026-11-23</lastmod>\n  </url>\n  <url>\n    <loc>%smodelos/kraft-classico/</loc>' % (SITE, SITE), 1)
     open(sp, 'w', encoding='utf-8').write(S)
 print('catálogo: %d modelos (%d na inicial)' % (len(IT), len(dest)))
+
+# Arquivo de produtos do catálogo da Meta
+if '--exemplo' not in sys.argv:
+    import gerar_feed_meta
+    gerar_feed_meta.main()

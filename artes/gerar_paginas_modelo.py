@@ -213,3 +213,7 @@ for k, d in M.items():
     os.makedirs(os.path.join(RAIZ, 'modelos', d['sl']), exist_ok=True)
     open(os.path.join(RAIZ, 'modelos', d['sl'], 'index.html'), 'w', encoding='utf-8').write(pg)
     print('modelos/%s/' % d['sl'])
+
+# Arquivo de produtos do catálogo da Meta
+import gerar_feed_meta
+gerar_feed_meta.main()

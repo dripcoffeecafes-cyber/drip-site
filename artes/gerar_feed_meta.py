@@ -1,0 +1,73 @@
+# Arquivo de produtos para o catálogo da Meta (Instagram, Facebook e WhatsApp): meta-produtos.xml, na raiz do site.
+# A Meta busca o arquivo em horário programado; mudou aqui, muda no catálogo. Roda sozinho no fim de gerar_catalogo.py,
+# gerar_paginas_modelo.py e gerar_paginas_adaptavel.py; para rodar só ele: python3 artes/gerar_feed_meta.py
+#  - produtos: catalogo/modelos.json (publicado=false fica fora);
+#  - preço: o total do pedido mínimo, o mesmo que a página mostra ao abrir. Personalizados: constante M do index.html;
+#    artes prontas e kit: artes_prontas.faixas, no sachê da primeira arte da página;
+#  - id: o mesmo content_ids que o Pixel manda na página do produto (não trocar);
+#  - foto: JPG em assets/img/meta/ (a Meta pede JPG ou PNG; o site usa WebP), do sachê que tem aquele preço.
+import json, os, re
+from xml.sax.saxutils import escape
+from PIL import Image
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://driplabel.bloomingclub.com.br/'
+UTM = '?utm_source=meta&utm_medium=catalogo'
+# Capa da página é de outro sachê, de outro preço: aqui vai a foto do sachê do preço mostrado
+FOTO = {'cafe-e-cafe': '03', 'casamento': '05', 'formatura': '02'}
+
+def ler(*p):
+    return open(os.path.join(RAIZ, *p), encoding='utf-8').read()
+
+def brl(v):
+    return ('R$ %.2f' % v).replace('.', ',')
+
+def produtos():
+    C = json.loads(ler('catalogo', 'modelos.json'))
+    temas = {t['slug']: t for t in json.loads(ler('catalogo', 'adaptaveis.json'))['temas']}
+    AP, SACHE = C['artes_prontas'], {s['id']: s['nome'] for s in C['saches']}
+    M = {n: json.loads(f) for n, f in re.findall(r"n:'([^']+)',f:(\[\[.*?\]\])", ler('index.html'))}
+    for i in sorted((i for i in C['itens'] if i.get('publicado', True)), key=lambda i: i.get('ordem', 999)):
+        slug, tema = i['slug'], temas.get(i['slug'])
+        pagina = ler(i['url'], 'index.html')
+        if i['linha'] == 'sua-marca':
+            minimo, un = M[i['nome']][0]
+            nome = 'Drip Coffee %s com a sua marca' % i['nome']
+            texto = re.search(r'"description": "([^"]+)"', pagina).group(1)
+            sache = SACHE[i['sache']]
+        else:
+            sid = tema['modelos'][0]['sache'] if tema else i['sache']
+            minimo = i['kit']['saches'] if i.get('kit') else AP['min_sache']
+            un = AP['faixas'][sid][0][1]
+            nome = 'Drip Coffee ' + re.sub(r'^Drip ', '', i['nome'])
+            texto = tema['resumo'] if tema else i['pagina']['resumo']
+            sache = 'Kraft e Branco Premium 10 × 15' if i.get('kit') else SACHE[sid]
+        quanto = 'Kit com' if i.get('kit') else 'Preço do pedido mínimo:'
+        texto += ' %s %d sachês %s cm, a %s cada.' % (quanto, minimo, sache, brl(un))
+        if tema and any(AP['faixas'][s][0][1] != un for m in tema['modelos'] for s in (m.get('saches') or [m['sache']])):
+            texto += ' Nos sachês premium, 10 × 15 cm, o valor muda.'
+        yield dict(id=re.search(r'data-produto="([^"]+)"', pagina).group(1), slug=slug, titulo='%s, %d sachês' % (nome, minimo),
+                   texto=texto, preco=round(minimo * un, 2), url=SITE + i['url'] + UTM,
+                   linha='Com a sua marca' if i['linha'] == 'sua-marca' else 'Artes prontas')
+
+def foto(slug):
+    destino = os.path.join('assets', 'img', 'meta', slug + '.jpg')
+    im = Image.open(os.path.join(RAIZ, 'assets', 'img', 'produto', slug, FOTO.get(slug, '01') + '.webp')).convert('RGB')
+    os.makedirs(os.path.join(RAIZ, 'assets', 'img', 'meta'), exist_ok=True)
+    im.thumbnail((1200, 1200), Image.LANCZOS)
+    im.save(os.path.join(RAIZ, destino), quality=88)
+    return SITE + destino.replace(os.sep, '/')
+
+def main():
+    itens = []
+    for p in produtos():
+        campos = [('id', p['id']), ('title', p['titulo']), ('description', p['texto']), ('availability', 'in stock'), ('condition', 'new'),
+                  ('price', '%.2f BRL' % p['preco']), ('link', p['url']), ('image_link', foto(p['slug'])), ('brand', 'Drip Coffee Label'),
+                  ('google_product_category', 'Food, Beverages & Tobacco > Beverages > Coffee'), ('product_type', p['linha']), ('custom_label_0', 'Drip')]
+        itens.append('<item>\n' + '\n'.join('<g:%s>%s</g:%s>' % (k, escape(v), k) for k, v in campos) + '\n</item>')
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n<channel>\n'
+           '<title>Drip Coffee Label</title>\n<link>%s</link>\n<description>Drip coffee personalizado e artes prontas</description>\n%s\n</channel>\n</rss>\n') % (SITE, '\n'.join(itens))
+    open(os.path.join(RAIZ, 'meta-produtos.xml'), 'w', encoding='utf-8').write(xml)
+    print('catálogo da Meta: %d produtos' % len(itens))
+
+if __name__ == '__main__':
+    main()
