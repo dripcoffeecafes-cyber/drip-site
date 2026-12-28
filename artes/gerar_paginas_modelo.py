@@ -105,7 +105,7 @@ for k, d in M.items():
          "category": "Café especial personalizado", "material": d['ficha'][1][1],
          "image": ["https://driplabel.bloomingclub.com.br/assets/img/" + f[0].split('?')[0] for f in fs],
          "brand": {"@type": "Brand", "name": "Drip Coffee Label"},
-         "offers": {"@type": "AggregateOffer", "priceCurrency": "BRL", "lowPrice": d['f'][-1][1], "highPrice": d['f'][0][1], "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": url, "offerCount": len(d['f']), "seller": {"@id": "https://driplabel.bloomingclub.com.br/#organization"}}},
+         "offers": {"@type": "Offer", "priceCurrency": "BRL", "price": "%.2f" % (d['f'][0][0] * d['f'][0][1]), "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": d['f'][0][0], "unitText": "sachês"}, "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": url, "seller": {"@id": "https://driplabel.bloomingclub.com.br/#organization"}}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in perg]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": "https://driplabel.bloomingclub.com.br/"},

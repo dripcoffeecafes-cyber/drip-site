@@ -80,7 +80,7 @@ for i in [x for x in C['itens'] if x.get('linha') == 'pronta' and x.get('publica
         {"@type": "Product", "@id": url + "#produto", "url": url, "sku": i.get('codigo', sl), "name": "Drip Coffee " + nome, "description": pg['resumo'],
          "category": "Café especial", "material": mat, "image": [SITE + 'assets/img/' + g for g, p, a in fotos],
          "brand": {"@type": "Brand", "name": "Drip Coffee Label"},
-         "offers": {"@type": "AggregateOffer", "priceCurrency": "BRL", "lowPrice": p_min, "highPrice": p_max, "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": url, "offerCount": len(fx_), "seller": {"@id": SITE + "#organization"}}},
+         "offers": {"@type": "Offer", "priceCurrency": "BRL", "price": "%.2f" % (q_min * fx_[0][1]), "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": q_min, "unitText": "sachês"}, "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": url, "seller": {"@id": SITE + "#organization"}}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in perg]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE},
