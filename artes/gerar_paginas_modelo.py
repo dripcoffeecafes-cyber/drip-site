@@ -38,11 +38,11 @@ def MIX(ml, reais):
 
 M = {
  'kraft':  dict(sl='kraft-classico', n='Kraft Clássico', v='33', f=[[50,5.9],[100,5.8],[150,5.7],[200,5.6],[250,5.5],[300,5.4],[400,5.15],[500,4.9]], med='10 × 12 cm · impressão em preto',
-   res='O drip clássico, em kraft natural, com a sua marca impressa em preto direto no sachê. O mais pedido para empresas e eventos.',
+   res='Sachê de café em kraft natural, com a sua marca impressa em preto. O mais pedido para empresas e eventos.',
    fotos=MIX(ML('kraft-classico', ['Kraft Clássico com a sua marca', 'Diferenciais da Drip', 'Impressão em preto direto no kraft', 'Também temos a linha Premium', 'O que vem no kit', 'Marcas que já servem o Kraft Clássico']), [('floema', 'Drip Kraft Clássico da Floema Arquitetura'), ('binotto', 'Drip Kraft Clássico da Binotto & Zanette'), ('necta', 'Drip Kraft Clássico da Necta Negócios')]),
    ficha=[('Tamanho','10 × 12 cm'),('Material','Kraft natural'),('Impressão','Preto, 1 cor'),('Café','10 g · 80+ pontos SCA'),('Origem','Sul de Minas, Região Vulcânica'),('Produção','5 dias úteis após a arte')]),
  'kraftp': dict(sl='kraft-premium', n='Kraft Premium', v='281', f=[[50,6.9],[100,6.8],[150,6.7],[200,6.6],[250,6.5],[300,6.4],[400,6.15],[500,5.9]], med='10 × 15 cm · preto ou colorido',
-   res='Formato maior, produzido só por nós, com 25% mais área para a sua arte que o drip tradicional. Em preto ou colorido, pelo mesmo preço.',
+   res='Sachê de café no formato maior, produzido só por nós, com 25% mais área para a sua arte. Em preto ou colorido, pelo mesmo preço.',
    fotos=MIX(ML('kraft-premium', ['Kraft Premium com a sua marca', 'Diferenciais da Drip', 'Impressão em preto ou colorida', 'Formato 10 x 15 cm exclusivo da Drip', 'O que vem no kit', 'Marcas que já servem o Kraft Premium']), [('dkj', 'Drip Kraft Premium da DKJ Psicologia'), ('matrikem', 'Drip Kraft Premium da MatriKem')]),
    ficha=[('Tamanho','10 × 15 cm'),('Material','Kraft premium'),('Impressão','Preto ou colorido'),('Café','10 g · 80+ pontos SCA'),('Origem','Sul de Minas, Região Vulcânica'),('Produção','5 dias úteis após a arte')]),
  'branco': dict(sl='branco-premium', n='Branco Premium', v='278', f=[[50,6.9],[100,6.8],[150,6.7],[200,6.6],[250,6.5],[300,6.4],[400,6.15],[500,5.9]], med='10 × 15 cm · preto ou colorido',
@@ -96,12 +96,12 @@ for k, d in M.items():
                      % (d2['sl'], CARD[k2], d2['n'], d2['n'], d2['med'], brl(d2['f'][-1][1])) for k2, d2 in M.items() if k2 != k)
     url = 'https://driplabel.bloomingclub.com.br/modelos/%s/' % d['sl']
     compare = '<section class="sec cinza">\n  <div class="wrap">\n    <div class="cab"><span class="olho">Outros modelos</span><h2>Compare com</h2></div>\n    <div class="outros">%s</div>\n  </div>\n</section>\n' % outros
-    abaixo, perg = secoes('Drip personalizado ' + d['n'], 'personalizado', PARA_QUEM[k], SACHE[k], d['ficha'], faq(k, d)[1],
+    abaixo, perg = secoes('Drip coffee personalizado ' + d['n'], 'personalizado', PARA_QUEM[k], SACHE[k], d['ficha'], faq(k, d)[1],
         extra='<h3 style="margin-top:22px">O que vem no pedido</h3><ul class="lst"><li>Os drips personalizados em %s, na quantidade escolhida (a partir de 50, de 10 em 10), enviados em caixa.</li><li>Arte criada por nós, sem custo, mesmo para quem não tem logo, com prova digital e 2 ajustes incluídos.</li></ul>' % KIT[k],
         depois=compare)
     desc = 'Drip coffee %s personalizado com a sua marca, café especial 80+ SCA. A partir de 50 sachês, de %s a %s por sachê. Arte sem custo.' % (d['n'], brl(d['f'][-1][1]), brl(d['f'][0][1]))
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Product", "@id": url + "#produto", "url": url, "sku": SKU[k], "name": "Drip " + d['n'] + " personalizado", "description": d['res'],
+        {"@type": "Product", "@id": url + "#produto", "url": url, "sku": SKU[k], "name": "Drip coffee personalizado " + d['n'], "description": d['res'],
          "category": "Café especial personalizado", "material": d['ficha'][1][1],
          "image": ["https://driplabel.bloomingclub.com.br/assets/img/" + f[0].split('?')[0] for f in fs],
          "brand": {"@type": "Brand", "name": "Drip Coffee Label"},
@@ -116,14 +116,14 @@ for k, d in M.items():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drip {d['n']} personalizado com a sua marca | Drip Coffee Label</title>
+<title>Drip coffee personalizado {d['n']} {d['med'].split(' · ')[0]} | Drip Coffee Label</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Drip Coffee Label">
 <meta property="og:url" content="{url}">
-<meta property="og:title" content="Drip {d['n']} personalizado | Drip Coffee Label">
+<meta property="og:title" content="Drip coffee personalizado {d['n']} | Drip Coffee Label">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://driplabel.bloomingclub.com.br/assets/img/og/{d['sl']}.jpg">
 <meta property="og:image:width" content="1200">
@@ -132,7 +132,7 @@ for k, d in M.items():
 <meta property="product:price:amount" content="{d['f'][-1][1]:.2f}">
 <meta property="product:price:currency" content="BRL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Drip {d['n']} personalizado | Drip Coffee Label">
+<meta name="twitter:title" content="Drip coffee personalizado {d['n']} | Drip Coffee Label">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="https://driplabel.bloomingclub.com.br/assets/img/og/{d['sl']}.jpg">
 <link rel="preload" as="image" href="../../assets/img/{f0[0]}" fetchpriority="high">
@@ -150,7 +150,7 @@ for k, d in M.items():
   <div class="pp" data-modelo="{k}">
     {galeria(fs)}{GAL}
     <div class="info">
-      <span class="olho">Drip personalizado</span>
+      <span class="olho">Drip coffee personalizado</span>
       <h1>{d['n']}</h1>
       <p class="med">{d['med']}</p>
       <p class="res">{d['res']}</p>

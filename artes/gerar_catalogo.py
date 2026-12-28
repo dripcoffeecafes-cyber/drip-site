@@ -143,7 +143,7 @@ desc = 'Todos os modelos de drip coffee da Drip Coffee Label: com a sua marca ou
 
 CSS = """<style>
 .migalha{font-size:13px;color:var(--apoio);padding:22px 0 4px}.migalha a:hover{color:var(--cafe)}
-.cat-cab{padding:4px 0 6px}.cat-cab h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:4px 0 0;text-transform:uppercase;letter-spacing:.02em}
+.cat-cab{padding:4px 0 6px}.cat-cab h1{font-size:clamp(26px,3.6vw,42px);line-height:1.05;margin:4px 0 0;text-transform:uppercase;letter-spacing:.02em}
 .ftop{position:sticky;top:64px;z-index:30;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--fundo)}
 .ftop .bf{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:500 12px/1 'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .ftop .bf svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -191,7 +191,7 @@ pg = f"""<!DOCTYPE html>
 {topo}
 <main class="wrap">
   <nav class="migalha" aria-label="Você está em"><a href="../">Início</a> › Modelos</nav>
-  <div class="cat-cab"><h1 class="js-tit">Modelos</h1></div>
+  <div class="cat-cab"><h1 class="js-tit">Drip coffee personalizado e artes prontas</h1></div>
   <div class="ftop"><button type="button" class="bf js-abre">{FIL}Filtrar<b class="js-nf"></b></button>
     <select class="js-ordem" aria-label="Ordenar"><option value="ordem">Mais vendidos</option><option value="preco">Menores preços</option><option value="preco-">Maiores preços</option><option value="az">De A a Z</option><option value="novo">Novidades</option></select></div>
   <div class="cont"><span class="js-cont">Exibindo {len(IT)} produtos</span><span class="js-tags"></span></div>
@@ -222,7 +222,7 @@ pg = f"""<!DOCTYPE html>
     vz.hidden=n>0;
     document.querySelector('.js-cont').textContent='Exibindo '+n+(n===1?' produto':' produtos');
     document.querySelector('.js-n').textContent=n;
-    document.querySelector('.js-tit').textContent=F.tema?TEMA[F.tema]||'Modelos':'Modelos';
+    document.querySelector('.js-tit').textContent=F.tema&&TEMA[F.tema]||'Drip coffee personalizado e artes prontas';
     var t='',nf=0;if(F.tema){{t+='<button type="button" class="tag" data-f="tema">'+TEMA[F.tema]+'</button>';nf++}}
     if(F.sache){{t+='<button type="button" class="tag" data-f="sache">'+SACHE[F.sache]+'</button>';nf++}}
     document.querySelector('.js-tags').innerHTML=t;var b=document.querySelector('.js-nf');b.textContent=nf;b.className='js-nf'+(nf?' on':'');
