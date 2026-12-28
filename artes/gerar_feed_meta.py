@@ -6,12 +6,17 @@
 #    artes prontas e kit: artes_prontas.faixas, no sachê da primeira arte da página;
 #  - id: o mesmo content_ids que o Pixel manda na página do produto (não trocar);
 #  - foto: JPG em assets/img/meta/ (a Meta pede JPG ou PNG; o site usa WebP), do sachê que tem aquele preço.
+# Também grava google-produtos.xml, para o Google Merchant Center: só a Drip, sem os kits (Adriano, 28/12/2026) e sem
+# o que está em FORA_GOOGLE. O clube não entra: o Google só aceita assinatura de produto físico nos Estados Unidos.
 import json, os, re
 from xml.sax.saxutils import escape
 from PIL import Image
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://driplabel.bloomingclub.com.br/'
 UTM = '?utm_source=meta&utm_medium=catalogo'
+UTM_GOOGLE = '?utm_source=google&utm_medium=shopping'
+# pitagoras: a arte traz palavrão (mesmo com @), que o Google restringe no Shopping (answer/6149990)
+FORA_GOOGLE = {'pitagoras'}
 # Capa da página é de outro sachê, de outro preço: aqui vai a foto do sachê do preço mostrado
 FOTO = {'cafe-e-cafe': '03', 'casamento': '05', 'formatura': '02'}
 
@@ -46,7 +51,7 @@ def produtos():
         if tema and any(AP['faixas'][s][0][1] != un for m in tema['modelos'] for s in (m.get('saches') or [m['sache']])):
             texto += ' Nos sachês premium, 10 × 15 cm, o valor muda.'
         yield dict(id=re.search(r'data-produto="([^"]+)"', pagina).group(1), slug=slug, titulo='%s, %d sachês' % (nome, minimo),
-                   texto=texto, preco=round(minimo * un, 2), url=SITE + i['url'] + UTM,
+                   texto=texto, preco=round(minimo * un, 2), url=SITE + i['url'], kit=bool(i.get('kit')),
                    linha='Com a sua marca' if i['linha'] == 'sua-marca' else 'Artes prontas')
 
 def foto(slug):
@@ -57,17 +62,27 @@ def foto(slug):
     im.save(os.path.join(RAIZ, destino), quality=88)
     return SITE + destino.replace(os.sep, '/')
 
-def main():
-    itens = []
-    for p in produtos():
-        campos = [('id', p['id']), ('title', p['titulo']), ('description', p['texto']), ('availability', 'in stock'), ('condition', 'new'),
-                  ('price', '%.2f BRL' % p['preco']), ('link', p['url']), ('image_link', foto(p['slug'])), ('brand', 'Drip Coffee Label'),
-                  ('google_product_category', 'Food, Beverages & Tobacco > Beverages > Coffee'), ('product_type', p['linha']), ('custom_label_0', 'Drip')]
-        itens.append('<item>\n' + '\n'.join('<g:%s>%s</g:%s>' % (k, escape(v), k) for k, v in campos) + '\n</item>')
+def gravar(arquivo, itens):
+    corpo = '\n'.join('<item>\n' + '\n'.join('<g:%s>%s</g:%s>' % (k, escape(v), k) for k, v in campos) + '\n</item>' for campos in itens)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n<channel>\n'
-           '<title>Drip Coffee Label</title>\n<link>%s</link>\n<description>Drip coffee personalizado e artes prontas</description>\n%s\n</channel>\n</rss>\n') % (SITE, '\n'.join(itens))
-    open(os.path.join(RAIZ, 'meta-produtos.xml'), 'w', encoding='utf-8').write(xml)
-    print('catálogo da Meta: %d produtos' % len(itens))
+           '<title>Drip Coffee Label</title>\n<link>%s</link>\n<description>Drip coffee personalizado e artes prontas</description>\n%s\n</channel>\n</rss>\n') % (SITE, corpo)
+    open(os.path.join(RAIZ, arquivo), 'w', encoding='utf-8').write(xml)
+
+def main():
+    meta, google = [], []
+    for p in produtos():
+        img = foto(p['slug'])
+        def campos(utm, estoque):
+            return [('id', p['id']), ('title', p['titulo']), ('description', p['texto']), ('availability', estoque), ('condition', 'new'),
+                    ('price', '%.2f BRL' % p['preco']), ('link', p['url'] + utm), ('image_link', img), ('brand', 'Drip Coffee Label'),
+                    ('google_product_category', 'Food, Beverages & Tobacco > Beverages > Coffee'), ('product_type', p['linha']), ('custom_label_0', 'Drip')]
+        meta.append(campos(UTM, 'in stock'))
+        if not p['kit'] and p['slug'] not in FORA_GOOGLE:
+            # sem código de barras: o produto é feito por nós
+            google.append(campos(UTM_GOOGLE, 'in_stock') + [('identifier_exists', 'no')])
+    gravar('meta-produtos.xml', meta)
+    gravar('google-produtos.xml', google)
+    print('catálogo da Meta: %d produtos; Google: %d' % (len(meta), len(google)))
 
 if __name__ == '__main__':
     main()

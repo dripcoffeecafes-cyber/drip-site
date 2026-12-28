@@ -22,6 +22,11 @@ Página estática (HTML, CSS e JS puros), pronta para GitHub Pages com domínio 
 - Mudou preço, nome, foto ou produto no site: rodar os geradores de sempre e publicar junto o XML e `assets/img/meta/`. `publicado: false` tira o produto do catálogo.
 - O preço é o total do pedido mínimo, igual ao que a página mostra ao abrir. O `id` é o `content_ids` que o Pixel manda; não trocar.
 
+## Google Shopping (Merchant Center)
+- `google-produtos.xml` sai do mesmo `artes/gerar_feed_meta.py`, com o mesmo preço, foto e `id`. Só produtos da Drip: kits ficam fora por decisão do Adriano (28/12/2026) e o Pitágoras porque o Google restringe palavrão no Shopping (`FORA_GOOGLE`).
+- O clube não entra em arquivo nenhum do Google Shopping: assinatura de produto físico só é aceita nos Estados Unidos (support.google.com/merchants/answer/7437904).
+- O preço nos dados estruturados das páginas de produto (`Offer`) é o total do pedido mínimo, igual ao arquivo. O Google compara os dois; se divergirem, reprova o produto.
+
 ## Imagens
 - `fotos/`: originais enviados pelo Adriano em 17/10/2026.
 - `assets/img/`: versões otimizadas em WebP usadas na página. Sachês do topo e dos produtos (hero-drips, p-*-cut) saem dos mockups oficiais do acervo (drip-acervo, ilustracoes/claude-mockup_sua-marca-kraft_v3, branco_v3 e kraft-premium_v5). Clientes (cli-*) saem dos recortes reais do acervo (fotos/2026-11_*_fundo-transparente.png; Termolar e GL Fibra com a cor do kraft corrigida só aqui). Todos os clientes autorizaram o uso.
