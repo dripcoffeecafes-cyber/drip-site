@@ -15,7 +15,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://driplabel.bloomingclub.com.br/'
 UTM = '?utm_source=meta&utm_medium=catalogo'
 UTM_GOOGLE = '?utm_source=google&utm_medium=shopping'
-# pitagoras: a arte traz palavrão (mesmo com @), que as regras do Google Shopping não aceitam
+# pitagoras: a arte traz palavrão (mesmo com @), que o Google restringe no Shopping (answer/6149990)
 FORA_GOOGLE = {'pitagoras'}
 # Capa da página é de outro sachê, de outro preço: aqui vai a foto do sachê do preço mostrado
 FOTO = {'cafe-e-cafe': '03', 'casamento': '05', 'formatura': '02'}

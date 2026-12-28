@@ -23,7 +23,7 @@ Página estática (HTML, CSS e JS puros), pronta para GitHub Pages com domínio 
 - O preço é o total do pedido mínimo, igual ao que a página mostra ao abrir. O `id` é o `content_ids` que o Pixel manda; não trocar.
 
 ## Google Shopping (Merchant Center)
-- `google-produtos.xml` sai do mesmo `artes/gerar_feed_meta.py`, com o mesmo preço, foto e `id`. Só produtos da Drip: kits ficam fora por decisão do Adriano (28/12/2026) e o Pitágoras pela regra do Google sobre palavrão (`FORA_GOOGLE`).
+- `google-produtos.xml` sai do mesmo `artes/gerar_feed_meta.py`, com o mesmo preço, foto e `id`. Só produtos da Drip: kits ficam fora por decisão do Adriano (28/12/2026) e o Pitágoras porque o Google restringe palavrão no Shopping (`FORA_GOOGLE`).
 - O clube não entra em arquivo nenhum do Google Shopping: assinatura de produto físico só é aceita nos Estados Unidos (support.google.com/merchants/answer/7437904).
 - O preço nos dados estruturados das páginas de produto (`Offer`) é o total do pedido mínimo, igual ao arquivo. O Google compara os dois; se divergirem, reprova o produto.
 
