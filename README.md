@@ -34,6 +34,9 @@ Página estática (HTML, CSS e JS puros), pronta para GitHub Pages com domínio 
 - `assets/video/momentos-marcas.mp4`: montagem de bastidores (impressão e selagem de várias marcas) feita dos vídeos do acervo.
 - Cenas de IA com "sua marca aqui" sinalizadas no rodapé como ilustrativas.
 
+## Medição (Google Analytics)
+- G-BEN4NNW1F8, o mesmo do www e do blog, em todas as páginas. Fica dentro do bloco `<!-- Meta Pixel -->` do index.html porque os geradores copiam esse bloco inteiro.
+
 ## Medição (Meta)
 - Dois pixels durante a troca: Pixel_DripCoffee (1636404041306148, portfólio Drip Coffee Label) e Pixel_Nuvem (29552796950978987, Grupo Blooming), o pixel único do grupo, o mesmo da loja Nuvemshop.
 - O clique para a loja vai como InitiateCheckout só no Pixel_DripCoffee; no Pixel_Nuvem vira o evento próprio IrParaLoja, porque o checkout da Nuvemshop já envia o InitiateCheckout.

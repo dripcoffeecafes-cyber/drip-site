@@ -26,7 +26,7 @@ def rel(x):
 topo = rel(entre('<div class="aviso">', '</div>') + '\n' + entre('<header>', '</header>'))
 rodape = rel(entre('<footer>', '</footer>'))
 zap = rel(entre('<a class="zap-fixo', '</a>'))
-ATUAL = '27/12/2026'
+ATUAL = '29/12/2026'
 WA = '<a class="js-zap" data-origem="%s" href="#" target="_blank" rel="noopener">WhatsApp (54) 99708-1666</a>'
 
 P = {
@@ -75,7 +75,7 @@ P = {
    olho='Políticas', h1='Política de privacidade',
    corpo='''<p>Esta política explica como a Drip Coffee Label, marca da Blooming Club Cafés Especiais Ltda (CNPJ 62.660.408/0001-47, Rua Hermínio Dal Mas, 241, Sala 01, Erechim/RS), trata os dados de quem visita este site e fala com a gente. A compra é finalizada na loja Blooming Club, que segue a <a href="https://www.bloomingclub.com.br/politica-de-privacidade" target="_blank" rel="noopener">política de privacidade da Blooming Club</a>.</p>
 <h2>O que coletamos</h2>
-<ul class="lst"><li>No site: páginas visitadas, origem do acesso, tipo de aparelho e ações como tocar em Comprar ou no WhatsApp, registrados por cookies e pelo Pixel da Meta (Facebook e Instagram).</li><li>No atendimento: nome, telefone, e-mail e o que você nos enviar, como logo, frases e dados para a arte. No WhatsApp e no Instagram, as primeiras respostas podem vir de um assistente de inteligência artificial, que passa a conversa para a nossa equipe quando você pede ou quando o caso exige. As conversas ficam guardadas por até 12 meses, para a equipe dar continuidade ao atendimento, e depois são apagadas automaticamente.</li><li>Na compra, pela loja Blooming Club: nome, CPF ou CNPJ, endereço, contato e dados do pedido. Os dados do cartão ficam com o parceiro de pagamento.</li></ul>
+<ul class="lst"><li>No site: páginas visitadas, origem do acesso, tipo de aparelho e ações como tocar em Comprar ou no WhatsApp, registrados por cookies e pelo Pixel da Meta (Facebook e Instagram) e pelo Google Analytics.</li><li>No atendimento: nome, telefone, e-mail e o que você nos enviar, como logo, frases e dados para a arte. No WhatsApp e no Instagram, as primeiras respostas podem vir de um assistente de inteligência artificial, que passa a conversa para a nossa equipe quando você pede ou quando o caso exige. As conversas ficam guardadas por até 12 meses, para a equipe dar continuidade ao atendimento, e depois são apagadas automaticamente.</li><li>Na compra, pela loja Blooming Club: nome, CPF ou CNPJ, endereço, contato e dados do pedido. Os dados do cartão ficam com o parceiro de pagamento.</li></ul>
 <h2>Para que usamos</h2>
 <ul class="lst"><li>Produzir o seu pedido, criar a arte com a logo e os dados que você enviar e entregar.</li><li>Responder mensagens e enviar avisos do pedido, por e-mail ou WhatsApp.</li><li>Enviar promoções e novidades só com a sua autorização, que você pode retirar a qualquer momento.</li><li>Entender o uso do site, melhorar a experiência e medir e direcionar anúncios.</li></ul>
 <p>Não vendemos dados pessoais.</p>
