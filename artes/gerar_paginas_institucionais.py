@@ -4,7 +4,7 @@ import json, os, re
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
 B = 'https://driplabel.bloomingclub.com.br/'
-SL = 'modelos|empresas|casamentos|eventos|fim-de-ano|consultorios-e-escritorios|sobre|contato|trocas-e-devolucoes|privacidade|condicoes-de-compra'
+SL = 'modelos|empresas|casamentos|formaturas|maternidade|aniversarios|eventos|fim-de-ano|consultorios-e-escritorios|sobre|contato|trocas-e-devolucoes|privacidade|condicoes-de-compra'
 
 
 def entre(a, b):

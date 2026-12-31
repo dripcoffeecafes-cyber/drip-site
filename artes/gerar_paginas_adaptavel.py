@@ -278,6 +278,8 @@ c.addEventListener('click',function(e){
 c.addEventListener('click',function(e){var t=e.target.closest('.mi button');if(!t)return;im.src=t.dataset.src;im.alt=t.dataset.alt;im.className=t.dataset.cena==='1'?'cena':'';
   c.querySelectorAll('.mi button').forEach(function(x){x.setAttribute('aria-current',String(x===t))});if(t===b0)desenha();else encaixa()});
 troca();
+/* chegou pela página de ocasião com a arte já escolhida: /modelos/<tema>/#arte=<slug> */
+(function(){var h=/^#arte=([a-z0-9-]+)$/.exec(location.hash),b=h&&c.querySelector('.mods button[data-m="'+h[1]+'"]');if(b)b.click()})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(desenha);
 var PX_DRIP='1636404041306148',PX_NUVEM='29552796950978987';
 function ev(nome,dados){try{if(!window.fbq)return;dados=dados||{};if(nome==='InitiateCheckout'){fbq('trackSingle',PX_DRIP,nome,dados);fbq('trackSingleCustom',PX_NUVEM,'IrParaLoja',dados)}else{fbq('track',nome,dados)}}catch(e){}}
