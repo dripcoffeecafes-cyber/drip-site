@@ -57,6 +57,8 @@ def importa(pasta, tema):
     out = R / f'assets/img/adaptaveis/{tema}'
     out.mkdir(parents=True, exist_ok=True)
     for m in t['modelos']:
+        if not m.get('vivo'):  # veio do PDF (artes/importar_pdf.py)
+            continue
         src = Path(pasta) / (m['arquivo'] + '.svg')
         raiz = etree.parse(str(src)).getroot()
         W, H = map(float, raiz.get('viewBox').split()[2:])

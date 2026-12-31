@@ -8,7 +8,7 @@ Entrada: o SVG final de produção (drip-acervo, identidade/scripts/<data>/<tema
 Os papéis de cada texto vêm de catalogo/adaptaveis.json (modelos[].textos), na ordem dos
 <text> do arquivo: n1, n2, i1, i2, data, e_n2 (\"e \" + segundo nome), fixo, ou par:[a,b,c]
 (nome & nome montado em três textos; vira uma linha centralizada com tspans).
-Uso: python3 artes/importar_adaptavel.py <pasta final do acervo> <tema>
+Uso: python3 artes/importar_adaptavel.py <pasta final do acervo> <tema> [modelo ...]
 """
 import base64, io, json, re, sys
 from pathlib import Path
@@ -45,12 +45,14 @@ def attr(el, a):
     return m.group(1) if m else None
 
 
-def importa(pasta, tema):
+def importa(pasta, tema, so=()):
     cfg = json.loads((R / 'catalogo/adaptaveis.json').read_text())
     t = next(x for x in cfg['temas'] if x['slug'] == tema)
     out = R / f'assets/img/adaptaveis/{tema}'
     out.mkdir(parents=True, exist_ok=True)
     for m in t['modelos']:
+        if so and m['slug'] not in so:
+            continue
         s = (Path(pasta) / (m['arquivo'] + '.svg')).read_text()
         W, H = map(float, re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', s).groups())
         ilu = re.search(r'<g id="Ilustracao"(.*?)</g><g id="Texto_personalizavel">', s, re.S).group(0)
@@ -93,4 +95,4 @@ def importa(pasta, tema):
 
 
 if __name__ == '__main__':
-    importa(sys.argv[1], sys.argv[2])
+    importa(sys.argv[1], sys.argv[2], sys.argv[3:])

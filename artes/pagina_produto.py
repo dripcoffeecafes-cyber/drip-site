@@ -19,7 +19,7 @@ PASSOS = {
         ('Aprove a prova', 'Prova digital da arte, com 2 ajustes incluídos.'),
         ('Receba', 'Produção em 5 dias úteis depois da aprovação, mais a entrega.')]),
     'pronta': ('Do site à sua xícara', [
-        ('Escolha a arte', 'Igual às fotos. Você não envia nenhum arquivo.'),
+        ('Escolha a arte', 'Igual às imagens. Você não envia nenhum arquivo.'),
         ('Escolha a quantidade', 'A partir de 20 sachês, de 10 em 10.'),
         ('Pague na loja', 'Pix, boleto ou cartão, com o frete calculado pelo CEP.'),
         ('Receba', 'Produção em 2 dias úteis depois do pagamento, mais a entrega.')]),
@@ -35,7 +35,7 @@ PASSOS = {
         ('Receba', 'No prazo da transportadora, mostrado no carrinho.')]),
     'adaptavel': ('Do site à sua xícara', [
         ('Escolha a arte', 'E o sachê, quando a arte tem mais de um.'),
-        ('Escreva os textos', 'Nomes e data. A prévia já é a arte final.'),
+        ('Escreva os textos', 'Nome, data e o que a arte pedir. A prévia já é a arte final.'),
         ('Pague na loja', 'Pix, boleto ou cartão, com o frete calculado pelo CEP.'),
         ('Receba', 'Produção em 2 dias úteis depois do pagamento, mais a entrega.')]),
 }

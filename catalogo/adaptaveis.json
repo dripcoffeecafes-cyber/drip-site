@@ -1,5 +1,5 @@
 {
-  "_como_usar": "Linha arte pronta adaptável: o cliente escolhe o modelo do tema, digita nomes e data e vê a arte mudar na tela. As artes vêm prontas do projeto da Drip (SVG final de produção no drip-acervo); artes/importar_adaptavel.py <pasta final> <tema> gera em assets/img/adaptaveis/<tema>/ a ilustração (.webp) e o modelo da prévia (.svg, textos com data-t). modelos[].textos = papel de cada <text> do SVG final, na ordem: n1, n2, i1, i2, data, e_n2, fixo, {t, w} para limitar a largura (mm) ou {par: largura, x: centro} para nome & nome. A página sai de artes/gerar_paginas_adaptavel.py. produtos = ID do link do produto adaptável de cada sachê na Betalabs (vazio = Comprar vai ao WhatsApp). faixas = tabela do Adriano por sachê (vazio = preço só no carrinho). teste = true marca o pedido como TESTE no campo arte e tira a página do Google (usar só no ramo). Desde 05/12 também tema de arte pronta sem campos (tipo \"pronta\", ex.: Café&Café): preço da tabela das artes prontas (modelos.json artes_prontas), produtos de verdade, prévia = foto recortada do sachê impresso. modelos[].saches = sachês em que a arte existe (botão de sachê na página); opcoes = número da opção por sachê, igual ao Mercado Livre e à Shopee. Miniaturas: mini/<modelo>_<sachê>.webp (foto real recortada). Artes de vetor com texto vivo (vivo: true, Formatura): artes/importar_vivo.py. Galeria: artes/imagens_produto.py (página única, desde 06/12). curto = nome do tema no campo \"arte\" do pedido (o pedido leva só tema curto, número da opção, nome da arte e os textos do cliente; sachê curto em artes/pagina_produto.py SACHE_CURTO). Campos: até 3 por arte (nomes, data, frase), cada um com max de letras que cabe na arte; com o primeiro modelo que pedir campos diferentes dos do tema, passar campos para dentro de modelos[] (a página troca os campos ao trocar o modelo).",
+  "_como_usar": "Linha arte pronta adaptável: o cliente escolhe o modelo do tema, digita nomes e data e vê a arte mudar na tela. As artes vêm prontas do projeto da Drip (SVG final de produção no drip-acervo); artes/importar_adaptavel.py <pasta final> <tema> gera em assets/img/adaptaveis/<tema>/ a ilustração (.webp) e o modelo da prévia (.svg, textos com data-t). modelos[].textos = papel de cada <text> do SVG final, na ordem: n1, n2, i1, i2, data, e_n2, fixo, {t, w} para limitar a largura (mm) ou {par: largura, x: centro} para nome & nome. A página sai de artes/gerar_paginas_adaptavel.py. produtos = ID do link do produto adaptável de cada sachê na Betalabs (vazio = Comprar vai ao WhatsApp). faixas = tabela do Adriano por sachê (vazio = preço só no carrinho). teste = true marca o pedido como TESTE no campo arte e tira a página do Google (usar só no ramo). Desde 05/12 também tema de arte pronta sem campos (tipo \"pronta\", ex.: Café&Café): preço da tabela das artes prontas (modelos.json artes_prontas), produtos de verdade, prévia = foto recortada do sachê impresso. modelos[].saches = sachês em que a arte existe (botão de sachê na página); opcoes = número da opção por sachê, igual ao Mercado Livre e à Shopee. Miniaturas: mini/<modelo>_<sachê>.webp (foto real recortada). Artes de vetor com texto vivo (vivo: true, Formatura): artes/importar_vivo.py. Galeria: artes/imagens_produto.py (página única, desde 06/12). curto = nome do tema no campo \"arte\" do pedido (o pedido leva só tema curto, número da opção, nome da arte e os textos do cliente; sachê curto em artes/pagina_produto.py SACHE_CURTO). Campos: até 3 por arte (nomes, data, frase), cada um com max de letras que cabe na arte; modelo que pede campos diferentes dos do tema traz os seus em modelos[].campos (a página troca os campos ao trocar o modelo). Tipos: texto (padrão), data, idade (min, max, passo); opcional = pode ficar vazio; duas = exige nome e sobrenome. Artes que chegam em PDF final com texto vivo: artes/importar_pdf.py e modelos[].vivos. exemplos = textos de exemplo da arte; g = 1 abre a arte no masculino; frase = frase padrão, trocada pelo campo frase quando o cliente escreve.",
   "min": 20,
   "passo": 10,
   "prazo_dias": 2,
@@ -153,6 +153,27 @@
             "branco-premium": 5,
             "kraft-premium": 9
           }
+        },
+        {
+          "slug": "bem-casado",
+          "nome": "Bem-casado",
+          "sache": "kraft-classico",
+          "arquivo": "Kraft Clássico - Casamento Bem-casado",
+          "so_mockup": true,
+          "textos": [
+            "fixo",
+            {
+              "par": 84,
+              "x": 50
+            },
+            "data"
+          ],
+          "saches": [
+            "kraft-classico"
+          ],
+          "opcoes": {
+            "kraft-classico": 10
+          }
         }
       ],
       "faixas": {
@@ -281,7 +302,7 @@
       "titulo_seo": "Lembrancinha de formatura drip coffee com o nome do formando | Drip Coffee Label",
       "descricao_seo": "Arte do seu curso com o nome e a data da formatura, vista pronta na tela. Drip coffee de café especial 80+ SCA, a partir de 20 sachês, enviado em 2 dias úteis.",
       "olho": "Arte pronta com o seu nome",
-      "resumo": "Uma arte para cada curso, com o seu nome e a data da colação. Você vê o sachê pronto antes de comprar. Café especial de origem única para agradecer a quem esteve com você até aqui.",
+      "resumo": "Uma arte para cada curso, e uma que serve a qualquer curso, com o seu nome e a data da colação. Você vê o sachê pronto antes de comprar. Café especial de origem única para agradecer a quem esteve com você até aqui.",
       "campos": [
         {
           "id": "nome",
@@ -441,6 +462,66 @@
           "opcoes": {
             "kraft-premium": 9
           }
+        },
+        {
+          "slug": "microlote-do-formando",
+          "nome": "Microlote do Formando",
+          "sache": "kraft-classico",
+          "arquivo": "Kraft Clássico - Formatura Microlote do Formando",
+          "opcoes": {
+            "kraft-classico": 10
+          },
+          "exemplos": {
+            "nome": "Helena Duarte",
+            "curso": "Arquitetura"
+          },
+          "campos": [
+            {
+              "id": "nome",
+              "rotulo": "Nome e sobrenome",
+              "max": 24,
+              "exemplo": "Ana Ribeiro",
+              "duas": true
+            },
+            {
+              "id": "curso",
+              "rotulo": "Curso",
+              "max": 26,
+              "exemplo": "Arquitetura"
+            },
+            {
+              "id": "data",
+              "rotulo": "Data da formatura",
+              "tipo": "data",
+              "exemplo": "2026-12-12"
+            }
+          ],
+          "vivos": {
+            "Helena": {
+              "tpl": "{N1}",
+              "w": 53,
+              "mat": "matrix(1.045,-0.060,0.018,0.865,4.75,68.55)",
+              "anc": "start",
+              "tam": 19.4
+            },
+            "Duarte": {
+              "tpl": "{N2}",
+              "w": 52,
+              "mat": "matrix(1.045,-0.060,0.018,0.865,4.75,68.55)",
+              "anc": "start",
+              "tam": 19.4,
+              "x": 2.6,
+              "y": 16.4
+            },
+            "Arquitetura·2026": {
+              "tpl": "{C} · {A}",
+              "w": 36,
+              "mat": "translate(5.65 87.09) rotate(-1.1)",
+              "x": 12.89,
+              "anc": "start"
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@1,700&family=Noto+Sans:wdth,wght@75,700&display=swap"
         }
       ],
       "faixas": {
@@ -567,10 +648,10 @@
       "slug": "cafe-e-cafe",
       "nome": "Drip Café&Café",
       "tipo": "pronta",
-      "titulo_seo": "Drip coffee Café&Café: 12 artes prontas de café especial | Drip Coffee Label",
-      "descricao_seo": "Doze artes prontas sobre café, em kraft ou branco, com café especial 80+ SCA de origem única. A partir de 20 sachês, enviado em 2 dias úteis.",
+      "titulo_seo": "Drip coffee Café&Café: 16 artes prontas de café especial | Drip Coffee Label",
+      "descricao_seo": "Dezesseis artes prontas sobre café, em kraft ou branco, com café especial 80+ SCA de origem única. A partir de 20 sachês, enviado em 2 dias úteis.",
       "olho": "Arte pronta",
-      "resumo": "Doze artes sobre a paixão por café, do mineirês à tabela periódica. Escolha a sua e receba o sachê exatamente como na foto, com café especial de origem única.",
+      "resumo": "Dezesseis artes sobre a paixão por café, do mineirês à tabela periódica. Escolha a sua e receba o sachê exatamente como na imagem, com café especial de origem única.",
       "campos": [],
       "modelos": [
         {
@@ -704,6 +785,50 @@
           "opcoes": {
             "kraft-premium": 12
           }
+        },
+        {
+          "slug": "coado-nao-mexido",
+          "nome": "Coado, não mexido",
+          "sache": "kraft-classico",
+          "img": "coado-nao-mexido.webp",
+          "opcoes": {
+            "kraft-classico": 13
+          },
+          "w": 560,
+          "h": 697
+        },
+        {
+          "slug": "placa-do-cafe",
+          "nome": "Placa do café",
+          "sache": "kraft-classico",
+          "img": "placa-do-cafe.webp",
+          "opcoes": {
+            "kraft-classico": 14
+          },
+          "w": 560,
+          "h": 697
+        },
+        {
+          "slug": "ingresso-cafezim",
+          "nome": "Ingresso Cafezim",
+          "sache": "kraft-classico",
+          "img": "ingresso-cafezim.webp",
+          "opcoes": {
+            "kraft-classico": 15
+          },
+          "w": 560,
+          "h": 697
+        },
+        {
+          "slug": "carregando",
+          "nome": "Carregando",
+          "sache": "kraft-classico",
+          "img": "carregando.webp",
+          "opcoes": {
+            "kraft-classico": 16
+          },
+          "w": 560,
+          "h": 697
         }
       ],
       "codigo": "DCL-PD-CAF",
@@ -769,6 +894,1073 @@
         "Visitas, para o cafezinho com prosa"
       ],
       "curto": "Café&Café"
+    },
+    {
+      "slug": "aniversario-infantil",
+      "nome": "Drip de aniversário infantil",
+      "titulo_seo": "Lembrancinha de aniversário infantil drip coffee com nome | Drip Coffee Label",
+      "descricao_seo": "Treze temas com nome, idade e data da festa, vistos prontos na tela. Drip coffee de café especial 80+ SCA, a partir de 20 sachês, enviado em 2 dias úteis.",
+      "olho": "Arte pronta com o seu nome",
+      "resumo": "A lembrancinha para os adultos da festa. Escolha o tema, escreva o nome, a idade e a data e veja o drip pronto antes de comprar. Café especial de origem única.",
+      "campos": [
+        {
+          "id": "nome",
+          "rotulo": "Nome da criança",
+          "max": 16,
+          "exemplo": "Maria"
+        },
+        {
+          "id": "idade",
+          "rotulo": "Idade",
+          "tipo": "idade",
+          "min": 1,
+          "max": 15,
+          "exemplo": "5"
+        },
+        {
+          "id": "data",
+          "rotulo": "Data da festa",
+          "tipo": "data",
+          "exemplo": "2027-06-12"
+        },
+        {
+          "id": "frase",
+          "rotulo": "Frase de agradecimento (opcional)",
+          "max": 40,
+          "exemplo": "",
+          "opcional": true
+        }
+      ],
+      "modelos": [
+        {
+          "slug": "jardim-encantado",
+          "nome": "Jardim Encantado",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Infantil Jardim Encantado",
+          "opcoes": {
+            "branco-premium": 1
+          },
+          "exemplos": {
+            "nome": "Isis",
+            "idade": "6"
+          },
+          "frase": "{G:Obrigada|Obrigado} pela festa no jardim!",
+          "vivos": {
+            "Isis": {
+              "tpl": "{N}",
+              "w": 46,
+              "x": 50
+            },
+            "6anos": {
+              "tpl": "{I} {I:ano|anos}",
+              "w": 48,
+              "x": 50
+            },
+            "Obrigadapelafesta": {
+              "tpl": "{F1}",
+              "w": 25,
+              "x": 43.5
+            },
+            "nojardim!·12.09.2027": {
+              "tpl": "{F2}  ·  {D}",
+              "w": 25,
+              "x": 43.5
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,400;1,700&display=swap"
+        },
+        {
+          "slug": "abraco-de-recife",
+          "nome": "Abraço de Recife",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Infantil Abraço de Recife",
+          "opcoes": {
+            "branco-premium": 2
+          },
+          "exemplos": {
+            "nome": "Lara",
+            "idade": "4"
+          },
+          "frase": "{G:Obrigada|Obrigado} por mergulhar na minha festa!",
+          "vivos": {
+            "15.03.2027": {
+              "tpl": "{D}",
+              "ls": 0.5,
+              "arco": "M 22 46 A 36 36 0 0 1 78 46"
+            },
+            "Lara": {
+              "tpl": "{N}",
+              "w": 52,
+              "x": 51
+            },
+            "4aninhos": {
+              "tpl": "{I} {I:aninho|aninhos}",
+              "w": 44,
+              "x": 55
+            },
+            "Obrigadapormergulhar": {
+              "tpl": "{F1}",
+              "w": 50,
+              "x": 50
+            },
+            "naminhafesta!": {
+              "tpl": "{F2}",
+              "w": 44,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@700;800&display=swap"
+        },
+        {
+          "slug": "rastro-de-mergulho",
+          "nome": "Rastro de Mergulho",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Infantil Rastro de Mergulho",
+          "opcoes": {
+            "branco-premium": 3
+          },
+          "exemplos": {
+            "nome": "Nina",
+            "idade": "3"
+          },
+          "frase": "{G:Obrigada|Obrigado} por mergulhar na minha festa!",
+          "vivos": {
+            "Nina": {
+              "tpl": "{N}",
+              "w": 56,
+              "x": 36
+            },
+            "3aninhos": {
+              "tpl": "{I} {I:aninho|aninhos}",
+              "w": 52,
+              "x": 36
+            },
+            "Obrigadapormergulhar": {
+              "tpl": "{F1}",
+              "w": 54,
+              "x": 36
+            },
+            "naminhafesta!": {
+              "tpl": "{F2}",
+              "w": 54,
+              "x": 36
+            },
+            "22.05.2027": {
+              "tpl": "{D}",
+              "ls": 1.2,
+              "x": 36
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Pacifico&display=swap"
+        },
+        {
+          "slug": "medalhao-de-mare",
+          "nome": "Medalhão de Maré",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Infantil Medalhão de Maré",
+          "opcoes": {
+            "branco-premium": 4
+          },
+          "exemplos": {
+            "nome": "Alice",
+            "idade": "2"
+          },
+          "frase": "{G:Obrigada|Obrigado} por mergulhar na minha festa!",
+          "vivos": {
+            "Alice": {
+              "tpl": "{N}",
+              "w": 54,
+              "x": 50
+            },
+            "2aninhos": {
+              "tpl": "{I} {I:aninho|aninhos}",
+              "w": 50,
+              "x": 50
+            },
+            "Obrigadapormergulhar": {
+              "tpl": "{F1}",
+              "w": 56,
+              "x": 50
+            },
+            "naminhafesta!": {
+              "tpl": "{F2}",
+              "w": 50,
+              "x": 50
+            },
+            "09.08.2027": {
+              "tpl": "{D}",
+              "ls": 1.2,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Leckerli+One&family=Nunito:wght@700;800;900&display=swap"
+        },
+        {
+          "slug": "fashion",
+          "nome": "Fashion",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Infantil Fashion",
+          "opcoes": {
+            "branco-premium": 5
+          },
+          "exemplos": {
+            "nome": "Maria Clara",
+            "idade": "8"
+          },
+          "frase": "{G:Obrigada|Obrigado} por brilhar comigo!",
+          "vivos": {
+            "MariaClara": {
+              "tpl": "{N}",
+              "w": 84,
+              "x": 50
+            },
+            "8anos": {
+              "tpl": "{I} {I:ano|anos}",
+              "x": 50
+            },
+            "Obrigadaporbrilharcomigo!·27.11.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 86,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@1,400&display=swap"
+        },
+        {
+          "slug": "pixel",
+          "nome": "Pixel",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Infantil Pixel",
+          "opcoes": {
+            "branco-premium": 6
+          },
+          "exemplos": {
+            "nome": "Enzo",
+            "idade": "7"
+          },
+          "g": 1,
+          "frase": "{G:Obrigada|Obrigado} por jogar comigo!",
+          "vivos": {
+            "NÍVEL7": {
+              "tpl": "NÍVEL {I}",
+              "w": 80,
+              "ls": 0.6,
+              "x": 50
+            },
+            "ENZO": {
+              "tpl": "{NU}",
+              "w": 76,
+              "x": 50
+            },
+            "Obrigadoporjogarcomigo!·13.02.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 84,
+              "x": 50,
+              "tam": 4.8
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap"
+        },
+        {
+          "slug": "borboletas",
+          "nome": "Borboletas",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Infantil Borboletas",
+          "opcoes": {
+            "branco-premium": 7
+          },
+          "exemplos": {
+            "nome": "Helena",
+            "idade": "5"
+          },
+          "frase": "{G:Obrigada|Obrigado} por voar comigo!",
+          "vivos": {
+            "Helena": {
+              "tpl": "{N}",
+              "w": 80,
+              "x": 50
+            },
+            "5anos": {
+              "tpl": "{I} {I:ano|anos}",
+              "x": 50
+            },
+            "Obrigadaporvoarcomigo!·18.04.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 86,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@1,400&display=swap"
+        },
+        {
+          "slug": "fazendinha",
+          "nome": "Fazendinha",
+          "sache": "kraft-premium",
+          "arquivo": "Kraft Premium - Aniversário Infantil Fazendinha",
+          "opcoes": {
+            "kraft-premium": 8
+          },
+          "exemplos": {
+            "nome": "Cecília",
+            "idade": "3"
+          },
+          "frase": "{G:Obrigada|Obrigado} por vir à minha festa!",
+          "vivos": {
+            "Fazendinhada": {
+              "tpl": "Fazendinha {G:da|do}",
+              "x": 50
+            },
+            "Cecília": {
+              "tpl": "{N}",
+              "w": 86,
+              "x": 50
+            },
+            "3anos": {
+              "tpl": "{I} {I:ano|anos}",
+              "x": 50
+            },
+            "Obrigadaporviràminhafesta!·20.08.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 86,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Pacifico&family=Rye&display=swap"
+        },
+        {
+          "slug": "grande-premio",
+          "nome": "Grande Prêmio",
+          "sache": "kraft-premium",
+          "arquivo": "Kraft Premium - Aniversário Infantil Grande Prêmio",
+          "opcoes": {
+            "kraft-premium": 9
+          },
+          "exemplos": {
+            "nome": "Lucas",
+            "idade": "5"
+          },
+          "g": 1,
+          "frase": "{G:Obrigada|Obrigado} por correr comigo!",
+          "vivos": {
+            "DOLUCAS": {
+              "tpl": "{G:DA|DO} {NU}",
+              "w": 84,
+              "ls": 0.3,
+              "x": 50
+            },
+            "5": {
+              "tpl": "{I}",
+              "w": 80,
+              "x": 50
+            },
+            "Obrigadoporcorrercomigo!·05.04.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 86,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Racing+Sans+One&display=swap"
+        },
+        {
+          "slug": "safari-baby",
+          "nome": "Safari Baby",
+          "sache": "kraft-premium",
+          "arquivo": "Kraft Premium - Aniversário Infantil Safari Baby",
+          "opcoes": {
+            "kraft-premium": 10
+          },
+          "exemplos": {
+            "nome": "Bento",
+            "idade": "1"
+          },
+          "g": 1,
+          "frase": "{G:Obrigada|Obrigado} pela visita na minha savana!",
+          "vivos": {
+            "Bento": {
+              "tpl": "{N}",
+              "w": 80,
+              "x": 50
+            },
+            "1aninho": {
+              "tpl": "{I} {I:aninho|aninhos}",
+              "x": 50
+            },
+            "Obrigadopelavisitanaminhasavana!·14.03.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 88,
+              "x": 50,
+              "tam": 4.9
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Fredoka:wght@600;700&display=swap"
+        },
+        {
+          "slug": "super-heroi",
+          "nome": "Super-herói",
+          "sache": "kraft-classico",
+          "arquivo": "Kraft Clássico - Aniversário Infantil Super-herói",
+          "opcoes": {
+            "kraft-classico": 11
+          },
+          "exemplos": {
+            "nome": "Gael",
+            "idade": "5"
+          },
+          "g": 1,
+          "frase": "{G:Obrigada|Obrigado} por salvar a minha festa!",
+          "vivos": {
+            "SUPERGAEL": {
+              "tpl": "SUPER {NU}",
+              "w": 56,
+              "ls": 0.3,
+              "x": 49.5
+            },
+            "5anos": {
+              "tpl": "{I} {I:ano|anos}",
+              "ls": 0.3,
+              "x": 49.5
+            },
+            "Obrigadoporsalvaraminhafesta!·11.07.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 88,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600&display=swap"
+        },
+        {
+          "slug": "astronauta",
+          "nome": "Astronauta",
+          "sache": "kraft-classico",
+          "arquivo": "Kraft Clássico - Aniversário Infantil Astronauta",
+          "opcoes": {
+            "kraft-classico": 12
+          },
+          "exemplos": {
+            "nome": "Aurora",
+            "idade": "4"
+          },
+          "frase": "{G:Obrigada|Obrigado} por ir até a lua comigo!",
+          "vivos": {
+            "Missão:Aurora": {
+              "tpl": "Missão: {N}",
+              "w": 86,
+              "x": 50
+            },
+            "4anos": {
+              "tpl": "{I} {I:ano|anos}",
+              "x": 50
+            },
+            "Obrigadaporiratéaluacomigo!": {
+              "tpl": "{F}",
+              "w": 86,
+              "x": 50
+            },
+            "16.05.2027": {
+              "tpl": "{D}",
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"
+        },
+        {
+          "slug": "futebol",
+          "nome": "Futebol",
+          "sache": "kraft-classico",
+          "arquivo": "Kraft Clássico - Aniversário Infantil Futebol",
+          "opcoes": {
+            "kraft-classico": 13
+          },
+          "exemplos": {
+            "nome": "Miguel",
+            "idade": "6"
+          },
+          "g": 1,
+          "frase": "{G:Obrigada|Obrigado} por torcer comigo!",
+          "vivos": {
+            "FestadoMiguel·6anos": {
+              "tpl": "Festa {G:da|do} {N}  ·  {I} {I:ano|anos}",
+              "w": 50,
+              "x": 50,
+              "tam": 6
+            },
+            "Obrigadoportorcercomigo!·12.06.2027": {
+              "tpl": "{F}  ·  {D}",
+              "w": 88,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap"
+        }
+      ],
+      "acervo": "Drive: Drips Art Claude/Arte Padronizada/Aniversário Infantil (PDF final); drip-acervo identidade/scripts/2026-12-19/inf e 2026-12-10/babi",
+      "codigo": "DCL-PD-INF",
+      "curto": "Aniversário Infantil",
+      "para_quem": [
+        "Lembrancinha para pais, avós, tios e padrinhos na festa",
+        "Mesa de café da festa infantil",
+        "Batizado, mêsversário e primeiro aninho",
+        "Agradecimento a quem ajudou na festa"
+      ],
+      "faixas": {
+        "kraft-classico": [
+          [
+            20,
+            5.9
+          ],
+          [
+            50,
+            5.7
+          ],
+          [
+            100,
+            5.5
+          ],
+          [
+            150,
+            5.3
+          ]
+        ],
+        "kraft-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ],
+        "branco-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "maternidade",
+      "nome": "Drip de maternidade",
+      "titulo_seo": "Lembrancinha de maternidade drip coffee com nome do bebê | Drip Coffee Label",
+      "descricao_seo": "Seis artes com o nome do bebê e a data de nascimento, vistas prontas na tela. Drip coffee de café especial 80+ SCA, a partir de 20 sachês, enviado em 2 dias úteis.",
+      "olho": "Arte pronta com o seu nome",
+      "resumo": "Para agradecer a quem foi conhecer o bebê. Escolha a arte, escreva o nome e a data de nascimento e veja o drip pronto antes de comprar. Café especial de origem única.",
+      "campos": [
+        {
+          "id": "nome",
+          "rotulo": "Nome do bebê",
+          "max": 16,
+          "exemplo": "Maria"
+        },
+        {
+          "id": "data",
+          "rotulo": "Data de nascimento",
+          "tipo": "data",
+          "exemplo": "2027-04-23"
+        }
+      ],
+      "modelos": [
+        {
+          "slug": "concha-berco",
+          "nome": "Concha Berço",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Maternidade Concha Berço",
+          "opcoes": {
+            "branco-premium": 1
+          },
+          "exemplos": {
+            "nome": "Cecília"
+          },
+          "vivos": {
+            "Cecília": {
+              "tpl": "{N}",
+              "w": 84,
+              "x": 50
+            },
+            "23.07.2026": {
+              "tpl": "{D}",
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Lora&display=swap"
+        },
+        {
+          "slug": "aviao-de-papel",
+          "nome": "Avião de Papel",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Maternidade Avião de Papel",
+          "opcoes": {
+            "branco-premium": 2
+          },
+          "exemplos": {
+            "nome": "Nico"
+          },
+          "vivos": {
+            "Nico": {
+              "tpl": "{N}",
+              "w": 72,
+              "anc": "start"
+            },
+            "02.09.2026": {
+              "tpl": "{D}",
+              "anc": "end"
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap"
+        },
+        {
+          "slug": "safari",
+          "nome": "Safári",
+          "sache": "kraft-premium",
+          "arquivo": "Kraft Premium - Maternidade Safári",
+          "opcoes": {
+            "kraft-premium": 3
+          },
+          "exemplos": {
+            "nome": "Bento"
+          },
+          "vivos": {
+            "Bento": {
+              "tpl": "{N}",
+              "w": 30,
+              "x": 49.5
+            },
+            "04·12·2026": {
+              "tpl": "{DP}",
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@600&display=swap"
+        },
+        {
+          "slug": "mobile-de-cafeeiro",
+          "nome": "Móbile de Cafeeiro",
+          "sache": "kraft-premium",
+          "arquivo": "Kraft Premium - Maternidade Móbile de Cafeeiro",
+          "opcoes": {
+            "kraft-premium": 4
+          },
+          "exemplos": {
+            "nome": "Ravi"
+          },
+          "vivos": {
+            "Ravi": {
+              "tpl": "{N}",
+              "w": 86,
+              "anc": "end"
+            },
+            "11.08.2026": {
+              "tpl": "{D}",
+              "anc": "end"
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&display=swap"
+        },
+        {
+          "slug": "ursinho-com-bule",
+          "nome": "Ursinho com Bule",
+          "sache": "kraft-classico",
+          "arquivo": "Kraft Clássico - Maternidade Ursinho com Bule",
+          "opcoes": {
+            "kraft-classico": 5
+          },
+          "exemplos": {
+            "nome": "Vicente"
+          },
+          "vivos": {
+            "Vicente": {
+              "tpl": "{N}",
+              "w": 44,
+              "x": 26.2,
+              "partes": [
+                [
+                  "{NI}",
+                  1,
+                  0
+                ],
+                [
+                  "{NR}",
+                  0.805,
+                  -1.2
+                ]
+              ]
+            },
+            "12.02.2027": {
+              "tpl": "{D}",
+              "x": 26.2
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Cabin:wght@700&family=Lobster+Two:ital,wght@1,400&display=swap"
+        },
+        {
+          "slug": "coelhinho-na-manta",
+          "nome": "Coelhinho na Manta",
+          "sache": "kraft-classico",
+          "arquivo": "Kraft Clássico - Maternidade Coelhinho na Manta",
+          "opcoes": {
+            "kraft-classico": 6
+          },
+          "exemplos": {
+            "nome": "Inês"
+          },
+          "vivos": {
+            "Inês": {
+              "tpl": "{N}",
+              "w": 36.5
+            },
+            "23.04.2027": {
+              "tpl": "{D}"
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Lobster+Two:ital,wght@1,400&display=swap",
+          "campos": [
+            {
+              "id": "nome",
+              "rotulo": "Nome do bebê (até 7 letras nesta arte)",
+              "max": 7,
+              "exemplo": "Maria"
+            },
+            {
+              "id": "data",
+              "rotulo": "Data de nascimento",
+              "tipo": "data",
+              "exemplo": "2027-04-23"
+            }
+          ]
+        }
+      ],
+      "acervo": "Drive: Drips Art Claude/Arte Padronizada/Maternidade (PDF final)",
+      "codigo": "DCL-PD-MAT",
+      "curto": "Maternidade",
+      "para_quem": [
+        "Lembrancinha para as visitas na maternidade e em casa",
+        "Agradecimento à equipe médica e às enfermeiras",
+        "Chá de bebê, chá revelação e batizado",
+        "Presente para avós, padrinhos e madrinhas"
+      ],
+      "faixas": {
+        "kraft-classico": [
+          [
+            20,
+            5.9
+          ],
+          [
+            50,
+            5.7
+          ],
+          [
+            100,
+            5.5
+          ],
+          [
+            150,
+            5.3
+          ]
+        ],
+        "kraft-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ],
+        "branco-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "aniversario",
+      "nome": "Drip de aniversário",
+      "titulo_seo": "Lembrancinha de aniversário adulto drip coffee com nome | Drip Coffee Label",
+      "descricao_seo": "Quatro artes com nome, idade e data, vistas prontas na tela. Drip coffee de café especial 80+ SCA, a partir de 20 sachês, enviado em 2 dias úteis.",
+      "olho": "Arte pronta com o seu nome",
+      "resumo": "Um café para quem veio comemorar com você. Escolha a arte, escreva o nome, a idade e a data e veja o drip pronto antes de comprar. Café especial de origem única.",
+      "campos": [
+        {
+          "id": "nome",
+          "rotulo": "Nome",
+          "max": 16,
+          "exemplo": "Maria"
+        },
+        {
+          "id": "idade",
+          "rotulo": "Idade",
+          "tipo": "idade",
+          "min": 16,
+          "max": 99,
+          "exemplo": "40"
+        },
+        {
+          "id": "data",
+          "rotulo": "Data da festa",
+          "tipo": "data",
+          "exemplo": "2027-06-12"
+        }
+      ],
+      "modelos": [
+        {
+          "slug": "xicara-de-porcelana",
+          "nome": "Xícara de Porcelana",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Xícara de Porcelana",
+          "opcoes": {
+            "branco-premium": 1
+          },
+          "exemplos": {
+            "nome": "Camila",
+            "idade": "32"
+          },
+          "vivos": {
+            "Obrigadaporcelebrarcomigo": {
+              "tpl": "{G:Obrigada|Obrigado} por celebrar comigo",
+              "w": 86,
+              "x": 50,
+              "ps": "CormorantGaramond-SemiBoldItalic"
+            },
+            "Camila": {
+              "tpl": "{N}",
+              "w": 84,
+              "x": 50
+            },
+            "32anos·05.06.2027": {
+              "tpl": "{I} anos  ·  {D}",
+              "w": 84,
+              "x": 50,
+              "ls": 0.3
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&display=swap"
+        },
+        {
+          "slug": "boas-conversas",
+          "nome": "Boas Conversas",
+          "sache": "branco-premium",
+          "arquivo": "Branco Premium - Aniversário Boas Conversas",
+          "opcoes": {
+            "branco-premium": 2
+          },
+          "exemplos": {
+            "nome": "Marta",
+            "idade": "40"
+          },
+          "vivos": {
+            "Marta": {
+              "tpl": "{N}",
+              "w": 84,
+              "x": 50
+            },
+            "40anosdeboasconversas": {
+              "tpl": "{I} anos de boas conversas",
+              "w": 84,
+              "x": 50
+            },
+            "Obrigadaporcelebrarcomigo·18.09.2027": {
+              "tpl": "{G:Obrigada|Obrigado} por celebrar comigo  ·  {D}",
+              "w": 86,
+              "x": 50
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,400&family=Mr+Dafoe&display=swap"
+        },
+        {
+          "slug": "lado-b",
+          "nome": "Lado B",
+          "sache": "kraft-premium",
+          "arquivo": "Kraft Premium - Aniversário Lado B",
+          "opcoes": {
+            "kraft-premium": 3
+          },
+          "exemplos": {
+            "nome": "Paula",
+            "idade": "35"
+          },
+          "vivos": {
+            "LadoA:35anos.": {
+              "tpl": "Lado A: {I} anos.",
+              "w": 84,
+              "x": 50
+            },
+            "Paula": {
+              "tpl": "{N}",
+              "w": 50,
+              "x": 52
+            },
+            "06.06.2027": {
+              "tpl": "{D}",
+              "x": 50,
+              "ls": 0.6
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800&family=Space+Mono:wght@700&display=swap"
+        },
+        {
+          "slug": "decada-nova",
+          "nome": "Década Nova",
+          "sache": "kraft-premium",
+          "arquivo": "Kraft Premium - Aniversário Década Nova",
+          "opcoes": {
+            "kraft-premium": 4
+          },
+          "exemplos": {
+            "nome": "Bianca",
+            "idade": "30"
+          },
+          "campos": [
+            {
+              "id": "nome",
+              "rotulo": "Nome",
+              "max": 16,
+              "exemplo": "Maria"
+            },
+            {
+              "id": "idade",
+              "rotulo": "Idade redonda (30, 40, 50...)",
+              "tipo": "idade",
+              "min": 20,
+              "max": 90,
+              "exemplo": "30",
+              "passo": 10
+            },
+            {
+              "id": "data",
+              "rotulo": "Data da festa",
+              "tipo": "data",
+              "exemplo": "2027-06-12"
+            }
+          ],
+          "vivos": {
+            "3": {
+              "tpl": "{I1}",
+              "x": 32.2
+            },
+            "Bianca": {
+              "tpl": "{N}",
+              "w": 84,
+              "anc": "end",
+              "x": 94
+            },
+            "18.09.2027": {
+              "tpl": "{D}",
+              "x": 50,
+              "ls": 0.4
+            }
+          },
+          "fontes": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700;1,900&display=swap"
+        }
+      ],
+      "acervo": "Drive: Drips Art Claude/Arte Padronizada/Aniversário (PDF final); drip-acervo identidade/scripts/2026-12-19/ani",
+      "codigo": "DCL-PD-ANI",
+      "curto": "Aniversário",
+      "para_quem": [
+        "Lembrancinha para os convidados da festa",
+        "Aniversários de 30, 40, 50 anos e mais",
+        "Almoço em família e jantar com amigos",
+        "Presente para quem ama café"
+      ],
+      "faixas": {
+        "kraft-classico": [
+          [
+            20,
+            5.9
+          ],
+          [
+            50,
+            5.7
+          ],
+          [
+            100,
+            5.5
+          ],
+          [
+            150,
+            5.3
+          ]
+        ],
+        "kraft-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ],
+        "branco-premium": [
+          [
+            20,
+            6.9
+          ],
+          [
+            50,
+            6.7
+          ],
+          [
+            100,
+            6.5
+          ],
+          [
+            150,
+            6.3
+          ]
+        ]
+      }
     }
   ],
   "produtos": {

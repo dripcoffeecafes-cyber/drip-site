@@ -65,14 +65,29 @@ PRODUTOS = {
         ('real/casamento-guirlanda-de-florada_branco-premium-q.webp', 'Drip de casamento Guirlanda de Florada em sachê branco, foto real'),
         ('real/casamento-pombinhos_kraft-premium-q.webp', 'Drip de casamento Pombinhos em kraft premium, foto real'),
         ('real/casamento-ramo-de-cafeeiro_kraft-classico-q.webp', 'Drip de casamento Ramo de Cafeeiro em kraft clássico, foto real'),
-        ('real/casamento-chuva-de-graos_branco-premium-q.webp', 'Drip de casamento Chuva de Grãos em sachê branco, foto real')]},
+        ('real/casamento-chuva-de-graos_branco-premium-q.webp', 'Drip de casamento Chuva de Grãos em sachê branco, foto real')],
+        'mockups': [(['casamento-bem-casado'], 'Simulação da arte Bem-casado em kraft clássico')]},
     'formatura': {'tipo': 'adaptavel', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [
         ('real/formatura-medicina_branco-premium-q.webp', 'Drip de formatura de Medicina em sachê branco, foto real'),
         ('real/formatura-direito_kraft-classico-q.webp', 'Drip de formatura de Direito em kraft clássico, foto real'),
         ('real/formatura-odontologia_kraft-premium-q.webp', 'Drip de formatura de Odontologia em kraft premium, foto real'),
         ('real/formatura-pedagogia_branco-premium-q.webp', 'Drip de formatura de Pedagogia em sachê branco, foto real'),
         ('real/formatura-fisioterapia_kraft-premium-q.webp', 'Drip de formatura de Fisioterapia em kraft premium, foto real'),
-        ('real/formatura-administracao_kraft-classico-q.webp', 'Drip de formatura de Administração em kraft clássico, foto real')]},
+        ('real/formatura-administracao_kraft-classico-q.webp', 'Drip de formatura de Administração em kraft clássico, foto real')],
+        'mockups': [(['formatura-microlote-do-formando'], 'Simulação da arte Microlote do Formando em kraft clássico')]},
+    # Artes ainda sem foto real (Adriano, 31/12: a foto é sugestão e não segura a publicação): a galeria abre com a simulação
+    # da arte sobre o sachê liso oficial (artes/importar_pdf.py), sempre com o aviso na imagem. Chegou foto real: pôr em 'fotos'.
+    'aniversario-infantil': {'tipo': 'adaptavel', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [], 'mockups': [
+        (['aniversario-infantil-jardim-encantado', 'aniversario-infantil-abraco-de-recife'], 'Simulação das artes Jardim Encantado e Abraço de Recife em sachês brancos'),
+        (['aniversario-infantil-safari-baby', 'aniversario-infantil-grande-premio'], 'Simulação das artes Safari Baby e Grande Prêmio em kraft premium'),
+        (['aniversario-infantil-super-heroi', 'aniversario-infantil-astronauta'], 'Simulação das artes Super-herói e Astronauta em kraft clássico')]},
+    'maternidade': {'tipo': 'adaptavel', 'tema': True, 'saches': ['kraft-classico', 'kraft-premium', 'branco-premium'], 'fotos': [], 'mockups': [
+        (['maternidade-concha-berco', 'maternidade-aviao-de-papel'], 'Simulação das artes Concha Berço e Avião de Papel em sachês brancos'),
+        (['maternidade-safari', 'maternidade-mobile-de-cafeeiro'], 'Simulação das artes Safári e Móbile de Cafeeiro em kraft premium'),
+        (['maternidade-ursinho-com-bule', 'maternidade-coelhinho-na-manta'], 'Simulação das artes Ursinho com Bule e Coelhinho na Manta em kraft clássico')]},
+    'aniversario': {'tipo': 'adaptavel', 'tema': True, 'saches': ['kraft-premium', 'branco-premium'], 'fotos': [], 'mockups': [
+        (['aniversario-xicara-de-porcelana', 'aniversario-boas-conversas'], 'Simulação das artes Xícara de Porcelana e Boas Conversas em sachês brancos'),
+        (['aniversario-lado-b', 'aniversario-decada-nova'], 'Simulação das artes Lado B e Década Nova em kraft premium')]},
 }
 
 CSS = f"""
@@ -137,14 +152,17 @@ def card_sache(saches, impressao=None):
 <div style="display:flex;justify-content:space-between;margin-top:60px">{cols}</div></div>''')
 
 
-def card_capa(arqs):
+def card_capa(arqs, aviso=''):
     """Capa com o mockup padrão sobre a base oficial (assets/img/sua-marca/, do artes/importar_bases.py): um sachê ou dois lado a lado."""
     if len(arqs) == 1:
         corpo = f'<img src="{u("sua-marca/" + arqs[0] + ".webp")}" style="position:absolute;left:50%;top:52%;height:860px;transform:translate(-50%,-50%);filter:drop-shadow(0 24px 30px rgba(40,25,15,.22))">'
     else:
         corpo = (f'<img src="{u("sua-marca/" + arqs[1] + ".webp")}" style="position:absolute;left:500px;top:130px;height:780px;transform:rotate(6deg);filter:drop-shadow(0 20px 26px rgba(40,25,15,.2))">'
                  f'<img src="{u("sua-marca/" + arqs[0] + ".webp")}" style="position:absolute;left:90px;top:190px;height:780px;transform:rotate(-5deg);filter:drop-shadow(0 24px 30px rgba(40,25,15,.25))">')
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;width:1100px;height:1100px;overflow:hidden;background:#EDE6DC;position:relative}}</style></head><body>{corpo}</body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;width:1100px;height:1100px;overflow:hidden;background:#EDE6DC;position:relative}}</style></head><body>{corpo}{aviso}</body></html>'
+
+
+AVISO = '<p style="position:absolute;left:0;right:0;bottom:34px;margin:0;text-align:center;font:300 26px Outfit,sans-serif;color:#716F6E">Simulação da arte sobre o sachê</p>'
 
 
 def card_cores(s):
@@ -159,9 +177,9 @@ def card_cores(s):
 def card_artes(tema):
     t = next(x for x in AD['temas'] if x['slug'] == tema)
     ms = t['modelos']
-    n = len(ms); cols = n if n <= 6 else 5 if n <= 10 else 6
-    alt_mini, larg_mini = (300, 190) if n <= 6 else (200, 136)
-    sub = 'Com os seus nomes e a data.' if t.get('tipo') != 'pronta' else 'Impressas exatamente como nas fotos.'
+    n = len(ms); cols = 3 if n == 6 else n if n < 6 else 5 if n <= 10 else 6
+    alt_mini, larg_mini = (240, 190) if n == 6 else (300, 190) if n < 6 else (200, 136) if n <= 12 else (160, 120)
+    sub = t.get('sub_artes', 'Com os seus textos.') if t.get('tipo') != 'pronta' else 'Impressas exatamente como nas imagens.'
     cel = ''.join(f'''<div style="text-align:center"><div style="height:{alt_mini}px;display:flex;align-items:center;justify-content:center">
 <img src="{u('adaptaveis/'+tema+'/mini/'+m['slug']+'_'+(m.get('saches') or [m['sache']])[0]+'.webp')}" style="max-height:{alt_mini}px;max-width:{larg_mini}px;filter:drop-shadow(0 8px 10px rgba(40,25,15,.16))"></div>
 <p style="font:500 28px Outfit;letter-spacing:.08em;color:#854734;margin-top:12px">{k+1:02d}</p></div>'''
@@ -199,6 +217,7 @@ def card_preparo():
 def lista(slug):
     p = PRODUTOS[slug]
     itens = ([('html', card_capa(p['capa'][0]), p['capa'][1])] if p.get('capa') else []) + [('foto', f, a) for f, a in p['fotos']]
+    itens += [('html', card_capa(x, AVISO), a) for x, a in p.get('mockups', [])]
     itens.append(('html', card_sache(p['saches'], p.get('impressao')), 'O sachê: ' + ', '.join(MED[s][0] + ' ' + MED[s][1] for s in p['saches'])))
     if p['tipo'] == 'personalizado' and p['saches'][0] != 'kraft-classico':
         itens.append(('html', card_cores(p['saches'][0]), 'Impressão em preto ou colorida, pelo mesmo preço'))
