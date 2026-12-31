@@ -958,13 +958,13 @@
             },
             "Obrigadapelafesta": {
               "tpl": "{F1}",
-              "w": 25,
-              "x": 43.5
+              "w": 34,
+              "x": 50
             },
             "nojardim!·12.09.2027": {
               "tpl": "{F2}  ·  {D}",
-              "w": 25,
-              "x": 43.5
+              "w": 34,
+              "x": 50
             }
           },
           "fontes": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,400;1,700&display=swap"

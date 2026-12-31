@@ -36,7 +36,7 @@ Desde 31/12/2026 a foto real é sugestão e não segura mais a publicação: a a
 - Códigos provisórios dos temas novos no site: DCL-PD-INF, DCL-PD-MAT, DCL-PD-ANI. Se já houver outros, avisem.
 
 ## Ajustes pedidos nos arquivos
-- Jardim Encantado: a frase passa por baixo do passarinho. No site ela ficou menor e mais à esquerda (largura 25 mm, centro em 43,5 mm). Façam igual no arquivo de produção.
+- Jardim Encantado: feito em 31/12/2026, no arquivo de produção e no site. A frase e a data desceram para o espaço vazio acima da xícara, longe do passarinho e do galho (centro em 50 mm, largura máxima de 34 mm, linhas de base em 98,5 e 103,5 mm).
 - Grande Prêmio: o número do carro é a idade que o cliente escreve, igual ao número grande. No arquivo de produção, apaguem o 5 do círculo e ponham a idade viva ali: Barlow Condensed Bold, #000e39, corpo de 8,8 mm, centro em 35,1 x 102,1 mm, largura máxima de 5,2 mm (dois dígitos encolhem), acompanhando a inclinação do carro (cisalhamento vertical de 8 graus e horizontal de -4). A prévia do site já faz assim.
 - Coelhinho na Manta: os traços ao lado do nome só funcionam com nome curto. O site limitou a 7 letras. Sem os traços, o limite sai.
 - Microlote do Formando: o nome ocupa duas linhas, então o site exige nome e sobrenome. O curso é um campo.
