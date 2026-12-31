@@ -12,7 +12,7 @@ Desde 31/12/2026 a foto real é sugestão e não segura mais a publicação: a a
 4. Cada informação na sua linha. Frase e data podem dividir a linha, separadas por " · ".
 5. Só fontes que existem no Google Fonts, no mesmo peso. A Lato Heavy, por exemplo, não existe lá.
 6. Sem enfeite encostado no nome: nomes longos encolhem para caber e o enfeite passa por cima.
-7. Nada desenhado que dependa do que o cliente escreve (idade, inicial).
+7. O que depende do cliente (idade, inicial) pode aparecer dentro do desenho, como o número do carro no Grande Prêmio, mas sempre como texto vivo por cima, nunca desenhado na imagem. O lugar dele no desenho fica vazio.
 
 ## Ficha de cada arte (em texto, junto do PDF)
 - Quais textos mudam. Campos que o site já tem: nome (ou dois nomes), data, idade, frase, curso.
@@ -37,7 +37,7 @@ Desde 31/12/2026 a foto real é sugestão e não segura mais a publicação: a a
 
 ## Ajustes pedidos nos arquivos
 - Jardim Encantado: a frase passa por baixo do passarinho. No site ela ficou menor e mais à esquerda (largura 25 mm, centro em 43,5 mm). Façam igual no arquivo de produção.
-- Grande Prêmio: o carro tem o número 5 desenhado, mesmo quando a criança faz outra idade. Melhor tirar o número.
+- Grande Prêmio: o número do carro é a idade que o cliente escreve, igual ao número grande. No arquivo de produção, apaguem o 5 do círculo e ponham a idade viva ali: Barlow Condensed Bold, #000e39, corpo de 8,8 mm, centro em 35,1 x 102,1 mm, largura máxima de 5,2 mm (dois dígitos encolhem), acompanhando a inclinação do carro (cisalhamento vertical de 8 graus e horizontal de -4). A prévia do site já faz assim.
 - Coelhinho na Manta: os traços ao lado do nome só funcionam com nome curto. O site limitou a 7 letras. Sem os traços, o limite sai.
 - Microlote do Formando: o nome ocupa duas linhas, então o site exige nome e sobrenome. O curso é um campo.
 - Década Nova: só idades redondas, de 20 a 90.

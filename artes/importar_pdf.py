@@ -10,6 +10,8 @@ Para cada modelo de catalogo/adaptaveis.json com "vivos":
 vivos = {"linha como está no PDF, sem espaços": {tpl, w, anc, x, y, tam, ls, arco, mat, partes}}: tpl com as marcas de
 gerar_paginas_adaptavel.py; w = largura máxima em mm (o texto encolhe para caber); anc = start | middle | end (padrão middle);
 o resto só quando for diferente do PDF. Várias linhas do PDF que viram um texto só: "junta": quantas linhas seguintes saem.
+Texto do cliente que no PDF está desenhado na imagem (número no carro do Grande Prêmio): "novos": [{tpl, ps, tam, cor, w, mat,
+limpa: [cx, cy, rx, ry] em mm}]; a elipse "limpa" recebe a cor clara de dentro dela e o texto, centrado na origem de mat, entra por cima.
 Modelo com "so_mockup": true (arte importada por outro caminho): só miniatura e mockup.
 Uso: python3 artes/importar_pdf.py <pasta dos PDF> <tema> [modelo ...]   (precisa de pymupdf, pillow, numpy)
 """
@@ -101,6 +103,16 @@ def sobre_base(pdf, sache, altura=1400):
     return Image.fromarray((b * 255).clip(0, 255).astype(np.uint8), 'RGBA')
 
 
+def limpa(im, cx, cy, rx, ry):
+    """Apaga o desenho dentro da elipse (mm), usando a cor clara que já existe lá dentro."""
+    a = np.asarray(im).copy(); z = im.width / 100
+    yy, xx = np.mgrid[:im.height, :im.width]
+    d = ((xx / z - cx) / rx) ** 2 + ((yy / z - cy) / ry) ** 2 <= 1
+    px = a[d].astype(int); luz = px[:, :3].sum(1) + 765 - px[:, 3] * 3  # transparente conta como claro
+    a[d] = np.median(px[luz >= np.percentile(luz, 60)], axis=0)
+    return Image.fromarray(a, 'RGBA')
+
+
 def importa(pasta, tema, so=()):
     cfg_p = R / 'catalogo/adaptaveis.json'
     cfg = json.loads(cfg_p.read_text())
@@ -154,9 +166,16 @@ def importa(pasta, tema, so=()):
                     f'<tspan data-tpl="{escape(a)}" font-size="{b}em" dy="{c}"></tspan>' for a, b, c in v['partes']) + '</text>')
             else:
                 textos.append(f'<text {pos} text-anchor="{anc}" {attrs} data-tpl="{escape(v["tpl"])}"></text>')
+        for v in m.get('novos', []):  # centrado na vertical em em, para encolher sem sair do centro
+            fam, q, peso, _ = FONTES[v['ps']]; qs.setdefault(fam, set()).add(q)
+            textos.append(f'<text transform="{v["mat"]}" x="0" y="0" text-anchor="middle" font-family="\'{fam}\'" font-weight="{peso}" font-size="{v["tam"]}" '
+                          f'fill="{v["cor"]}" data-w="{v["w"]}"><tspan data-tpl="{escape(v["tpl"])}" dy="0.35em"></tspan></text>')
         assert not faltam, (m['slug'], 'linhas que não estão no PDF', faltam, [l['chave'] for l in ls])
         pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE)
-        imagem(pg, 1800).resize((900, 9 * H), Image.LANCZOS).save(out / f'{m["slug"]}.webp', 'WEBP', quality=82, method=6)
+        im = imagem(pg, 1800)
+        for v in m.get('novos', []):
+            im = limpa(im, *v['limpa'])
+        im.resize((900, 9 * H), Image.LANCZOS).save(out / f'{m["slug"]}.webp', 'WEBP', quality=82, method=6)
         (out / f'{m["slug"]}.svg').write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 {H}" preserveAspectRatio="none">'
             f'<image href="{{IMG}}{m["slug"]}.webp" x="0" y="0" width="100" height="{H}"/>{defs}{"".join(textos)}</svg>')
