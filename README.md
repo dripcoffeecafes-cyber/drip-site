@@ -28,6 +28,10 @@ Página estática (HTML, CSS e JS puros), pronta para GitHub Pages com domínio 
 - Devolução: produto feito sob encomenda (com a marca ou o texto do cliente) sai com `return_policy_label` = `sob_encomenda`, que precisa existir com o mesmo nome no Merchant Center (só por defeito). Os outros seguem a política padrão de lá (7 dias).
 - O preço nos dados estruturados das páginas de produto (`Offer`) é o total do pedido mínimo, igual ao arquivo. O Google compara os dois; se divergirem, reprova o produto.
 
+## Artes novas
+
+O formato que o projeto das artes precisa seguir (PDF, textos, fontes, limites) está em [artes/FORMATO-DAS-ARTES.md](artes/FORMATO-DAS-ARTES.md). Quem importa o PDF é `artes/importar_pdf.py`.
+
 ## Imagens
 - `fotos/`: originais enviados pelo Adriano em 17/10/2026.
 - `assets/img/`: versões otimizadas em WebP usadas na página. Sachês do topo e dos produtos (hero-drips, p-*-cut) saem dos mockups oficiais do acervo (drip-acervo, ilustracoes/claude-mockup_sua-marca-kraft_v3, branco_v3 e kraft-premium_v5). Clientes (cli-*) saem dos recortes reais do acervo (fotos/2026-11_*_fundo-transparente.png; Termolar e GL Fibra com a cor do kraft corrigida só aqui). Todos os clientes autorizaram o uso.
