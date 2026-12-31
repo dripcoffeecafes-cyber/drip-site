@@ -353,7 +353,7 @@
         "engracadas",
         "empresa"
       ],
-      "med": "12 artes · Kraft e Branco, 10 × 12 e 10 × 15 cm",
+      "med": "16 artes · Kraft e Branco, 10 × 12 e 10 × 15 cm",
       "preco_de": 5.3,
       "preco_cheio": 5.9,
       "img": "produto/cafe-e-cafe/01-c.webp",
@@ -362,7 +362,7 @@
       "ordem": 12,
       "publicado": true,
       "codigo": "DCL-PD-CAF",
-      "chamada": "Doze artes sobre café, do mineirês à tabela periódica, exatamente como nas fotos"
+      "chamada": "Dezesseis artes sobre café, do mineirês à tabela periódica, exatamente como nas imagens"
     },
     {
       "linha": "pronta",
@@ -380,7 +380,7 @@
         "casamento",
         "eventos"
       ],
-      "med": "5 artes com os nomes do casal · Kraft e Branco",
+      "med": "6 artes com os nomes do casal · Kraft e Branco",
       "preco_de": 6.3,
       "preco_cheio": 6.9,
       "img": "produto/casamento/01-c.webp",
@@ -389,7 +389,7 @@
       "ordem": 11,
       "publicado": true,
       "codigo": "DCL-PD-CAS",
-      "chamada": "Cinco artes com os nomes do casal e a data, vistas prontas na tela antes de comprar"
+      "chamada": "Seis artes com os nomes do casal e a data, vistas prontas na tela antes de comprar"
     },
     {
       "linha": "pronta",
@@ -408,7 +408,7 @@
         "profissoes",
         "eventos"
       ],
-      "med": "9 cursos com o nome do formando · Kraft e Branco",
+      "med": "9 cursos e uma arte para qualquer curso · Kraft e Branco",
       "preco_de": 6.3,
       "preco_cheio": 6.9,
       "img": "produto/formatura/01-c.webp",
@@ -417,7 +417,87 @@
       "ordem": 13,
       "publicado": true,
       "codigo": "DCL-PD-FOR",
-      "chamada": "Uma arte para cada curso, com o nome do formando e a data, vista pronta na tela antes de comprar"
+      "chamada": "Uma arte para cada curso e uma para qualquer curso, com o nome do formando e a data, vista pronta na tela antes de comprar"
+    },
+    {
+      "linha": "pronta",
+      "w": 1100,
+      "h": 1100,
+      "selo": "",
+      "tarja": "",
+      "destaque": false,
+      "novo": true,
+      "cheia": true,
+      "slug": "aniversario-infantil",
+      "nome": "Drip de aniversário infantil",
+      "sache": "branco-premium",
+      "temas": [
+        "aniversario",
+        "eventos"
+      ],
+      "med": "13 temas com nome, idade e data · Kraft e Branco",
+      "preco_de": 6.3,
+      "preco_cheio": 6.9,
+      "img": "produto/aniversario-infantil/01-c.webp",
+      "alt": "Drip de aniversário infantil: simulação das artes Jardim Encantado e Abraço de Recife em sachês brancos",
+      "url": "modelos/aniversario-infantil/",
+      "ordem": 14,
+      "publicado": true,
+      "codigo": "DCL-PD-INF",
+      "chamada": "Treze temas com o nome, a idade e a data da festa, vistos prontos na tela antes de comprar"
+    },
+    {
+      "linha": "pronta",
+      "w": 1100,
+      "h": 1100,
+      "selo": "",
+      "tarja": "",
+      "destaque": false,
+      "novo": true,
+      "cheia": true,
+      "slug": "maternidade",
+      "nome": "Drip de maternidade",
+      "sache": "branco-premium",
+      "temas": [
+        "cha-de-bebe"
+      ],
+      "med": "6 artes com o nome do bebê · Kraft e Branco",
+      "preco_de": 6.3,
+      "preco_cheio": 6.9,
+      "img": "produto/maternidade/01-c.webp",
+      "alt": "Drip de maternidade: simulação das artes Concha Berço e Avião de Papel em sachês brancos",
+      "url": "modelos/maternidade/",
+      "ordem": 15,
+      "publicado": true,
+      "codigo": "DCL-PD-MAT",
+      "chamada": "Seis artes com o nome do bebê e a data de nascimento, vistas prontas na tela antes de comprar"
+    },
+    {
+      "linha": "pronta",
+      "w": 1100,
+      "h": 1100,
+      "selo": "",
+      "tarja": "",
+      "destaque": false,
+      "novo": true,
+      "cheia": true,
+      "slug": "aniversario",
+      "nome": "Drip de aniversário",
+      "sache": "branco-premium",
+      "temas": [
+        "aniversario",
+        "eventos"
+      ],
+      "med": "4 artes com nome, idade e data · Kraft e Branco",
+      "preco_de": 6.3,
+      "preco_cheio": 6.9,
+      "img": "produto/aniversario/01-c.webp",
+      "alt": "Drip de aniversário: simulação das artes Xícara de Porcelana e Boas Conversas em sachês brancos",
+      "url": "modelos/aniversario/",
+      "ordem": 16,
+      "publicado": true,
+      "codigo": "DCL-PD-ANI",
+      "chamada": "Quatro artes com o nome, a idade e a data, vistas prontas na tela antes de comprar"
     }
   ],
   "artes_prontas": {

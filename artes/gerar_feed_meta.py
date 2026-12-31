@@ -55,7 +55,7 @@ def produtos():
         quanto = 'Kit com' if i.get('kit') else 'Preço do pedido mínimo:'
         texto += ' %s %d sachês %s cm, a %s cada.' % (quanto, minimo, sache, brl(un))
         if tema and any(AP['faixas'][s][0][1] != un for m in tema['modelos'] for s in (m.get('saches') or [m['sache']])):
-            texto += ' Nos sachês premium, 10 × 15 cm, o valor muda.'
+            texto += ' Nos sachês premium, 10 × 15 cm, o valor muda.' if sid == 'kraft-classico' else ' No Kraft Clássico, 10 × 12 cm, o valor muda.'
         yield dict(id=re.search(r'data-produto="([^"]+)"', pagina).group(1), slug=slug, titulo='%s, %d sachês' % (nome, minimo),
                    texto=texto, preco=round(minimo * un, 2), url=SITE + i['url'], kit=bool(i.get('kit')),
                    linha='Com a sua marca' if i['linha'] == 'sua-marca' else 'Artes prontas',

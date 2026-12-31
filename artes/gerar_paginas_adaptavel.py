@@ -70,29 +70,38 @@ def pagina(t):
         m.setdefault('saches', [m['sache']])
         m.setdefault('opcoes', {})
     svgs = {} if pronta else {m['slug']: svg_modelo(tema, m['slug']) for m in mods}
-    tem_gen = any('{G:' in s for s in svgs.values())
+    tem_gen = any('{G:' in s for s in svgs.values()) or any('{G:' in m.get('frase', '') for m in mods)
     fontes = {m['slug']: m['fontes'] for m in mods if m.get('fontes')}
     url = f'https://driplabel.bloomingclub.com.br/modelos/{tema}/'
 
     cab = CAB
+    og_img = f'temas/{tema}/01.webp' if (R / f'assets/img/temas/{tema}/01.webp').exists() else f'produto/{tema}/01.webp'
     cab = re.sub(r'<title>.*?</title>', f'<title>{e(t["titulo_seo"])}</title>', cab)
     cab = re.sub(r'(<meta name="description" content=")[^"]*', r'\g<1>' + e(t['descricao_seo']), cab)
     cab = re.sub(r'(<meta property="og:description" content=")[^"]*', r'\g<1>' + e(t['descricao_seo']), cab)
     cab = re.sub(r'(<meta property="og:title" content=")[^"]*', r'\g<1>' + e(t['nome']) + ' | Drip Coffee Label', cab)
-    cab = re.sub(r'(<meta property="og:image" content=")[^"]*', r'\g<1>' + f'https://driplabel.bloomingclub.com.br/assets/img/temas/{tema}/01.webp', cab)
+    cab = re.sub(r'(<meta property="og:image" content=")[^"]*', r'\g<1>' + f'https://driplabel.bloomingclub.com.br/assets/img/{og_img}', cab)
     cab = cab.replace('/modelos/pitagoras/', f'/modelos/{tema}/')
     if t.get('teste'):
         cab = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex, nofollow">', cab)
     fonte_tema = '' if pronta or fontes else '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Cormorant+SC:wght@500&family=Great+Vibes&family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">\n'
     cab = cab.replace('</head>', fonte_tema + CSS + '</head>', 1)
 
-    campos = ''.join(
-        f'<div class="cp"><label for="c-{c["id"]}"><span>{e(c["rotulo"])}</span>'
-        + ('' if c.get('tipo') == 'data' else f'<small class="js-conta" data-c="{c["id"]}">0/{c["max"]}</small>')
-        + '</label>'
-        + (f'<input id="c-{c["id"]}" type="date" required>' if c.get('tipo') == 'data'
-           else f'<input id="c-{c["id"]}" type="text" maxlength="{c["max"]}" autocomplete="off" placeholder="Ex.: {e(c["exemplo"])}" required>')
-        + '</div>' for c in t['campos'])
+    # campos do tema e, quando a arte pede outros, os do modelo (modelos[].campos); a página mostra só os da arte escolhida
+    todos = {}
+    for c in list(t['campos']) + [c for m in mods for c in m.get('campos', [])]:
+        todos.setdefault(c['id'], c)
+    ordem = [c['id'] for c in max([t['campos']] + [m['campos'] for m in mods if m.get('campos')], key=len)]
+    todos = sorted(todos.values(), key=lambda c: ordem.index(c['id']) if c['id'] in ordem else 99)
+
+    def campo(c):
+        i, tipo = c['id'], c.get('tipo')
+        conta = f'<small class="js-conta" data-c="{i}">0/{c["max"]}</small>' if not tipo else ''
+        ent = (f'<input id="c-{i}" type="date" required>' if tipo == 'data'
+               else f'<input id="c-{i}" type="text" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="Ex.: {e(c["exemplo"])}" required>' if tipo == 'idade'
+               else f'<input id="c-{i}" type="text" maxlength="{c["max"]}" autocomplete="off" placeholder="Ex.: {e(c["exemplo"])}"{"" if c.get("opcional") else " required"}>')
+        return f'<div class="cp" data-cp="{i}"><label for="c-{i}"><span>{e(c["rotulo"])}</span>{conta}</label>{ent}</div>'
+    campos = ''.join(campo(c) for c in todos)
     gen = ('<div class="gen" role="group" aria-label="Tratamento na arte" hidden><span>Na arte:</span>'
            '<button type="button" data-g="0" aria-pressed="true">Feminino</button><button type="button" data-g="1" aria-pressed="false">Masculino</button></div>') if tem_gen else ''
 
@@ -111,7 +120,7 @@ def pagina(t):
     escolha = ('<span class="rot">Escolha a arte<b class="js-arte-nome"></b></span>\n'
                f'      <div class="mods" role="group" aria-label="Artes">{botoes}</div>')
     if pronta:
-        gar = ['Arte pronta, exatamente como nas fotos. Você não precisa enviar nenhum arquivo.',
+        gar = ['Arte pronta, exatamente como nas imagens. Você não precisa enviar nenhum arquivo.',
                f'A partir de {CFG["min"]} sachês por arte. Quer misturar? Coloque uma arte no carrinho, volte e escolha outra: artes do mesmo sachê somam para a faixa de preço.']
     else:
         escolha += ('\n      <div class="sas js-sas" role="group" aria-label="Sachê" hidden></div>'
@@ -126,7 +135,7 @@ def pagina(t):
     fs = fotos(tema, [(f'temas/{tema}/{n}.webp', f'temas/{tema}/{n}-p.webp', a) for n, a in t.get('galeria', [])])
 
     if pronta:
-        faq = [('Posso mudar a arte?', 'As artes prontas vão exatamente como nas fotos. Para uma arte com o seu nome, a sua marca ou do seu jeito, veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.'),
+        faq = [('Posso mudar a arte?', 'As artes prontas vão exatamente como nas imagens. Para uma arte com o seu nome, a sua marca ou do seu jeito, veja os <a href="../" style="text-decoration:underline">modelos personalizados</a>.'),
                ('Posso misturar artes no mesmo pedido?', f'Sim. Coloque uma arte no carrinho, volte e escolha outra, cada uma a partir de {CFG["min"]} sachês. Artes do mesmo sachê somam para a faixa de preço.')]
     else:
         faq = [('O que posso alterar na arte?', 'Os textos dos campos. Desenho, fonte e cores são os do modelo escolhido. Para monograma ou arte própria, veja os modelos personalizados.'),
@@ -171,15 +180,18 @@ def pagina(t):
         'op': {m['slug']: m['opcoes'] for m in mods}, 'fontes': fontes,
         'foto': {m['slug']: f'../../assets/img/adaptaveis/{tema}/{m["img"]}' for m in mods if m.get('img')},
         'mini': {m['slug']: {s: mini(tema, m, s) for s in m['saches']} for m in mods},
-        'campos': t['campos'],
+        'campos': t['campos'], 'cm': {m['slug']: m['campos'] for m in mods if m.get('campos')},
+        'ex': {m['slug']: m['exemplos'] for m in mods if m.get('exemplos')}, 'g0': {m['slug']: 1 for m in mods if m.get('g')},
+        'frase': {m['slug']: m['frase'] for m in mods if m.get('frase')},
     }
     script = '<script>\n(function(){\nvar A=' + json.dumps(js_cfg, ensure_ascii=False) + ''';
 var UTM='utm_source=drip-landing&utm_medium=site&utm_campaign=brindes&utm_content=pagina-'+A.tema;
 var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
 document.querySelectorAll('.js-zap').forEach(function(a){a.href='https://wa.me/5554997081666?text='+encodeURIComponent('Olá! Vim pelo site da Drip Coffee Label e tenho uma dúvida sobre o '+A.n+'.')});
-var c=document.querySelector('.pp'),im=document.getElementById('foto'),b0=c.querySelector('.mi button[data-previa]'),viva=null,mod=Object.keys(A.nomes)[0],sa=A.saches[mod][0],g=0,q=A.min,menos=c.querySelector('[data-passo="-1"]');
+var c=document.querySelector('.pp'),im=document.getElementById('foto'),b0=c.querySelector('.mi button[data-previa]'),viva=null,mod=Object.keys(A.nomes)[0],sa=A.saches[mod][0],g=A.g0[mod]||0,gt=0,q=A.min,menos=c.querySelector('[data-passo="-1"]');
 function val(id){var i=document.getElementById('c-'+id);return i?i.value.trim():''}
-function ex(id){for(var k=0;k<A.campos.length;k++)if(A.campos[k].id===id)return A.campos[k].exemplo;return ''}
+function cps(){return A.cm[mod]||A.campos}
+function ex(id){var x=A.ex[mod];if(x&&x[id])return x[id];var l=cps();for(var k=0;k<l.length;k++)if(l[k].id===id)return l[k].exemplo;return ''}
 function vd(){var v=val('data')||ex('data');var p=v.split('-');return p.length===3?{d:+p[2],m:+p[1],a:p[0]}:null}
 function z(n){return (n<10?'0':'')+n}
 function up(s){return s.toLocaleUpperCase('pt-BR')}
@@ -189,7 +201,14 @@ function svgDe(m,s){if(A.pronta)return '<div class="saq foto"><img src="'+A.foto
 function cabe(el){var w=+el.getAttribute('data-w');if(!w)return;var f=+el.getAttribute('data-f0')||+el.getAttribute('font-size');el.setAttribute('data-f0',f);el.setAttribute('font-size',f);
   try{var l=el.getComputedTextLength();if(l>w)el.setAttribute('font-size',(f*w/l).toFixed(2))}catch(e){}}
 function nomeP(){return val('nome')||ex('nome')}
-function tpl(s){var d=vd(),dd=d?z(d.d)+'.'+z(d.m)+'.'+d.a:'',a=d?+d.a:0,n=nomeP();
+// frase em duas linhas: quebra no primeiro espaço depois do meio
+function meio(f){var m=f.length/2,i=f.indexOf(' ',Math.ceil(m));if(i<0)i=f.lastIndexOf(' ');return i<0?[f,'']:[f.slice(0,i),f.slice(i+1)]}
+function genero(s){return s.replace(/\\{G:([^|}]*)\\|([^}]*)\\}/g,function(_,f,m){return g?m:f})}
+function tplNovo(s){var n=nomeP(),p=n.split(/\\s+/),i=val('idade')||ex('idade'),f=val('frase')||genero(A.frase[mod]||''),d=vd(),f2=meio(f);
+  var t={I:i,I1:i.charAt(0),F:f,F1:f2[0],F2:f2[1],C:val('curso')||ex('curso'),NU:up(n),N1:p[0],N2:p.slice(1).join(' '),NI:n.charAt(0),NR:n.slice(1),DP:d?z(d.d)+' · '+z(d.m)+' · '+d.a:''};
+  return s.replace(/\\{I:([^|}]*)\\|([^}]*)\\}/g,function(_,u,v){return +i===1?u:v==='aninhos'&&+i>5?'anos':v}).replace(/\\{(I1?|F[12]?|C|NU|N1|N2|NI|NR|DP)\\}/g,function(_,k){return t[k]})}
+function tpl(s){return s.split(/(\\{(?:I:[^}]*|I1?|F[12]?|C|NU|N1|N2|NI|NR|DP)\\})/).map(function(x,k){return k%2?tplNovo(x):tplBase(x)}).join('')}
+function tplBase(s){var d=vd(),dd=d?z(d.d)+'.'+z(d.m)+'.'+d.a:'',a=d?+d.a:0,n=nomeP();
   return s.replace(/\\{PROC\\}/g,function(){var x=dd.replace(/\\./g,'');return 'Proc. nº '+x.slice(0,7)+'-'+x.charAt(7)+'0.'+d.a+'.8.21.0001'})
    .replace(/\\{N\\}/g,n).replace(/\\{D\\}/g,dd).replace(/\\{A(\\d?)\\}/g,function(_,k){return String(a-(+k||0))})
    .replace(/\\{G:([^|}]*)\\|([^}]*)\\}/g,function(_,f,m){return g?m:f})}
@@ -216,7 +235,13 @@ function desenha(){var src=A.pronta?A.foto[mod]:A.bases[sa][0];b0.dataset.src=sr
   encaixa();if(viva){viva.innerHTML='<div class="arte">'+A.svg[mod]+'</div>';if(!viva.hidden)preenche(viva)}}
 function sasDe(){var w=c.querySelector('.js-sas');if(!w)return;var l=A.saches[mod];w.hidden=l.length<2;
   w.innerHTML=l.length<2?'':l.map(function(s){return '<button type="button" data-s="'+s+'" aria-pressed="'+(s===sa)+'">'+A.sn[s]+'</button>'}).join('')}
-function genDe(){var w=c.querySelector('.gen');if(w)w.hidden=!(A.svg[mod]&&A.svg[mod].indexOf('{G:')>=0)}
+function temG(){return !!(A.svg[mod]&&(A.svg[mod]+(val('frase')?'':A.frase[mod]||'')).indexOf('{G:')>=0)}
+function genDe(){var w=c.querySelector('.gen');if(!w)return;w.hidden=!temG();if(!gt)g=A.g0[mod]||0;
+  w.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.g===g))})}
+// campos da arte escolhida: rótulo, limite e exemplo mudam com ela; o que o cliente já escreveu fica
+function cpsDe(){var l=cps();c.querySelectorAll('.cp').forEach(function(w){var f=null;l.forEach(function(x){if(x.id===w.dataset.cp)f=x});w.hidden=!f;if(!f)return;
+  w.querySelector('label span').textContent=f.rotulo;var i=w.querySelector('input');if(f.tipo==='data')return;if(f.max)i.maxLength=f.max;
+  i.placeholder=f.id==='frase'?genero(A.frase[mod]||''):'Ex.: '+ex(f.id)})}
 function fx(){return A.fx[sa]||[]}
 function fxDe(){var w=c.querySelector('.js-fx');if(!w||w.hidden)return;var f=fx();w.innerHTML=f.map(function(x,k){var ate=k+1<f.length?f[k+1][0]-1:0;
   return '<button type="button" data-q="'+x[0]+'"><span>'+(ate?x[0]+' a '+ate+' sachês':x[0]+' sachês ou mais')+(k?'<small>'+(k==f.length-1?'melhor preço':'desconto')+'</small>':'')+'</span><b>'+brl(x[1])+'</b></button>'}).join('')}
@@ -225,21 +250,23 @@ function opn(){var o=A.op[mod][sa];return o?z(o)+' ':''}
 // Campo "arte" do pedido, curto (Adriano, 06/12): tema curto, número da opção (já diz arte e sachê) e o nome da arte;
 // depois os textos do cliente na ordem dos campos, separados por ' · ', sem rótulo. Ex.: Casamento 04 Votos · Ana e Pedro · 20/05/2027
 function texto(){var b=A.cu+' '+opn()+A.nomes[mod];if(A.pronta)return b;var d=vd(),gn=c.querySelector('.gen'),dt=d?z(d.d)+'/'+z(d.m)+'/'+d.a:'',r=[];
-  A.campos.forEach(function(f){if(f.id==='n2')return;var v=f.tipo==='data'?dt:f.id==='n1'?val('n1')+' e '+val('n2'):val(f.id);
+  cps().forEach(function(f){if(f.id==='n2'||f.opcional&&!val(f.id))return;var v=f.tipo==='data'?dt:f.tipo==='idade'?val(f.id)+(+val(f.id)===1?' ano':' anos'):f.id==='frase'?'Frase: '+val(f.id):f.id==='n1'?val('n1')+' e '+val('n2'):val(f.id);
     if(f.id==='nome'&&gn&&!gn.hidden)v+=' ('+(g?'masc.':'fem.')+')';r.push(v)});
   return b+' · '+r.join(' · ')}
-function falta(){if(A.pronta)return '';for(var k=0;k<A.campos.length;k++){var f=A.campos[k];if(!val(f.id))return f.tipo==='data'?'Escolha a '+f.rotulo.toLowerCase()+'.':'Preencha o campo '+f.rotulo.toLowerCase()+'.'}
+function falta(){if(A.pronta)return '';var l=cps();for(var k=0;k<l.length;k++){var f=l[k],v=val(f.id);if(!v&&f.opcional)continue;if(!v)return f.tipo==='data'?'Escolha a '+f.rotulo.toLowerCase()+'.':'Preencha o campo '+f.rotulo.toLowerCase()+'.';
+    if(f.tipo==='idade'&&(!/^\\d+$/.test(v)||+v<f.min||+v>f.max||(f.passo&&+v%f.passo)))return f.passo?'Esta arte é para idades redondas: '+f.min+', '+(f.min+f.passo)+', '+(f.min+2*f.passo)+'... até '+f.max+'.':'A idade nesta arte vai de '+f.min+' a '+f.max+' anos.';
+    if(f.duas&&v.split(/\\s+/).length<2)return 'Esta arte pede nome e sobrenome.'}
   if(!c.querySelector('.js-ok').checked)return 'Marque a confirmação de que os textos estão corretos.';return ''}
 function mostra(){c.querySelector('.js-n').textContent=q+' sachês';var an=c.querySelector('.js-arte-nome');if(an)an.textContent=A.nomes[mod];c.querySelectorAll('.js-fx button').forEach(function(b,k){var f=fx(),de=f[k][0],ate=k+1<f.length?f[k+1][0]:1e9;b.setAttribute('aria-pressed',String(q>=de&&q<ate))});menos.disabled=q<=A.min;c.querySelector('.js-sache').textContent=A.sn[sa]+' cm';
   var un=c.querySelector('.js-un');if(un&&fx().length){var u=preco(q);un.textContent=brl(u)+' por sachê';c.querySelector('.js-tot').textContent=brl(u*q)}
   c.querySelectorAll('.js-conta').forEach(function(s){var i=document.getElementById('c-'+s.dataset.c);s.textContent=i.value.length+'/'+i.maxLength})}
-function troca(){fonte(mod);sasDe();genDe();fxDe();desenha();mostra();var b=c.querySelector('.mods button[data-m="'+mod+'"] .mini img');if(b)b.src=A.mini[mod][sa]}
-c.addEventListener('input',function(e){if(e.target.matches('.cp input')){desenha();mostra()}if(e.target.matches('.js-ok,.cp input')){var er=c.querySelector('.js-erro');if(er)er.textContent='';c.querySelector('.conf').classList.remove('erro')}});
+function troca(){fonte(mod);sasDe();genDe();cpsDe();fxDe();desenha();mostra();var b=c.querySelector('.mods button[data-m="'+mod+'"] .mini img');if(b)b.src=A.mini[mod][sa]}
+c.addEventListener('input',function(e){if(e.target.matches('.cp input')){if(e.target.id==='c-frase')genDe();desenha();mostra()}if(e.target.matches('.js-ok,.cp input')){var er=c.querySelector('.js-erro');if(er)er.textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('change',function(e){if(e.target.matches('.js-ok')){c.querySelector('.js-erro').textContent='';c.querySelector('.conf').classList.remove('erro')}});
 c.addEventListener('click',function(e){
   var m=e.target.closest('.mods button');if(m){mod=m.dataset.m;if(A.saches[mod].indexOf(sa)<0)sa=A.saches[mod][0];c.querySelectorAll('.mods button').forEach(function(b){b.setAttribute('aria-pressed',String(b===m))});troca();if(!naPrevia())b0.click();return}
   var s=e.target.closest('.js-sas button');if(s){sa=s.dataset.s;troca();return}
-  var gb=e.target.closest('.gen button');if(gb){g=+gb.dataset.g;c.querySelectorAll('.gen button').forEach(function(b){b.setAttribute('aria-pressed',String(b===gb))});desenha();return}
+  var gb=e.target.closest('.gen button');if(gb){g=+gb.dataset.g;gt=1;cpsDe();c.querySelectorAll('.gen button').forEach(function(b){b.setAttribute('aria-pressed',String(b===gb))});desenha();return}
   var b=e.target.closest('[data-passo]');if(b){q=Math.max(A.min,Math.min(5000,q+(+b.dataset.passo)*A.passo));mostra();return}
   var fb=e.target.closest('.js-fx button');if(fb){q=Math.max(A.min,Math.ceil(+fb.dataset.q/A.passo)*A.passo);mostra();return}
   var bt=e.target.closest('.js-comprar');if(bt){var f=falta();if(f){e.preventDefault();e.stopImmediatePropagation();var er=c.querySelector('.js-erro');er.textContent=f;if(/confirma/.test(f))c.querySelector('.conf').classList.add('erro');er.scrollIntoView({behavior:'smooth',block:'center'});return}
