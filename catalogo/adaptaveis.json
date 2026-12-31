@@ -1259,7 +1259,23 @@
               "x": 50
             }
           },
-          "fontes": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Racing+Sans+One&display=swap"
+          "fontes": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Racing+Sans+One&display=swap",
+          "novos": [
+            {
+              "tpl": "{I}",
+              "ps": "BarlowCondensed-Bold",
+              "tam": 8.8,
+              "cor": "#000e39",
+              "w": 5.2,
+              "mat": "translate(35.1 102.1) skewY(8) skewX(-4)",
+              "limpa": [
+                35.1,
+                102.1,
+                2.95,
+                3.65
+              ]
+            }
+          ]
         },
         {
           "slug": "safari-baby",
