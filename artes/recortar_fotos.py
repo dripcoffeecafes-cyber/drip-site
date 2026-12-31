@@ -8,12 +8,13 @@ largura toda; se nem assim o sachê cabe inteiro, as laterais são completadas c
 Saída: assets/img/real/<nome>-q.webp (até 1600 px, com o perfil de cor do original). Depois: python3 artes/imagens_produto.py <slugs>.
 Uso: python3 artes/recortar_fotos.py [nome ...]   (drip-acervo clonado em /home/claude/drip-acervo)
 """
+import os
 import sys
 from pathlib import Path
 from PIL import Image, ImageOps, ImageFilter
 
 R = Path(__file__).resolve().parent.parent
-AC = Path('/home/claude/drip-acervo/fotos')
+AC = Path(os.environ.get('DRIP_ACERVO', '/home/claude/drip-acervo')) / 'fotos'
 CL, NAT, PIT, CAF, CAS, FOR = 'clientes', 'padronizados/DCL-PD-NAT26-PR', 'padronizados/DCL-PD-VIR01-BP', 'artes-prontas/cafe-e-cafe', 'artes-prontas/casamento', 'artes-prontas/formatura'
 ALT = 0.70  # altura do sachê no quadrado
 MAX = 0.82  # o sachê nunca passa disso: se a foto não tem largura, completa as laterais
@@ -21,6 +22,7 @@ LARG = 0.82  # largura máxima do sachê no quadrado
 
 FOTOS = {
     # personalizados (clientes)
+    'afonso-e-valentim': (CL + '/afonso-e-valentim/afonso-e-valentim_kraft-classico_visita-bebes_01.jpg', (.17, .263, .84, .727)),
     'floema': (CL + '/floema-arquitetura/floema-arquitetura_kraft-classico_coisas-boas_01.jpg', (.32, .385, .70, .65)),
     'binotto': (CL + '/binotto-zanette/binotto-zanette_kraft-classico_em-pe_01.jpg', (.21, .26, .71, .69)),
     'brastelha': (CL + '/brastelha/brastelha_kraft-classico_boa-conversa-em-pe_01.jpg', (.21, .21, .82, .65)),
@@ -63,6 +65,24 @@ FOTOS = {
     'formatura-administracao_kraft-classico': (FOR + '/formatura-administracao_kraft-classico_marmore_01.jpg', (.093, .197, .80, .833)),
 }
 
+
+# Páginas de ocasião (31/12): a cena inteira, com a caneca ou o copo ao lado do sachê. Quadrado na largura toda da foto;
+# o número é onde ele começa na altura (fração). Saída: assets/img/real/<nome>-cena.webp, 1400 px.
+CENAS = {
+    'necta': (CL + '/necta-negocios/necta-negocios_kraft-classico_copo-vidro-marmore_01.jpg', .23),
+    'drob': (CL + '/drob/drob_kraft-classico_copo-vidro-marmore_01.jpg', .23),
+    'joy-eggs': (CL + '/joy-eggs/joy-eggs_kraft-classico_copo-vidro-marmore_01.jpg', .245),
+    'casa-yoni': (CL + '/casa-yoni/casa-yoni_kraft-classico_copo-vidro-marmore_01.jpg', .262),
+    'carol-fardo': (CL + '/carol-fardo/carol-fardo_kraft-classico_copo-vidro-marmore_01.jpg', .21),
+    'guilherme-bispo': (CL + '/guilherme-bispo/guilherme-bispo_kraft-classico_copo-vidro-marmore_01.jpg', .21),
+    'carina-acioly': (CL + '/carina-acioly/carina-acioly_kraft-premium_copo-vidro-marmore_03.jpg', .19),
+    'isoinvest-evento': (CL + '/isoinvest-blooming/isoinvest-blooming_kraft-classico_alavancar-juntos-evento-mao_01.jpg', .10),
+    'leque-mao': (CL + '/varios/varios_kraft_leque-mao-xicara_01.jpg', .42),
+    'formatura-administracao': (FOR + '/formatura-administracao_kraft-classico_jarra-graos_01.jpg', .39),
+    'formatura-enfermagem': (FOR + '/formatura-enfermagem_branco-premium_jarra-graos_01.jpg', .17),
+    'formatura-veterinaria': (FOR + '/formatura-medicina-veterinaria_kraft-premium_jarra-graos_01.jpg', .28),
+    'casamento-pombinhos': (CAS + '/casamento-pombinhos_kraft-premium_caneca-vela_01.jpg', .25),
+}
 
 LADO = 1600  # px do quadrado salvo (nunca amplia: se o recorte é menor, fica no tamanho do original)
 
@@ -108,6 +128,16 @@ def recorta(nome):
     print(f'{nome}: quadrado {S}px, sachê {sb:.0%} da altura e {sl:.0%} da largura', '(laterais completadas)' if L < 0 or L + S > W else '')
 
 
+def cena(nome):
+    arq, topo = CENAS[nome]
+    im, icc = abre(AC / arq)
+    W, H = im.size
+    y = min(round(topo * H), H - W)
+    q = im.crop((0, y, W, y + W)).resize((min(W, 1400),) * 2, Image.LANCZOS)
+    q.save(R / 'assets/img/real' / (nome + '-cena.webp'), 'WEBP', quality=86, method=6, **({'icc_profile': icc} if icc else {}))
+    print(f'{nome}: cena {q.width}px')
+
+
 if __name__ == '__main__':
-    for n in (sys.argv[1:] or FOTOS):
-        recorta(n)
+    for n in (sys.argv[1:] or [*FOTOS, *(c + '-cena' for c in CENAS)]):
+        cena(n[:-5]) if n.endswith('-cena') else recorta(n)
