@@ -21,7 +21,10 @@ FORA_GOOGLE = {'pitagoras'}
 # escolhe a política de mesmo nome no Merchant Center; sem rótulo vale a padrão (arte pronta, 7 dias).
 DEVOLUCAO_SOB_ENCOMENDA = 'sob_encomenda'
 # Capa da página é de outro sachê, de outro preço: aqui vai a foto do sachê do preço mostrado
-FOTO = {'cafe-e-cafe': '03', 'casamento': '05', 'formatura': '02'}
+FOTO = {'cafe-e-cafe': '03', 'casamento': '05'}
+# Foto só do catálogo, fora da galeria da página: o arquivo já fica pronto em assets/img/meta/. Trocou a foto, troque o
+# nome: endereço novo faz o Google e a Meta buscarem a imagem de novo.
+FOTO_PROPRIA = {'formatura': 'formatura-administracao.jpg'}
 
 def ler(*p):
     return open(os.path.join(RAIZ, *p), encoding='utf-8').read()
@@ -59,6 +62,8 @@ def produtos():
                    sob_encomenda=i['linha'] == 'sua-marca' or bool(tema and tema['campos']))
 
 def foto(slug):
+    if slug in FOTO_PROPRIA:
+        return SITE + 'assets/img/meta/' + FOTO_PROPRIA[slug]
     destino = os.path.join('assets', 'img', 'meta', slug + '.jpg')
     im = Image.open(os.path.join(RAIZ, 'assets', 'img', 'produto', slug, FOTO.get(slug, '01') + '.webp')).convert('RGB')
     os.makedirs(os.path.join(RAIZ, 'assets', 'img', 'meta'), exist_ok=True)
